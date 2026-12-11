@@ -28,16 +28,18 @@ CHUNK_RE = re.compile(r"^(?P<doc>[A-Za-z]\d+)#(?P<chunk>\d+)$")
 _text_cache = {}
 
 
-def norm(s):
+def norm(s, keep_hyphen=False):
+    """Line-break hyphens are ambiguous ('year-\non-year' vs 'infra-\nstructure'), so documents are
+    normalised both ways (hyphen dropped / kept) and a quote may match either."""
     s = unicodedata.normalize("NFKC", s).replace("­", "")
-    s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", s)  # line-break hyphenation
+    s = re.sub(r"(\w)-\s*\n\s*(\w)", (r"\1-\2" if keep_hyphen else r"\1\2"), s)
     s = s.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
                                    "–": "-", "—": "-", "−": "-"}))
     return re.sub(r"\s+", " ", s).strip().casefold()
 
 
-def doc_text(path: Path) -> str:
-    """Normalised plain text of a raw document (pdf/html/csv)."""
+def doc_text(path: Path):
+    """(joined, hyphen-kept) normalised plain text of a raw document (pdf/html/csv)."""
     if path in _text_cache:
         return _text_cache[path]
     ext = path.suffix.lower()
@@ -49,7 +51,7 @@ def doc_text(path: Path) -> str:
         raw = BeautifulSoup(path.read_bytes(), "html.parser").get_text(" ")
     else:
         raw = path.read_text(encoding="utf-8", errors="replace")
-    _text_cache[path] = norm(raw)
+    _text_cache[path] = (norm(raw), norm(raw, keep_hyphen=True))
     return _text_cache[path]
 
 
@@ -104,7 +106,7 @@ def check_evidence(ev, where, sources, root, strict, errs, warns):
             else:
                 errs.append(f"{where}: {doc} file missing from data/raw (run scripts/fetch_sources.py)")
             continue
-        if quote not in doc_text(path):
+        if not any(quote in t for t in doc_text(path)):
             errs.append(f"{where}: quote not found verbatim in {doc}: {m.group('quote')[:70]!r}")
     return docs
 

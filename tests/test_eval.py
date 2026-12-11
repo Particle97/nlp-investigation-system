@@ -216,3 +216,14 @@ def test_committed_eval_files_validate():
         pytest.skip("eval files not built yet")
     errs, _, _ = ve.validate()
     assert not errs, errs
+
+
+def test_quote_matches_across_linebreak_hyphen(toy, relaxed):
+    (toy / "data" / "raw" / "C01_toy.csv").write_text(CSV_TEXT + "the value rose year-\non-year in 2023 by a lot\nsecond line of infra-\nstructure text\n", encoding="utf-8")
+    test, _, _ = _good_files(toy)
+    for q in ["C01 :: the value rose year-on-year in 2023", "C01 :: second line of infrastructure text"]:
+        test[0]["evidence"] = [q]
+        _write(toy / "eval" / "test.jsonl", test)
+        ve._text_cache.clear()
+        errs, _, _ = ve.validate(toy)
+        assert not errs, (q, errs)
