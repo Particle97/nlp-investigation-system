@@ -226,3 +226,15 @@ __marimo__/
 data/index/
 models/
 reports/results/*.tmp
+
+# T01: restrictive-licence raw files (local use only; see data/sources.csv)
+data/raw/P05_windeurope_wind_energy_in_europe_2022.pdf
+data/raw/P06_windeurope_wind_energy_in_europe_2023.pdf
+data/raw/P11_entsoe_ondp_paneu_2024.pdf
+data/raw/P13_iea_wind_uk_country_report_2023.pdf
+data/raw/P14_ofgem_hornsea2_transmission_cost_assessment.pdf
+data/raw/H06_windeurope_stats_2022.html
+data/raw/H07_windeurope_stats_2023.html
+data/raw/H10_entsoe_news_ondp_2024.html
+data/raw/P09_irena_re_capacity_highlights_2025.pdf
+data/raw/P19_irena_re_capacity_highlights_2024.pdf
