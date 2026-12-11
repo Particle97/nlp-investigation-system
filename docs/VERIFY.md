@@ -55,7 +55,7 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [ ] Upload a new PDF in the app → it becomes searchable
 - [ ] Ask an unseen query; inspect evidence; switch/compare retrieval strategies side by side
 - [ ] README: install, build, run app, run eval
-- [ ] `docs/DATASET.md`: provenance, scope, limitations, licences
+- [x] `docs/DATASET.md`: provenance, scope, limitations, licences
 - [ ] Report: architecture, rationale, baselines, ablation, failures, recommendations
 - [ ] `docs/AI_USAGE.md` complete; every number in report traceable to a results file
 - [ ] You can explain each component in your own words (BM25 math, embeddings, NLI, RRF, LoRA/fine-tuning)
