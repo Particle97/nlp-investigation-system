@@ -1,0 +1,28 @@
+# All tunables. Final values must be justified by reports/results (T11).
+paths:
+  raw: data/raw
+  index: data/index
+  sources: data/sources.csv
+chunking:
+  size_tokens: 256
+  overlap_tokens: 32
+models:
+  embedding: sentence-transformers/all-MiniLM-L6-v2
+  nli: cross-encoder/nli-deberta-v3-small
+  ner: en_core_web_sm
+  intent_base: microsoft/MiniLM-L12-H384-uncased
+  llm: Qwen/Qwen2.5-1.5B-Instruct
+retrieval:
+  top_k: 8
+  index_type: flat        # flat (exact) | hnsw (approximate)
+  bm25: {k1: 1.5, b: 0.75}
+  fusion: rrf
+  rrf_k: 60
+multihop:
+  max_hops: 3
+verification:
+  support_threshold: 0.5  # tune on eval/dev.jsonl only
+  abstain_below: 0.3
+generation:
+  max_context_tokens: 2048
+  max_new_tokens: 256
