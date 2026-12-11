@@ -10,6 +10,14 @@ pip install -e .
 python -m spacy download en_core_web_sm
 ```
 
+## Data setup
+The corpus (35 docs, offshore wind + grid, UK/EU/US 2020-2024) is in `data/raw/`. 25 files are committed; 10 restrictive-licence files are gitignored and must be fetched. Details: `docs/DATASET.md`.
+```powershell
+python scripts/fetch_sources.py             # download the missing (gitignored) files
+python scripts/check_sources.py --strict    # all 35 files present and logged in data/sources.csv
+python -m pytest tests/test_sources.py      # also passes on a fresh clone before fetching
+```
+
 ## Run
 ```powershell
 python -m nlpinv.ingest.build        # build / update index from data/raw
