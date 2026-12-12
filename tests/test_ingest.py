@@ -75,6 +75,13 @@ def test_clean_text_joins_hyphenation_and_keeps_paragraphs():
     assert out == "renewable energy grew. Second line.\n\nNew para."
 
 
+def test_clean_text_maps_symbol_font_dash_to_hyphen():
+    # U+F02D (private-use Symbol-font dash) is a list bullet in P14; it must become "-" and never trigger a hyphen rejoin
+    out = clean_text("The purpose is to: \uf02d determine if the estimate\nneeds updating \uf02d\nconfirm costs")
+    assert "\uf02d" not in out
+    assert out == "The purpose is to: - determine if the estimate needs updating - confirm costs"
+
+
 def test_strip_repeated_lines_removes_headers_and_page_numbers():
     words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot"]
     pages = [f"ACME Report 2023\nBody text {w}\nPage {i}" for i, w in enumerate(words)]
