@@ -1,0 +1,316 @@
+{
+  "source": "eval/dev.jsonl",
+  "n": 16,
+  "n_routable": 11,
+  "accuracy_routable": 0.5455,
+  "accuracy_all": 0.375,
+  "note": "rules never predict `default` (multihop/conflict/missing), so accuracy_all counts those as errors; accuracy_routable is over exact/semantic/temporal/relational gold types only. Rules are hand-written, not fitted; weights and rules frozen before any eval/test.jsonl result.",
+  "confusion": {
+    "exact": {
+      "exact": 1,
+      "semantic": 1,
+      "temporal": 3
+    },
+    "semantic": {
+      "semantic": 1,
+      "relational": 1
+    },
+    "temporal": {
+      "temporal": 3
+    },
+    "relational": {
+      "relational": 1
+    },
+    "default": {
+      "exact": 2,
+      "semantic": 1,
+      "temporal": 2
+    }
+  },
+  "per_query": [
+    {
+      "id": "d001",
+      "type": "exact",
+      "gold_intent": "exact",
+      "predicted": "semantic",
+      "fired": [],
+      "cues": {
+        "entities": [
+          "Offshore wind",
+          "California"
+        ]
+      }
+    },
+    {
+      "id": "d002",
+      "type": "exact",
+      "gold_intent": "exact",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2023
+        ],
+        "entities": [
+          "Gulf of Mexico",
+          "United States",
+          "DOE"
+        ]
+      }
+    },
+    {
+      "id": "d003",
+      "type": "exact",
+      "gold_intent": "exact",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2020,
+          2030,
+          2050
+        ],
+        "entities": [
+          "Offshore wind",
+          "European Union"
+        ]
+      }
+    },
+    {
+      "id": "d004",
+      "type": "exact",
+      "gold_intent": "exact",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2024
+        ],
+        "entities": [
+          "Rhode Island",
+          "EIA"
+        ]
+      }
+    },
+    {
+      "id": "d005",
+      "type": "semantic",
+      "gold_intent": "semantic",
+      "predicted": "semantic",
+      "fired": [],
+      "cues": {
+        "entities": [
+          "ENTSO-E",
+          "Offshore Network Development Plans"
+        ]
+      }
+    },
+    {
+      "id": "d006",
+      "type": "semantic",
+      "gold_intent": "semantic",
+      "predicted": "relational",
+      "fired": [
+        "relational"
+      ],
+      "cues": {
+        "entities": [
+          "Marine",
+          "ENTSO-E"
+        ],
+        "relation_cues": [
+          "develops"
+        ]
+      }
+    },
+    {
+      "id": "d007",
+      "type": "temporal",
+      "gold_intent": "temporal",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "temporal_words": [
+          "when"
+        ],
+        "entities": [
+          "ENTSO-E",
+          "Offshore Network Development Plans"
+        ]
+      }
+    },
+    {
+      "id": "d008",
+      "type": "temporal",
+      "gold_intent": "temporal",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2024
+        ],
+        "entities": [
+          "United Kingdom"
+        ]
+      }
+    },
+    {
+      "id": "d009",
+      "type": "temporal",
+      "gold_intent": "temporal",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2023
+        ],
+        "entities": [
+          "Onshore wind"
+        ]
+      }
+    },
+    {
+      "id": "d010",
+      "type": "relational",
+      "gold_intent": "relational",
+      "predicted": "relational",
+      "fired": [
+        "relational",
+        "exact"
+      ],
+      "cues": {
+        "numbers": [
+          "2"
+        ],
+        "wh": [
+          "who"
+        ],
+        "entities": [
+          "Hornsea 2"
+        ],
+        "relation_cues": [
+          "connected_to"
+        ]
+      }
+    },
+    {
+      "id": "d011",
+      "type": "exact",
+      "gold_intent": "exact",
+      "predicted": "exact",
+      "fired": [
+        "exact"
+      ],
+      "cues": {
+        "numbers": [
+          "4"
+        ],
+        "entities": [
+          "Moray West Offshore Wind Farm",
+          "United Kingdom",
+          "CfD Allocation"
+        ]
+      }
+    },
+    {
+      "id": "d012",
+      "type": "multihop",
+      "gold_intent": "default",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2022,
+          2023
+        ],
+        "entities": [
+          "Europe"
+        ]
+      }
+    },
+    {
+      "id": "d013",
+      "type": "multihop",
+      "gold_intent": "default",
+      "predicted": "exact",
+      "fired": [
+        "exact",
+        "temporal"
+      ],
+      "cues": {
+        "numbers": [
+          "4"
+        ],
+        "years": [
+          2030
+        ],
+        "entities": [
+          "Offshore wind",
+          "United Kingdom",
+          "CfD Allocation"
+        ]
+      }
+    },
+    {
+      "id": "d014",
+      "type": "conflict",
+      "gold_intent": "default",
+      "predicted": "temporal",
+      "fired": [
+        "temporal"
+      ],
+      "cues": {
+        "years": [
+          2023
+        ],
+        "entities": [
+          "Offshore wind",
+          "United Kingdom"
+        ]
+      }
+    },
+    {
+      "id": "d015",
+      "type": "missing",
+      "gold_intent": "default",
+      "predicted": "semantic",
+      "fired": [],
+      "cues": {
+        "entities": [
+          "Dogger Bank"
+        ]
+      }
+    },
+    {
+      "id": "d016",
+      "type": "missing",
+      "gold_intent": "default",
+      "predicted": "exact",
+      "fired": [
+        "exact"
+      ],
+      "cues": {
+        "numbers": [
+          "1"
+        ],
+        "entities": [
+          "Vineyard Wind 1"
+        ]
+      }
+    }
+  ]
+}

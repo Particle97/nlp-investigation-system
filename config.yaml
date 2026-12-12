@@ -51,8 +51,28 @@ retrieval:
       connected_to: [connected, connects, connection, linked, interconnected]
       located_in: [located, situated, where]
       capacity: [capacity, capacities, megawatts, gigawatts]
-  fusion: rrf
+  fusion: rrf             # rrf | minmax (min-max score averaging, kept as an ablation)
   rrf_k: 60
+  router:                 # T06 adaptive router. All weights below are PRIORS set by hand, only sanity-checked on
+                          # eval/dev.jsonl (reports/results/router_intent_dev.json). FROZEN before any eval/test.jsonl result.
+    pool: 50              # candidates taken from each retriever before fusion
+    temporal_mode: boost  # how a query year is applied: boost, not restrict - reports describe the prior year (a 2024 IRENA
+                          # report gives 2023 capacity), so restrict's doc-date fallback would drop the right chunks
+    table_row_cap: 2      # max CSV/JSON row chunks in the fused top-k (strategies with cap_tables: true)
+    secondary_weight: 0.5 # each other intent whose cues fired adds this share of its strategy weights to the primary's
+    strategies:           # intent -> retriever weights (weighted RRF) + whether table rows are capped
+      exact:      {bm25: 1.0, dense: 0.5, graph: 0.25, cap_tables: false}
+      semantic:   {bm25: 0.5, dense: 1.0, graph: 0.25, cap_tables: true}
+      temporal:   {bm25: 0.75, dense: 1.0, graph: 0.25, cap_tables: true}
+      relational: {bm25: 0.5, dense: 0.5, graph: 1.0, cap_tables: true}
+      default:    {bm25: 1.0, dense: 1.0, graph: 0.5, cap_tables: true}   # multihop / conflict / missing (T08 decomposes)
+    rules:                # fallback intent rules (and the baseline the T07 intent model must beat). Precedence:
+                          # relational > exact > temporal > semantic
+      relation_types: [owns, operates, develops, connected_to]   # relation cue types (retrieval.graph.relation_cues) that make a query relational
+      extra_relation_words: {owns: [own], operates: [operate], connected_to: [connect]}  # base verb forms; router only (adding them to the graph cues would change its neighbour filter)
+      wh_words: [who, whom, whose, which]                        # + a recognised entity or relation cue -> relational
+      temporal_words: [since, latest, trend, trends, recent, recently, until, timeline, history, historical]
+      temporal_lead_words: [when]  # temporal only as the first word ("When did ...", not "... sold for, and when?")
 multihop:
   max_hops: 3
 verification:
