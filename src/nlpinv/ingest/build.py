@@ -20,7 +20,7 @@ from .parsers import SUPPORTED, parse
 from .pipeline import make_chunks
 from .store import Store, params_fingerprint, sha256_file
 
-PARSER_VERSION = 6  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
+PARSER_VERSION = 7  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
 log = logging.getLogger("nlpinv.ingest")
 IndexUpdater = Callable[[list[str], list[str]], None]  # (added_chunk_ids, removed_chunk_ids)
 _updaters: list[IndexUpdater] = []

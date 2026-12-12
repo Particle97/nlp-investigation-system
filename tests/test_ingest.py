@@ -153,6 +153,57 @@ def test_html_parser_strips_boilerplate(raw):
     assert [lbl for t, lbl in p.paras if "Q2 2023" in t] == ["Costs"]
 
 
+def _html_paras(tmp_path, body):
+    f = tmp_path / "t.html"
+    f.write_text(f"<html><head><title>T</title></head><body>{body}</body></html>", encoding="utf-8")
+    return [t for t, _ in parse(f, doc_id="T").paras]
+
+
+def test_html_header_inside_article_kept_site_header_dropped(tmp_path):
+    paras = _html_paras(tmp_path, """
+<header><p>Site wide header with a long tagline that should never be collected</p></header>
+<main><article><header class="article-header"><h1>Grid plan published</h1></header>
+<p>The operator published its offshore network plan for the North Sea.</p></article></main>""")
+    assert "Grid plan published" in paras
+    assert not any("Site wide header" in t for t in paras)
+
+
+def test_html_bare_div_text_kept_when_long_enough(tmp_path):
+    long = "Europe installed 19 GW of new wind capacity in 2022 across the region."
+    paras = _html_paras(tmp_path, f"""<main>
+<div class="col">{long}<p>A paragraph in a block tag.</p>short label</div></main>""")
+    assert long in paras and "A paragraph in a block tag." in paras
+    assert "short label" not in " ".join(paras)  # loose text under 40 chars outside an article header is dropped
+    assert len(paras) == 2  # the block's text is not collected a second time as loose div text
+
+
+def test_html_short_text_in_article_header_kept(tmp_path):
+    paras = _html_paras(tmp_path, """<main><article><header>
+<div class="title"><h1>News item</h1></div><div class="meta"><div class="date">23 January 2024</div></div>
+</header><p>Body text of the news item goes here.</p></article></main>""")
+    assert "23 January 2024" in paras
+
+
+def test_html_alert_placeholder_dropped(tmp_path):
+    paras = _html_paras(tmp_path, """<main>
+<div class="alert alert-info"><strong>Interactive Data</strong><br/>Please <a href="#">log in</a> to see this section.</div>
+<p>Wind capacity grew strongly in the reporting year across Europe.</p></main>""")
+    text = " ".join(paras)
+    assert "log in" not in text and "Interactive Data" not in text
+    assert "Wind capacity grew strongly in the reporting year across Europe." in paras
+
+
+def test_html_link_only_text_skipped_but_labelled_link_kept(tmp_path):
+    paras = _html_paras(tmp_path, """<main>
+<div class="related"><div><a href="#"><span>Preferred Bidder appointment for Hornsea TWO OFTO project</span></a></div></div>
+<div class="source"><span><strong>Data source:</strong> U.S. Energy Information Administration,
+<a href="#"><em>Monthly Update to the Annual Electric Generator Report</em></a></span></div></main>""")
+    text = " ".join(paras)
+    assert "Preferred Bidder" not in text
+    assert any(t.startswith("Data source: U.S. Energy Information Administration") and "Monthly Update" in t
+               for t in paras)
+
+
 def test_csv_parser_groups_rows_as_sentences(raw):
     p = parse(raw / "C_gen.csv", doc_id="C")
     assert [g.label for g in p.groups] == ["Area=Germany", "Area=France"]

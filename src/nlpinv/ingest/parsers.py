@@ -76,12 +76,46 @@ def _pdf(path: Path, doc: Document) -> Parsed:
     return out
 
 
-_BOILER_TAGS = ["script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg", "iframe",
-                "button", "select", "template"]
+_BOILER_TAGS = ["script", "style", "noscript", "nav", "footer", "aside", "form", "svg", "iframe",
+                "button", "select", "template"]  # <header> is handled separately: only site-wide headers are dropped
 _BOILER_ATTR = re.compile(r"cookie|consent|banner|breadcrumb|sidebar|share|social|newsletter|menu|skip-link|"
                           r"site-header|site-footer|pagination|related|subscribe|modal|"
-                          r"sub-?nav|left-?nav|top-?nav|dropdown", re.I)  # NOT bare "navigation": EC wraps content in inpage-navigation-container
+                          r"sub-?nav|left-?nav|top-?nav|dropdown|\balert\b", re.I)  # NOT bare "navigation": EC wraps content in inpage-navigation-container
 _BLOCKS = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "tr", "pre", "blockquote", "dt", "dd", "figcaption"]
+_CONTAINERS = ["div", "section"]  # their own loose text (not wrapped in a block tag) is collected too
+_INLINE = {"a", "abbr", "b", "bdi", "br", "cite", "code", "data", "dfn", "em", "i", "kbd", "mark", "q", "s", "samp",
+           "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr"}
+MIN_LOOSE_CHARS = 40  # loose div/section text shorter than this is usually a label, counter or widget text
+MIN_LOOSE_CHARS_IN_HEADER = 1  # inside an article <header> short loose text is metadata (date line, byline), so keep it
+
+
+def _loose_runs(el) -> list[str]:
+    """Text directly inside a div/section: runs of strings and inline tags, split wherever a block-level child sits.
+    Text inside block children is not included (those children are collected on their own). A run made only of link
+    text (a bare link, a "related links" entry) is navigation, not prose, and is skipped."""
+    from bs4 import Comment, NavigableString, Tag
+    runs, cur, prose = [], [], False
+
+    def flush():
+        if prose:
+            runs.append(" ".join(" ".join(cur).split()))
+
+    for ch in el.children:
+        if isinstance(ch, Comment):
+            continue
+        if isinstance(ch, NavigableString):
+            cur.append(str(ch))
+            prose |= bool(ch.strip())
+        elif isinstance(ch, Tag) and ch.name in _INLINE and ch.find(_BLOCKS + _CONTAINERS) is None:
+            text = " " if ch.name == "br" else ch.get_text(" ")
+            cur.append(text)
+            prose |= ch.name != "a" and any(t.strip() and t.find_parent("a") is None
+                                            for t in ch.find_all(string=True) if not isinstance(t, Comment))
+        else:  # a block-level child ends the current run
+            flush()
+            cur, prose = [], False
+    flush()
+    return [r for r in runs if r]
 
 
 def _html(path: Path, doc: Document) -> Parsed:
@@ -91,6 +125,9 @@ def _html(path: Path, doc: Document) -> Parsed:
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     for t in soup(_BOILER_TAGS):
         t.decompose()
+    for t in soup("header"):  # a site-wide header is boilerplate; one inside <main>/<article> is the article's own
+        if t.parent is not None and t.find_parent(["main", "article"]) is None:
+            t.decompose()
     doomed = [t for t in soup.find_all(True)
               if t.attrs is not None and _BOILER_ATTR.search(" ".join([str(t.get("id", "")), *t.get("class", [])]))
               and t.name not in ("html", "body", "main", "article")]
@@ -99,7 +136,17 @@ def _html(path: Path, doc: Document) -> Parsed:
             t.decompose()
     root = soup.find("main") or soup.find("article") or soup.body or soup
     label = ""
-    for el in root.find_all(_BLOCKS):
+    for el in root.find_all(_BLOCKS + _CONTAINERS):
+        if el.name in _CONTAINERS:
+            if el.find_parent(_BLOCKS) is not None:
+                continue  # inside an already-collected block
+            in_header = el.find_parent("header") is not None
+            min_chars = MIN_LOOSE_CHARS_IN_HEADER if in_header else MIN_LOOSE_CHARS
+            for run in _loose_runs(el):
+                text = clean_text(run).replace("\n\n", " ")
+                if len(text) >= min_chars:
+                    out.paras.append((text, label))
+            continue
         if el.name in ("p", "li", "tr", "pre", "blockquote", "dt", "dd", "figcaption") and \
                 el.find_parent(["li", "tr", "blockquote", "pre"]) is not None:
             continue  # already part of an enclosing block
