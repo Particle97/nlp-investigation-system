@@ -17,10 +17,10 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 
 ## B. Retrieval (T05, T06)
 - [x] BM25 file uses no retrieval library; you can explain IDF and the k1/b terms (bm25.py imports only stdlib + numpy, grepped for rank_bm25/sklearn/whoosh/pyserini/elasticsearch/faiss; walked through idf/score/add/remove with the author; maths in docs/bm25_math.md)
-- [ ] Exact-term query (e.g. a project name or number) → router picks lexical
-- [ ] Paraphrased query → router picks dense
-- [ ] "in 2023…" query → temporal filter applied
-- [ ] "Who operates / is connected to X" → graph/relation retriever used
+- [x] Exact-term query (e.g. a project name or number) → router picks lexical ("Coastal Virginia Offshore Wind 2,587 MW": intent exact, weights bm25 1.0 / dense 0.5 / graph 0.25, top hit P02#101 = CVOW row of the DOE project table)
+- [x] Paraphrased query → router picks dense ("How do planners keep sea-based power links from harming ocean wildlife?": intent semantic, weights dense 1.0 / bm25 0.5 / graph 0.25, top hit P11#78 on vessel collisions with fish, mammals and seabirds)
+- [x] "in 2023…" query → temporal filter applied ("How much offshore wind capacity did Europe install in 2023?": intent temporal, filters period [2023] in boost mode, weights dense 1.0 / bm25 0.75 / graph 0.25, top hits P06 = WindEurope 2023 statistics)
+- [x] "Who operates / is connected to X" → graph/relation retriever used ("Who operates Hornsea 2?": intent relational (+ exact secondary), weights graph 1.125 / bm25 1.0 / dense 0.75, top hits H12#0, H12#1, P14#1 = Hornsea 2 transmission docs)
 
 ## C. Transformers (T07)
 - [ ] Fine-tuned model beats baseline on held-out data (table in reports/)
