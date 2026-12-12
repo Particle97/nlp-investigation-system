@@ -8,12 +8,12 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [ ] `python -m nlpinv.ingest.build` builds the index from `data/raw/` with no errors
 
 ## A. Document processing (T03, T04)
-- [ ] ≥3 formats ingested (check counts per `fmt` in the store)
-- [ ] Open 3 random chunks: text is clean, metadata (doc_id, date, section) is right
+- [x] ≥3 formats ingested (check counts per `fmt` in the store)
+- [x] Open 3 random chunks: text is clean, metadata (doc_id, date, section) is right
 - [ ] Drop in a copied doc with a small edit → flagged as near-duplicate
 - [ ] Classifier labels on 10 docs look right (note accuracy)
 - [ ] Entities and relations on 3 chunks make sense
-- [ ] Add one new doc → only it is processed (timing/log shows no full rebuild)
+- [x] Add one new doc → only it is processed (timing/log shows no full rebuild)
 
 ## B. Retrieval (T05, T06)
 - [ ] BM25 file uses no retrieval library; you can explain IDF and the k1/b terms
