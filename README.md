@@ -21,7 +21,9 @@ python -m pytest tests/test_sources.py      # also passes on a fresh clone befor
 
 ## Run
 ```powershell
-python -m nlpinv.ingest.build        # build / update index from data/raw
+python -m nlpinv.ingest.build        # build / update index from data/raw (also syncs the BM25 / dense / graph indexes)
+python -m nlpinv.retrieval.index     # sync only the retrieval indexes from the store
+python -m nlpinv.retrieval.compare   # flat vs hnsw on dev queries -> reports/results
 streamlit run app.py                 # UI
 python -m nlpinv.eval.run_eval       # metrics -> reports/results
 pytest

@@ -44,7 +44,7 @@ def _load_sources(path: Path) -> dict[str, dict]:
 
 
 def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None,
-          enrich: bool = True) -> dict:
+          enrich: bool = True, indexes: bool = False) -> dict:
     t0 = time.time()
     raw = Path(raw_dir or cfg["paths"]["raw"])
     index = Path(index_dir or cfg["paths"]["index"])
@@ -109,6 +109,9 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
     if added or removed:
         for fn in _updaters:
             fn(added, removed)
+    if indexes and cfg.get("retrieval", {}).get("build_indexes"):  # T05: BM25 / dense / graph, synced to the active chunks
+        from ..retrieval.index import sync_indexes  # synced even when nothing was added: a duplicate flag may have changed
+        sync_indexes(store, cfg, index)
     by_fmt = Counter(e["doc"]["fmt"] for e in store.entries.values())
     n_chunks = sum(len(e["chunks"]) for e in store.entries.values())
     log.info("done in %.1fs: %d new / %d changed / %d removed / %d skipped; %d docs, %d chunks; by fmt %s",
@@ -125,10 +128,11 @@ def main(argv=None):
     ap.add_argument("--raw")
     ap.add_argument("--index")
     ap.add_argument("--no-enrich", action="store_true", help="skip the T04 enrichment stage")
+    ap.add_argument("--no-index", action="store_true", help="skip syncing the T05 retrieval indexes")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     build(load_config(a.config), force=a.force, raw_dir=a.raw, index_dir=a.index,
-          enrich=not a.no_enrich)
+          enrich=not a.no_enrich, indexes=not a.no_index)
 
 
 if __name__ == "__main__":

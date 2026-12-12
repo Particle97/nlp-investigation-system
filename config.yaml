@@ -17,7 +17,40 @@ models:
 retrieval:
   top_k: 8
   index_type: flat        # flat (exact) | hnsw (approximate)
-  bm25: {k1: 1.5, b: 0.75}
+  bm25:
+    k1: 1.5
+    b: 0.75
+    stopwords: true       # drop `stopword_list` from documents and queries (changing either rebuilds the BM25 index)
+    stopword_list: [a, an, and, are, as, at, be, been, but, by, for, from, had, has, have, he, her, his, i, in, is, it, its, of,
+                    "on", or, she, that, the, their, them, they, this, to, was, were, which, will, with, would, not, "no", than,
+                    then, there, these, those, what, when, where, who, whom, how, why, can, could, do, does, did, also, into,
+                    over, under, between, about, after, before]
+  hnsw: {M: 32, ef_construction: 200, ef_search: 512}   # used when index_type = hnsw. ef_search 64 gave only 0.73 top-8 overlap with exact search on dev queries, 512 gives 0.99 (reports/results/flat_vs_hnsw_dev.json); T11 re-checks
+  embed_batch_size: 64
+  embed_checkpoint_chunks: 20000   # dense: chunks embedded between cache checkpoints (an interrupted build keeps what is done)
+  build_indexes: true     # `python -m nlpinv.ingest.build` also syncs the BM25 / dense indexes
+  temporal:               # T05. A query year is matched against effective_period = chunk.period, else the year of doc.date
+    mode: restrict        # restrict: keep only chunks whose effective period matches (none if both are missing) | boost: add to the score
+    chunk_match_boost: 0.30   # boost mode: explicit chunk.period match (added to the score normalised by the best candidate)
+    doc_date_boost: 0.10      # boost mode: match only through the doc.date fallback
+    pool: 200             # boost mode: candidates taken from the retriever before re-ranking
+  graph:                  # T05 entity/relation graph retriever
+    hops: 1               # relation-edge hops from the query entities to linked entities
+    labels: [ORG, GPE, PROJECT, PER, TECHNOLOGY]   # entity labels that become graph nodes (dates and quantities are not)
+    case_min_count: 5     # a node is judged "generic" only if its name occurs at least this often in the text docs (any case)...
+    min_case_ratio: 0.5   # ...and its exact-case spelling is under this share of them (common words: "Capacity", "Solar", "Project")
+    entity_weight: 1.0    # per query entity found in the chunk (times its idf)
+    relation_weight: 1.0  # chunk holds a relation triple with a query entity as head or tail (of the asked relation type if any)
+    neighbour_weight: 0.5 # chunk mentions an entity linked to a query entity by a relation edge
+    hop_decay: 0.5        # neighbour_weight is multiplied by hop_decay^(hop-1) for entities reached in later hops
+    tabular_weight: 0.25  # score factor for CSV/JSON row chunks: one row per country/year would otherwise flood the ties
+    relation_cues:        # query words that ask for a relation type (fold()ed, whole-word match)
+      owns: [owns, owned, owner, owners, ownership]
+      operates: [operates, operated, operator, operators, operating, runs, manages]
+      develops: [develop, develops, developed, developing, developer, developers, building, built, constructs]
+      connected_to: [connected, connects, connection, linked, interconnected]
+      located_in: [located, situated, where]
+      capacity: [capacity, capacities, megawatts, gigawatts]
   fusion: rrf
   rrf_k: 60
 multihop:
