@@ -1,0 +1,36 @@
+doc_id,doc_type,note
+P01,market_report,DOE annual offshore wind market report 2023 ed.
+P02,market_report,DOE annual offshore wind market report 2024 ed.
+P16,market_report,exact copy of P01
+P05,statistics,WindEurope Europe 2022 statistics
+P06,statistics,WindEurope Europe 2023 statistics
+P07,statistics,IRENA renewable capacity statistics 2023
+P08,statistics,IRENA renewable capacity statistics 2024
+P09,statistics,IRENA capacity highlights 2025
+P19,statistics,IRENA capacity highlights 2024
+P12,statistics,DESNZ regional renewable electricity statistics
+H05,statistics,EIA Rhode Island electricity profile
+C01,statistics,Ember yearly electricity dataset
+C02,statistics,OWID installed renewable capacity dataset
+C03,statistics,OWID cumulative wind capacity dataset
+C04,statistics,OWID wind electricity per capita dataset
+C05,statistics,EIA SEDS energy use dataset
+C06,statistics,NESO constraint breakdown dataset
+C07,statistics,NESO constraint breakdown dataset
+C08,statistics,NESO constraint breakdown dataset
+C09,statistics,NESO constraint breakdown dataset
+P10,technical_report,IRENA renewable power generation costs
+P11,technical_report,ENTSO-E offshore network development plans
+P13,technical_report,IEA Wind UK country report
+P14,regulatory,Ofgem Hornsea Two transmission ex-ante cost review
+H12,regulatory,Ofgem press release on Hornsea 2 connection bidder
+H11,regulatory,European Commission offshore renewable energy policy page
+H01,news_page,DOE report landing page
+H03,news_page,EIA Today in Energy
+H04,news_page,EIA Today in Energy
+H06,news_page,WindEurope stats product page
+H07,news_page,WindEurope stats product page
+H10,news_page,ENTSO-E news item
+P15,summary,executive summary of the 2024 DOE report
+P17,summary,executive summary of the 2023 DOE report
+P18,summary,summary slides of the 2023 DOE report

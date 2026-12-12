@@ -16,6 +16,7 @@ def clean_text(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).replace("\r\n", "\n").replace("\r", "\n")
     text = _CTRL.sub("", text).replace("­", "").replace("�", "")  # soft hyphen, unmapped-glyph marker
     text = _HYPHEN_BREAK.sub(r"\1\2", text)
+    text = text.replace("\uf02d", "-")  # U+F02D: Symbol-font dash used as a list bullet in some PDFs (P14); after the rejoin above
     text = _SPACES.sub(" ", text)
     paras = []
     for block in re.split(r"\n\s*\n", text):

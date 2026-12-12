@@ -69,11 +69,10 @@ class Store:
 
     # read helpers
     def documents(self) -> list[Document]:
-        out = []
-        for e in self.entries.values():
-            d = {k: v for k, v in e["doc"].items() if k not in ("type", "file", "sha256", "params")}
-            out.append(Document(**d))
-        return out
+        # keep only Document's own fields: record bookkeeping (type/file/sha256/params) and any key a later stage adds
+        # to the doc line are ignored instead of raising TypeError
+        keys = Document.__dataclass_fields__.keys()
+        return [Document(**{k: e["doc"][k] for k in keys if k in e["doc"]}) for e in self.entries.values()]
 
     def chunks(self) -> list[Chunk]:
         keys = Chunk.__dataclass_fields__.keys()

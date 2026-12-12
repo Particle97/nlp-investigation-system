@@ -15,12 +15,12 @@ from typing import Callable
 
 import yaml
 
-from .chunking import get_counter
+from .chunking import WORD_TOKEN_RATIO, get_counter
 from .parsers import SUPPORTED, parse
 from .pipeline import make_chunks
 from .store import Store, params_fingerprint, sha256_file
 
-PARSER_VERSION = 5  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
+PARSER_VERSION = 6  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
 log = logging.getLogger("nlpinv.ingest")
 IndexUpdater = Callable[[list[str], list[str]], None]  # (added_chunk_ids, removed_chunk_ids)
 _updaters: list[IndexUpdater] = []
@@ -43,15 +43,22 @@ def _load_sources(path: Path) -> dict[str, dict]:
         return {r["filename"]: r for r in csv.DictReader(f)}
 
 
-def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None) -> dict:
+def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None,
+          enrich: bool = True) -> dict:
     t0 = time.time()
     raw = Path(raw_dir or cfg["paths"]["raw"])
     index = Path(index_dir or cfg["paths"]["index"])
     size, overlap = cfg["chunking"]["size_tokens"], cfg["chunking"]["overlap_tokens"]
     tok_name = cfg["models"]["embedding"]
     count = get_counter(tok_name)
-    params = params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name,
-                                exact=count.__name__ != "approx_count")
+    exact = count.__name__ != "approx_count"
+    if cfg["chunking"].get("require_exact_tokenizer") and not exact:
+        raise RuntimeError(
+            f"chunking.require_exact_tokenizer is true but the tokenizer for {tok_name!r} is not cached, so chunk "
+            "sizes would be estimated and chunk ids would change once it is. Cache it once with network access: "
+            f"python -c \"from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('{tok_name}')\"")
+    counter_used = tok_name if exact else "approx_word_x%.1f" % WORD_TOKEN_RATIO  # recorded in each doc's meta
+    params = params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name, exact=exact)
     sources = _load_sources(Path(cfg["paths"]["sources"]))
     store = Store(index / "store.jsonl")
 
@@ -79,6 +86,7 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
             log.warning("%s: %s", p.name, w)
             stats["warnings"] += 1
         chunks = make_chunks(parsed, size, overlap, count)
+        parsed.doc.meta["chunk_counter"] = counter_used
         if p.name in store.entries:
             removed += [c["chunk_id"] for c in store.entries[p.name]["chunks"]]
             stats["changed"] += 1
@@ -90,7 +98,13 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
         added += [c.chunk_id for c, _ in chunks]
         log.info("%-9s %s -> %d chunks (%.1fs)", verb, p.name, len(chunks), time.time() - t1)
 
-    if stats["new"] or stats["changed"] or stats["removed"] or not store.path.exists():
+    dirty = bool(stats["new"] or stats["changed"] or stats["removed"] or not store.path.exists())
+    enrich_stats = {}
+    if enrich and cfg.get("enrich", {}).get("enabled"):  # T04: dedup, doc_type, entities, relations (cached, incremental)
+        from ..enrich.pipeline import enrich_store
+        enrich_stats = enrich_store(store, cfg, sources, force=force)
+        dirty |= enrich_stats["changed"]
+    if dirty:
         store.save()
     if added or removed:
         for fn in _updaters:
@@ -101,7 +115,7 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
              time.time() - t0, stats["new"], stats["changed"], stats["removed"], stats["skipped"],
              len(store.entries), n_chunks, dict(by_fmt))
     return {**{k: stats[k] for k in ("new", "changed", "removed", "skipped", "warnings")}, "docs": len(store.entries), "chunks": n_chunks, "by_fmt": dict(by_fmt),
-            "added_ids": added, "removed_ids": removed}
+            "enrich": enrich_stats, "added_ids": added, "removed_ids": removed}
 
 
 def main(argv=None):
@@ -110,9 +124,11 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true", help="reprocess every file")
     ap.add_argument("--raw")
     ap.add_argument("--index")
+    ap.add_argument("--no-enrich", action="store_true", help="skip the T04 enrichment stage")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    build(load_config(a.config), force=a.force, raw_dir=a.raw, index_dir=a.index)
+    build(load_config(a.config), force=a.force, raw_dir=a.raw, index_dir=a.index,
+          enrich=not a.no_enrich)
 
 
 if __name__ == "__main__":

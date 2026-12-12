@@ -5,9 +5,10 @@ Investigates a corpus of renewable-energy and grid-transition documents. It answ
 ## Setup (Windows, Python 3.11+)
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
-pip install torch --index-url https://download.pytorch.org/whl/cu124   # CUDA build; drop the index for CPU
-pip install -e .
-python -m spacy download en_core_web_sm
+pip install torch --index-url https://download.pytorch.org/whl/cu130   # CUDA build (tested: RTX 4050, driver CUDA 13.x); drop the index for CPU
+pip install -e .                       # install torch FIRST: on Windows the default PyPI torch is CPU-only
+python -m spacy download en_core_web_sm   # not a PyPI dependency; needed for T04 (parsing/relations)
+python -c "import torch; print(torch.cuda.is_available())"   # expect True with the CUDA build
 ```
 
 ## Data setup

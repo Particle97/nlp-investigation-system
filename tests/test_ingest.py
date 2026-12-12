@@ -75,6 +75,13 @@ def test_clean_text_joins_hyphenation_and_keeps_paragraphs():
     assert out == "renewable energy grew. Second line.\n\nNew para."
 
 
+def test_clean_text_maps_symbol_font_dash_to_hyphen():
+    # U+F02D (private-use Symbol-font dash) is a list bullet in P14; it must become "-" and never trigger a hyphen rejoin
+    out = clean_text("The purpose is to: \uf02d determine if the estimate\nneeds updating \uf02d\nconfirm costs")
+    assert "\uf02d" not in out
+    assert out == "The purpose is to: - determine if the estimate needs updating - confirm costs"
+
+
 def test_strip_repeated_lines_removes_headers_and_page_numbers():
     words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot"]
     pages = [f"ACME Report 2023\nBody text {w}\nPage {i}" for i, w in enumerate(words)]
@@ -281,3 +288,15 @@ def test_html_content_wrapper_with_navigation_in_class_is_kept(tmp_path):
     f.write_text('<html><body><main><div class="inpage-navigation-container"><h1>Offshore</h1>'
                  '<p>Content that must survive.</p></div></main></body></html>', encoding="utf-8")
     assert [t for t, _ in parse(f, doc_id="W").paras] == ["Offshore", "Content that must survive."]
+
+
+def test_require_exact_tokenizer_fails_loudly_and_counter_is_recorded(tmp_path, raw):
+    c = cfg(tmp_path, raw)  # model name is fake, so only the word-based estimate is available
+    c["chunking"]["require_exact_tokenizer"] = True
+    with pytest.raises(RuntimeError, match="require_exact_tokenizer"):
+        build_mod.build(c)
+    assert not (tmp_path / "index" / "store.jsonl").exists()  # nothing written when the guard trips
+    c["chunking"]["require_exact_tokenizer"] = False
+    build_mod.build(c)
+    docs = Store(tmp_path / "index" / "store.jsonl").documents()
+    assert {d.meta["chunk_counter"] for d in docs} == {"approx_word_x1.3"}

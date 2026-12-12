@@ -24,8 +24,11 @@ class Chunk:
     text: str
     section: str = ""
     period: str | None = None        # reporting period mentioned in the chunk, e.g. "2023"
-    entities: list[dict] = field(default_factory=list)   # [{"text","label"}]
-    relations: list[dict] = field(default_factory=list)  # [{"head","rel","tail"}]
+    # Entities: [{"text","label"}] plus optional keys added by enrich.ner: start/end (char offsets), norm (canonical key for
+    # joins), score, and for QUANTITY/PERCENT: value, unit, norm_value, norm_unit, kind. Not stored for CSV chunks: use
+    # enrich.ner.entities_of(). Relations: [{"head","rel","tail"}] plus head_label, tail_label, sent_start/sent_end, via.
+    entities: list[dict] = field(default_factory=list)
+    relations: list[dict] = field(default_factory=list)
 
 
 @dataclass

@@ -10,9 +10,9 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 ## A. Document processing (T03, T04)
 - [x] ≥3 formats ingested (check counts per `fmt` in the store)
 - [x] Open 3 random chunks: text is clean, metadata (doc_id, date, section) is right
-- [ ] Drop in a copied doc with a small edit → flagged as near-duplicate
-- [ ] Classifier labels on 10 docs look right (note accuracy)
-- [ ] Entities and relations on 3 chunks make sense
+- [x] Drop in a copied doc with a small edit → flagged as near-duplicate (synthetic P02 copy, 2.5% words edited: containment 0.90; real: P16 exact copy of P01, P15/P17 excerpts)
+- [x] Classifier labels on 10 docs look right (note accuracy) (rule baseline: 5/10 on the printed sample, 26/35 = 0.743 leave-one-out; labels are AI-assigned)
+- [x] Entities and relations on 3 chunks make sense (H12#1, P01#93, H03#2 inspected; relation precision 84/99 hand-judged, see reports/results/relations_dev.json)
 - [x] Add one new doc → only it is processed (timing/log shows no full rebuild)
 
 ## B. Retrieval (T05, T06)
