@@ -10,7 +10,8 @@ chunking:
 models:
   embedding: sentence-transformers/all-MiniLM-L6-v2
   nli: cross-encoder/nli-deberta-v3-small
-  ner: en_core_web_sm
+  ner: dslim/bert-base-NER          # transformer NER (primary; counts toward the transformer tasks)
+  spacy: en_core_web_sm             # dependency parse for relations + NER baseline comparison
   intent_base: microsoft/MiniLM-L12-H384-uncased
   llm: Qwen/Qwen2.5-1.5B-Instruct
 retrieval:
@@ -27,3 +28,65 @@ verification:
 generation:
   max_context_tokens: 2048
   max_new_tokens: 256
+enrich:                       # T04. Rule/prompt changes here change the enrichment cache keys.
+  enabled: true
+  doc_types: [market_report, statistics, technical_report, regulatory, news_page, summary]
+  doc_labels: data/labels/doc_types.csv   # hand-assigned labels for the 35 docs (kNN/centroid training + leave-one-out eval)
+  classify:
+    method: rule              # rule | knn | centroid | seeds. rule (fmt/publisher majority) beat knn 0.743 vs 0.629 leave-one-out, see reports/results/doc_type_loo.json
+    k: 1                       # kNN neighbours (docs per class can be as few as 3)
+    seed_weight: 1.0           # weight of the label-description (seed) embedding vs mean of labelled docs
+    text_chars: 1200           # leading characters of a doc used as classifier input
+    seeds:
+      market_report: "Annual market report on the offshore wind industry: deployment, pipeline, supply chain, costs and policy for a country, with project tables."
+      statistics: "Statistics and data: installed capacity and generation figures by country, year and technology; yearly datasets, tables and data highlights."
+      technical_report: "Technical report on grid connection, network development plans, cost of generation or a country research programme, with engineering detail."
+      regulatory: "Regulator or government policy document: licensing, price control, transmission cost assessment, decision, press release or legislation."
+      news_page: "Web page: news item, short explainer, landing page or product page announcing or describing a publication."
+      summary: "Executive summary, summary slides or short excerpt of a longer report, with headline findings only."
+  dedup:
+    shingle_words: 5
+    num_perm: 128
+    lsh_jaccard: 0.05          # candidate generation only; verified by exact containment on the shingle sets
+    containment: 0.85          # |A∩B|/|A| for the smaller doc A to count as an excerpt/near-duplicate
+    min_shingles: 1000         # the smaller doc needs at least this many shingles
+    fmts: [pdf, html, txt]     # csv/json row dumps share boilerplate: exact hash only
+  ner:
+    min_score: 0.9             # picked on data/labels/ner_dev.jsonl (30 chunks, incomplete gold in bibliographies): see reports/results/ner_dev.json
+    min_chars: 2
+    batch_size: 16
+    label_map: {PER: PER, ORG: ORG, LOC: GPE}   # MISC dropped (noisy)
+    stop_entities: [Wind, Offshore, Onshore, Cost, Costs, LCOE, CAPEX, OPEX, "O & M", "O&M", ONDP, ONDPs, OREC, ORECs, WACC, CSP, IRA, OWDB, Total, Source, Figure, Table]  # generic words / acronyms of non-organisations the model tags as ORG (found by counting the top ORGs in the corpus)
+    label_overrides: {"wood mackenzie": ORG}   # a consultancy the model calls a person (75 mentions)
+  csv_entities:                # light entities derived from chunk metadata, not stored (see enrich.ner.csv_entities)
+    gpe_keys: [Area]           # group key -> GPE
+    entity_key: entity         # GPE if the doc has a 'code' column, else TECHNOLOGY
+  relations:
+    vocabulary: [owns, operates, develops, connected_to, located_in, capacity]
+    max_gap_words: 6           # located_in / capacity patterns: words allowed between the two entities
+  projects:                    # canonical name -> aliases (matched case-sensitively, longest first)
+    "Hornsea 1": ["Hornsea Project One", "Hornsea One", "Hornsea 1"]
+    "Hornsea 2": ["Hornsea Project Two", "Hornsea Two", "Hornsea 2"]
+    "Hornsea 3": ["Hornsea Project Three", "Hornsea Three", "Hornsea 3"]
+    "Vineyard Wind 1": ["Vineyard Wind 1"]
+    "South Fork Wind": ["South Fork Wind"]
+    "Ocean Wind 1": ["Ocean Wind 1"]
+    "Ocean Wind 2": ["Ocean Wind 2"]
+    "Empire Wind 1": ["Empire Wind 1"]
+    "Empire Wind 2": ["Empire Wind 2"]
+    "Revolution Wind": ["Revolution Wind"]
+    "Sunrise Wind": ["Sunrise Wind"]
+    "SouthCoast Wind": ["SouthCoast Wind", "South Coast Wind"]
+    "Beacon Wind": ["Beacon Wind"]
+    "Block Island Wind Farm": ["Block Island Wind Farm"]
+    "New England Wind": ["New England Wind"]
+    "Atlantic Shores": ["Atlantic Shores"]
+    "Coastal Virginia Offshore Wind": ["Coastal Virginia Offshore Wind"]
+    "Bay State Wind": ["Bay State Wind"]
+    "Leading Light Wind": ["Leading Light Wind"]
+  aliases:                     # ORG/GPE variants -> canonical (after lowercasing, diacritic and punctuation stripping)
+    "United States": ["us", "u s", "usa", "united states of america", "united states", "u s a"]
+    "United Kingdom": ["uk", "u k", "united kingdom", "great britain", "gb"]
+    "European Union": ["eu", "e u", "european union"]
+    "Orsted": ["orsted", "oersted"]
+    "Ofgem": ["ofgem", "office of gas and electricity markets"]

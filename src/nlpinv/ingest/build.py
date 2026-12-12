@@ -43,7 +43,8 @@ def _load_sources(path: Path) -> dict[str, dict]:
         return {r["filename"]: r for r in csv.DictReader(f)}
 
 
-def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None) -> dict:
+def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None,
+          enrich: bool = True) -> dict:
     t0 = time.time()
     raw = Path(raw_dir or cfg["paths"]["raw"])
     index = Path(index_dir or cfg["paths"]["index"])
@@ -97,7 +98,13 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
         added += [c.chunk_id for c, _ in chunks]
         log.info("%-9s %s -> %d chunks (%.1fs)", verb, p.name, len(chunks), time.time() - t1)
 
-    if stats["new"] or stats["changed"] or stats["removed"] or not store.path.exists():
+    dirty = bool(stats["new"] or stats["changed"] or stats["removed"] or not store.path.exists())
+    enrich_stats = {}
+    if enrich and cfg.get("enrich", {}).get("enabled"):  # T04: dedup, doc_type, entities, relations (cached, incremental)
+        from ..enrich.pipeline import enrich_store
+        enrich_stats = enrich_store(store, cfg, sources, force=force)
+        dirty |= enrich_stats["changed"]
+    if dirty:
         store.save()
     if added or removed:
         for fn in _updaters:
@@ -108,7 +115,7 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
              time.time() - t0, stats["new"], stats["changed"], stats["removed"], stats["skipped"],
              len(store.entries), n_chunks, dict(by_fmt))
     return {**{k: stats[k] for k in ("new", "changed", "removed", "skipped", "warnings")}, "docs": len(store.entries), "chunks": n_chunks, "by_fmt": dict(by_fmt),
-            "added_ids": added, "removed_ids": removed}
+            "enrich": enrich_stats, "added_ids": added, "removed_ids": removed}
 
 
 def main(argv=None):
@@ -117,9 +124,11 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true", help="reprocess every file")
     ap.add_argument("--raw")
     ap.add_argument("--index")
+    ap.add_argument("--no-enrich", action="store_true", help="skip the T04 enrichment stage")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    build(load_config(a.config), force=a.force, raw_dir=a.raw, index_dir=a.index)
+    build(load_config(a.config), force=a.force, raw_dir=a.raw, index_dir=a.index,
+          enrich=not a.no_enrich)
 
 
 if __name__ == "__main__":
