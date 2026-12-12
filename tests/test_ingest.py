@@ -288,3 +288,15 @@ def test_html_content_wrapper_with_navigation_in_class_is_kept(tmp_path):
     f.write_text('<html><body><main><div class="inpage-navigation-container"><h1>Offshore</h1>'
                  '<p>Content that must survive.</p></div></main></body></html>', encoding="utf-8")
     assert [t for t, _ in parse(f, doc_id="W").paras] == ["Offshore", "Content that must survive."]
+
+
+def test_require_exact_tokenizer_fails_loudly_and_counter_is_recorded(tmp_path, raw):
+    c = cfg(tmp_path, raw)  # model name is fake, so only the word-based estimate is available
+    c["chunking"]["require_exact_tokenizer"] = True
+    with pytest.raises(RuntimeError, match="require_exact_tokenizer"):
+        build_mod.build(c)
+    assert not (tmp_path / "index" / "store.jsonl").exists()  # nothing written when the guard trips
+    c["chunking"]["require_exact_tokenizer"] = False
+    build_mod.build(c)
+    docs = Store(tmp_path / "index" / "store.jsonl").documents()
+    assert {d.meta["chunk_counter"] for d in docs} == {"approx_word_x1.3"}

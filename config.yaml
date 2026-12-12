@@ -6,6 +6,7 @@ paths:
 chunking:
   size_tokens: 256
   overlap_tokens: 32
+  require_exact_tokenizer: true   # real build fails loudly if the embedding tokenizer isn't cached (tests leave this off)
 models:
   embedding: sentence-transformers/all-MiniLM-L6-v2
   nli: cross-encoder/nli-deberta-v3-small

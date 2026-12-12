@@ -15,7 +15,7 @@ from typing import Callable
 
 import yaml
 
-from .chunking import get_counter
+from .chunking import WORD_TOKEN_RATIO, get_counter
 from .parsers import SUPPORTED, parse
 from .pipeline import make_chunks
 from .store import Store, params_fingerprint, sha256_file
@@ -50,8 +50,14 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
     size, overlap = cfg["chunking"]["size_tokens"], cfg["chunking"]["overlap_tokens"]
     tok_name = cfg["models"]["embedding"]
     count = get_counter(tok_name)
-    params = params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name,
-                                exact=count.__name__ != "approx_count")
+    exact = count.__name__ != "approx_count"
+    if cfg["chunking"].get("require_exact_tokenizer") and not exact:
+        raise RuntimeError(
+            f"chunking.require_exact_tokenizer is true but the tokenizer for {tok_name!r} is not cached, so chunk "
+            "sizes would be estimated and chunk ids would change once it is. Cache it once with network access: "
+            f"python -c \"from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('{tok_name}')\"")
+    counter_used = tok_name if exact else "approx_word_x%.1f" % WORD_TOKEN_RATIO  # recorded in each doc's meta
+    params = params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name, exact=exact)
     sources = _load_sources(Path(cfg["paths"]["sources"]))
     store = Store(index / "store.jsonl")
 
@@ -79,6 +85,7 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
             log.warning("%s: %s", p.name, w)
             stats["warnings"] += 1
         chunks = make_chunks(parsed, size, overlap, count)
+        parsed.doc.meta["chunk_counter"] = counter_used
         if p.name in store.entries:
             removed += [c["chunk_id"] for c in store.entries[p.name]["chunks"]]
             stats["changed"] += 1
