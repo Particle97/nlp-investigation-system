@@ -1,0 +1,452 @@
+{
+ "n_docs": 35,
+ "labels": [
+  "market_report",
+  "statistics",
+  "technical_report",
+  "regulatory",
+  "news_page",
+  "summary"
+ ],
+ "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+ "k": 1,
+ "seed_weight": 1.0,
+ "protocol": "leave-one-out, exact duplicates held out together; dev-set sanity check on author-assigned labels",
+ "methods": {
+  "rule": {
+   "accuracy": 0.7429,
+   "macro_recall": 0.5458,
+   "per_class": {
+    "market_report": {
+     "n": 3,
+     "recall": 0.6666666666666666
+    },
+    "statistics": {
+     "n": 17,
+     "recall": 0.9411764705882353
+    },
+    "technical_report": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "regulatory": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "news_page": {
+     "n": 6,
+     "recall": 1.0
+    },
+    "summary": {
+     "n": 3,
+     "recall": 0.6666666666666666
+    }
+   }
+  },
+  "seeds": {
+   "accuracy": 0.3429,
+   "macro_recall": 0.3464,
+   "per_class": {
+    "market_report": {
+     "n": 3,
+     "recall": 1.0
+    },
+    "statistics": {
+     "n": 17,
+     "recall": 0.4117647058823529
+    },
+    "technical_report": {
+     "n": 3,
+     "recall": 0.6666666666666666
+    },
+    "regulatory": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "news_page": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "summary": {
+     "n": 3,
+     "recall": 0.0
+    }
+   }
+  },
+  "centroid": {
+   "accuracy": 0.5429,
+   "macro_recall": 0.415,
+   "per_class": {
+    "market_report": {
+     "n": 3,
+     "recall": 1.0
+    },
+    "statistics": {
+     "n": 17,
+     "recall": 0.8235294117647058
+    },
+    "technical_report": {
+     "n": 3,
+     "recall": 0.3333333333333333
+    },
+    "regulatory": {
+     "n": 3,
+     "recall": 0.3333333333333333
+    },
+    "news_page": {
+     "n": 6,
+     "recall": 0.0
+    },
+    "summary": {
+     "n": 3,
+     "recall": 0.0
+    }
+   }
+  },
+  "knn": {
+   "accuracy": 0.6286,
+   "macro_recall": 0.3791,
+   "per_class": {
+    "market_report": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "statistics": {
+     "n": 17,
+     "recall": 0.9411764705882353
+    },
+    "technical_report": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "regulatory": {
+     "n": 3,
+     "recall": 0.6666666666666666
+    },
+    "news_page": {
+     "n": 6,
+     "recall": 0.6666666666666666
+    },
+    "summary": {
+     "n": 3,
+     "recall": 0.0
+    }
+   }
+  }
+ },
+ "errors": {
+  "rule": [
+   {
+    "doc_id": "H05",
+    "gold": "statistics",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "H11",
+    "gold": "regulatory",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "H12",
+    "gold": "regulatory",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "P01",
+    "gold": "market_report",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P10",
+    "gold": "technical_report",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P11",
+    "gold": "technical_report",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P13",
+    "gold": "technical_report",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P14",
+    "gold": "regulatory",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P15",
+    "gold": "summary",
+    "pred": "market_report"
+   }
+  ],
+  "seeds": [
+   {
+    "doc_id": "C03",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "C04",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "C06",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "C07",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "C08",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "C09",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "H01",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H03",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H04",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H05",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "H06",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H07",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H10",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H11",
+    "gold": "regulatory",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H12",
+    "gold": "regulatory",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "P05",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P06",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P09",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P13",
+    "gold": "technical_report",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P14",
+    "gold": "regulatory",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P15",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P17",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P18",
+    "gold": "summary",
+    "pred": "market_report"
+   }
+  ],
+  "centroid": [
+   {
+    "doc_id": "H01",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H03",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H04",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H05",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "H06",
+    "gold": "news_page",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "H07",
+    "gold": "news_page",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "H10",
+    "gold": "news_page",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "H11",
+    "gold": "regulatory",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P05",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P06",
+    "gold": "statistics",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P11",
+    "gold": "technical_report",
+    "pred": "regulatory"
+   },
+   {
+    "doc_id": "P13",
+    "gold": "technical_report",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P14",
+    "gold": "regulatory",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P15",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P17",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P18",
+    "gold": "summary",
+    "pred": "market_report"
+   }
+  ],
+  "knn": [
+   {
+    "doc_id": "H01",
+    "gold": "news_page",
+    "pred": "summary"
+   },
+   {
+    "doc_id": "H10",
+    "gold": "news_page",
+    "pred": "regulatory"
+   },
+   {
+    "doc_id": "H11",
+    "gold": "regulatory",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "P01",
+    "gold": "market_report",
+    "pred": "summary"
+   },
+   {
+    "doc_id": "P02",
+    "gold": "market_report",
+    "pred": "summary"
+   },
+   {
+    "doc_id": "P10",
+    "gold": "technical_report",
+    "pred": "statistics"
+   },
+   {
+    "doc_id": "P11",
+    "gold": "technical_report",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "P12",
+    "gold": "statistics",
+    "pred": "technical_report"
+   },
+   {
+    "doc_id": "P13",
+    "gold": "technical_report",
+    "pred": "news_page"
+   },
+   {
+    "doc_id": "P15",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P16",
+    "gold": "market_report",
+    "pred": "summary"
+   },
+   {
+    "doc_id": "P17",
+    "gold": "summary",
+    "pred": "market_report"
+   },
+   {
+    "doc_id": "P18",
+    "gold": "summary",
+    "pred": "news_page"
+   }
+  ]
+ }
+}

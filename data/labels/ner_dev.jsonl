@@ -1,0 +1,30 @@
+{"chunk_id": "H07#3", "entities": [["EU", "ORG"], ["Denmark", "GPE"], ["Ireland", "GPE"], ["Germany", "GPE"], ["UK", "GPE"], ["Netherlands", "GPE"], ["Spain", "GPE"], ["Sweden", "GPE"], ["Portugal", "GPE"], ["Lithuania", "GPE"], ["Greece", "GPE"], ["Europe", "GPE"]]}
+{"chunk_id": "H10#2", "entities": [["ENTSO-E", "ORG"], ["Damian Cortinas", "PER"], ["Kadri Simson", "PER"]]}
+{"chunk_id": "H11#7", "entities": [["EU", "ORG"], ["ENTSO-E", "ORG"], ["Commission", "ORG"]]}
+{"chunk_id": "P01#119", "entities": [["Duke Energy", "ORG"], ["NREL", "ORG"], ["John Frenzl", "PER"], ["Gulf of Mexico", "GPE"], ["Louisiana", "GPE"], ["Texas", "GPE"], ["Pacific", "GPE"], ["Hawaii", "GPE"], ["U.S.", "GPE"]]}
+{"chunk_id": "P01#59", "entities": []}
+{"chunk_id": "P02#221", "entities": [["Guidehouse Inc.", "ORG"], ["California Energy Commission", "ORG"], ["InfoLink Consulting", "ORG"], ["Humboldt Bay", "GPE"]]}
+{"chunk_id": "P02#241", "entities": [["Seagreen Wind Energy Limited", "ORG"], ["Shanghai Electric", "ORG"], ["Pacific Northwest National Laboratory", "ORG"], ["Richland", "GPE"]]}
+{"chunk_id": "P05#37", "entities": [["Europe", "GPE"], ["WindEurope", "ORG"]]}
+{"chunk_id": "P05#88", "entities": [["WindEurope", "ORG"], ["European Commission", "ORG"]]}
+{"chunk_id": "P06#105", "entities": [["Turkey", "GPE"], ["UK", "GPE"], ["Ukraine", "GPE"], ["Europe", "GPE"], ["WindEurope", "ORG"]]}
+{"chunk_id": "P06#45", "entities": [["UK", "GPE"], ["Netherlands", "GPE"], ["Spain", "GPE"], ["France", "GPE"], ["Dogger Bank", "PROJECT"], ["GE", "ORG"]]}
+{"chunk_id": "P07#247", "entities": [["Chad", "GPE"], ["Congo DR", "GPE"], ["Congo Rep", "GPE"], ["Cote d Ivoire", "GPE"], ["Djibouti", "GPE"], ["Egypt", "GPE"], ["Eq Guinea", "GPE"], ["Eritrea", "GPE"]]}
+{"chunk_id": "P07#333", "entities": [["Mauritania", "GPE"], ["Mauritius", "GPE"], ["Mayotte", "GPE"], ["Morocco", "GPE"], ["Mozambique", "GPE"], ["Namibia", "GPE"], ["Niger", "GPE"], ["Nigeria", "GPE"]]}
+{"chunk_id": "P08#14", "entities": [["IRENA", "ORG"]]}
+{"chunk_id": "P08#344", "entities": [["Eswatini", "GPE"], ["Ethiopia", "GPE"], ["Gabon", "GPE"], ["Gambia", "GPE"], ["Ghana", "GPE"], ["Guinea", "GPE"], ["Guinea Bissau", "GPE"], ["Kenya", "GPE"]]}
+{"chunk_id": "P09#2", "entities": [["Asia", "GPE"], ["China", "GPE"], ["Europe", "GPE"], ["Germany", "GPE"], ["Ukraine", "GPE"], ["North America", "GPE"], ["United States", "GPE"], ["Africa", "GPE"], ["Egypt", "GPE"], ["Ethiopia", "GPE"], ["South Africa", "GPE"]]}
+{"chunk_id": "P10#313", "entities": [["Brazil", "GPE"], ["Croatia", "GPE"], ["Cyprus", "GPE"], ["Dominican Republic", "GPE"], ["Egypt", "GPE"], ["Australia", "GPE"], ["Austria", "GPE"], ["Peru", "GPE"], ["Philippines", "GPE"], ["Poland", "GPE"], ["Portugal", "GPE"], ["Russian Federation", "GPE"], ["South Africa", "GPE"], ["Ukraine", "GPE"], ["Uruguay", "GPE"], ["Argentina", "GPE"]]}
+{"chunk_id": "P10#798", "entities": [["AURORA", "ORG"], ["Aurora Energy Research", "ORG"], ["Berkeley Lab", "ORG"], ["Lawrence Berkeley National Laboratory", "ORG"], ["Bernreuter Research", "ORG"], ["Malaysia", "GPE"], ["Kudat", "GPE"], ["Oxford", "GPE"], ["Berkeley", "GPE"], ["California", "GPE"], ["US", "GPE"], ["Spain", "GPE"], ["Würzburg", "GPE"], ["Germany", "GPE"]]}
+{"chunk_id": "P11#13", "entities": [["European Commission", "ORG"], ["EU", "ORG"]]}
+{"chunk_id": "P11#17", "entities": [["IEA", "ORG"]]}
+{"chunk_id": "P12#17", "entities": [["Wales", "GPE"], ["Milford Energy Ltd", "ORG"], ["Royal Mint", "ORG"], ["Ystum Colwyn Farms Ltd", "ORG"]]}
+{"chunk_id": "P13#17", "entities": [["OffshoreWind.biz", "ORG"], ["Crown Estate", "ORG"], ["BBC", "ORG"], ["RWE", "ORG"], ["Vattenfall", "ORG"], ["UK Government", "ORG"], ["European Commission", "ORG"], ["Celtic Sea", "GPE"], ["UK", "GPE"], ["United Kingdom", "GPE"], ["Norfolk Boreas", "PROJECT"]]}
+{"chunk_id": "P14#5", "entities": [["Saipem SpA", "ORG"], ["Sembmarine SLP Limited", "ORG"], ["Siemens Transmission and Distribution Limited", "ORG"], ["STX France SA", "ORG"], ["Tideway BV", "ORG"], ["VolkaInfra", "ORG"], ["Sembcorp Marine Offshore Platforms Pte. Ltd", "ORG"]]}
+{"chunk_id": "P14#60", "entities": []}
+{"chunk_id": "P15#28", "entities": [["RWE", "ORG"], ["SBM Offshore", "ORG"], ["Shanghai Electric", "ORG"], ["DemoSATH", "PROJECT"], ["Provence Grand Large", "PROJECT"]]}
+{"chunk_id": "P15#29", "entities": [["Jeremy Stefek", "PER"], ["Frank Oteri", "PER"], ["Matilda Kreider", "PER"], ["Elizabeth Gill", "PER"], ["Sabina Maniak", "PER"], ["Ross Gould", "PER"], ["Courtney Malvik", "PER"], ["Sam Tirone", "PER"], ["Eric Hines", "PER"], ["National Renewable Energy Laboratory", "ORG"], ["U.S. Department of Energy", "ORG"], ["DOE", "ORG"], ["U.S. Department of the Interior", "ORG"], ["U.S. Energy Information Administration", "ORG"], ["Vestas", "ORG"], ["United States", "GPE"], ["Golden", "GPE"]]}
+{"chunk_id": "P17#29", "entities": [["National Renewable Energy Laboratory", "ORG"], ["The White House", "ORG"], ["U.S. Department of Energy", "ORG"], ["U.S.", "GPE"]]}
+{"chunk_id": "P18#51", "entities": [["Revolution Wind", "PROJECT"], ["Sunrise Wind", "PROJECT"], ["CVOW", "PROJECT"], ["Dominion Energy", "ORG"], ["The Maritime Executive", "ORG"], ["Massachusetts Clean Energy Center", "ORG"], ["MassCEC", "ORG"], ["U.S.", "GPE"]]}
+{"chunk_id": "P18#73", "entities": [["Ministry of Economic Affairs and Employment of Finland", "ORG"], ["Ørsted", "ORG"], ["Florida", "GPE"], ["Finland", "GPE"]]}
+{"chunk_id": "P19#11", "entities": []}

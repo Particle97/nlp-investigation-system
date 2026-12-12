@@ -1,0 +1,124 @@
+{
+ "measures": "precision of extracted triples (hand-judged against their sentence); recall not measured",
+ "samples": {
+  "A": {
+   "rel_version": 3,
+   "n": 40,
+   "correct": 27,
+   "precision": 0.675,
+   "wilson95": [
+    0.52,
+    0.799
+   ],
+   "per_relation": {
+    "capacity": {
+     "n": 30,
+     "correct": 18
+    },
+    "develops": {
+     "n": 3,
+     "correct": 3
+    },
+    "located_in": {
+     "n": 7,
+     "correct": 6
+    }
+   },
+   "errors": [
+    "additions ('installed 18.3 GW of new capacity') read as capacity",
+    "quantity is an allocation to a state, not project capacity",
+    "'offshore' inside 'Offshore Wind Power to Long Island' matched as locative",
+    "table total attached to project",
+    "table row",
+    "number belongs to previous table row",
+    "additions read as capacity",
+    "quantity belongs to Norfolk Boreas",
+    "additions read as capacity",
+    "head 'BES' is not a place/organisation; additions",
+    "change read as capacity",
+    "region name trimmed to 'Caribbean'",
+    "'1 961 GW' parsed as 961 GW"
+   ]
+  },
+  "B": {
+   "rel_version": 4,
+   "n": 40,
+   "correct": 33,
+   "precision": 0.825,
+   "wilson95": [
+    0.68,
+    0.913
+   ],
+   "per_relation": {
+    "capacity": {
+     "n": 30,
+     "correct": 24
+    },
+    "develops": {
+     "n": 2,
+     "correct": 1
+    },
+    "located_in": {
+     "n": 7,
+     "correct": 7
+    },
+    "owns": {
+     "n": 1,
+     "correct": 1
+    }
+   },
+   "errors": [
+    "combined capacity of 'Ocean Wind 1 and 2' assigned to Ocean Wind 1",
+    "head is the merged span 'Orsted and Eversource'",
+    "a target range (18-20 GW), not capacity",
+    "table total, not the project's capacity",
+    "table total",
+    "net installations (additions) read as capacity",
+    "net installations (additions) read as capacity"
+   ]
+  },
+  "C": {
+   "rel_version": 5,
+   "n": 35,
+   "correct": 29,
+   "precision": 0.829,
+   "wilson95": [
+    0.673,
+    0.919
+   ],
+   "per_relation": {
+    "capacity": {
+     "n": 27,
+     "correct": 22
+    },
+    "develops": {
+     "n": 1,
+     "correct": 1
+    },
+    "located_in": {
+     "n": 5,
+     "correct": 4
+    },
+    "owns": {
+     "n": 2,
+     "correct": 2
+    }
+   },
+   "errors": [
+    "URL text: a Korean 18-20 GW target, not capacity",
+    "a target range (18-20 GW) in a reference title, not capacity",
+    "combined capacity of 'Ocean Wind 1 and 2' assigned to Ocean Wind 1",
+    "table total (site control), not the project's capacity",
+    "contract-price sentence, 'New York' is the tariff name not a location",
+    "URL text: a target, head is a glued token"
+   ]
+  }
+ },
+ "current_version": {
+  "rel_version": 5,
+  "triples": 99,
+  "judged": 99,
+  "correct": 84,
+  "precision_of_judged": 0.848
+ }
+}
