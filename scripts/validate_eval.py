@@ -7,6 +7,7 @@ Evidence strings (queries: `evidence`; claims: `evidence_chunk_ids`) take one of
 Default (fresh clone): docs whose licence starts with 'Restrictive' may be absent from data/raw
 (gitignored); quotes citing them are skipped with a WARNING.
 --strict (after scripts/fetch_sources.py): all source files must be present and every quote must match.
+--no-quotes: skip the (slow) verbatim quote check; formats, doc_ids, splits and counts are still checked.
 A quote that does not match a present document is always an ERROR.
 """
 import csv, difflib, json, re, sys, unicodedata
@@ -19,6 +20,8 @@ from check_sources import check as check_sources  # noqa: E402
 QTYPES = ["exact", "semantic", "temporal", "relational", "multihop", "conflict", "missing"]
 TEST_TARGET = {"exact": 8, "semantic": 8, "temporal": 8, "relational": 6, "multihop": 10, "conflict": 6, "missing": 5}
 LABELS = ["supported", "unsupported", "contradicted"]
+SPLITS = ["dev", "test"]
+MIN_PER_SPLIT_LABEL = 5
 MIN_TEST, DEV_RANGE, MIN_CLAIMS, MIN_PER_LABEL = 50, (10, 25), 50, 10
 MIN_QUOTE_CHARS = 20
 NEAR_DUP = 0.90
@@ -73,7 +76,7 @@ def load_jsonl(path: Path, errs):
     return rows
 
 
-def check_evidence(ev, where, sources, root, strict, errs, warns):
+def check_evidence(ev, where, sources, root, strict, errs, warns, quotes=True):
     """Validate a list of evidence strings; return the set of doc_ids cited."""
     docs = set()
     if not isinstance(ev, list) or not all(isinstance(e, str) for e in ev):
@@ -89,7 +92,7 @@ def check_evidence(ev, where, sources, root, strict, errs, warns):
         if doc not in sources:
             errs.append(f"{where}: unknown doc_id {doc}")
             continue
-        if "quote" not in m.groupdict():
+        if "quote" not in m.groupdict() or not quotes:
             continue
         quote = norm(m.group("quote"))
         if len(quote) < MIN_QUOTE_CHARS:
@@ -111,7 +114,7 @@ def check_evidence(ev, where, sources, root, strict, errs, warns):
     return docs
 
 
-def check_queries(rows, name, sources, root, strict, errs, warns):
+def check_queries(rows, name, sources, root, strict, errs, warns, quotes=True):
     for r in rows:
         w = f"{name}:{r['_line']}"
         for k, t in [("id", str), ("type", str), ("question", str), ("answer", str),
@@ -124,7 +127,7 @@ def check_queries(rows, name, sources, root, strict, errs, warns):
             errs.append(f"{w}: type {r['type']!r} not in {QTYPES}")
         if not r["question"].strip() or not r["answer"].strip():
             errs.append(f"{w}: empty question/answer")
-        docs = check_evidence(r["evidence"], w, sources, root, strict, errs, warns)
+        docs = check_evidence(r["evidence"], w, sources, root, strict, errs, warns, quotes)
         if r["answerable"] and not r["evidence"]:
             errs.append(f"{w}: answerable query needs evidence")
         if not r["answerable"] and r["evidence"]:
@@ -148,7 +151,8 @@ def check_dupes(items, errs, label):
                 errs.append(f"{label}: near-duplicate {w1} ~ {w2}")
 
 
-def validate(root=ROOT, strict=False):
+def validate(root=ROOT, strict=False, quotes=True):
+    """quotes=False skips the (slow, PDF-parsing) verbatim quote check; formats and doc_ids are still checked."""
     root = Path(root)
     errs, warns = [], []
     srows, _, serrs = check_sources(root, strict=strict)
@@ -163,8 +167,8 @@ def validate(root=ROOT, strict=False):
         return errs, warns, {}
     test, dev = (load_jsonl(files[n], errs) for n in ("test", "dev"))
     claims = load_jsonl(files["verifier_claims"], errs)
-    check_queries(test, "test.jsonl", sources, root, strict, errs, warns)
-    check_queries(dev, "dev.jsonl", sources, root, strict, errs, warns)
+    check_queries(test, "test.jsonl", sources, root, strict, errs, warns, quotes)
+    check_queries(dev, "dev.jsonl", sources, root, strict, errs, warns, quotes)
 
     # counts / mix
     if len(test) < MIN_TEST:
@@ -201,25 +205,50 @@ def validate(root=ROOT, strict=False):
             continue
         if c.get("label") not in LABELS:
             errs.append(f"{w}: label {c.get('label')!r} not in {LABELS}")
+        if c.get("split") not in SPLITS:
+            errs.append(f"{w}: split {c.get('split')!r} not in {SPLITS}")
         if not c.get("evidence_chunk_ids"):
             errs.append(f"{w}: needs at least one evidence item")
         else:
-            check_evidence(c["evidence_chunk_ids"], w, sources, root, strict, errs, warns)
+            c["_docs"] = check_evidence(c["evidence_chunk_ids"], w, sources, root, strict, errs, warns, quotes)
     if len(claims) < MIN_CLAIMS:
         errs.append(f"verifier_claims.jsonl has {len(claims)} claims, need >={MIN_CLAIMS}")
     lab = {l: sum(1 for c in claims if c.get("label") == l) for l in LABELS}
     for l, n in lab.items():
         if n < MIN_PER_LABEL:
             errs.append(f"verifier_claims.jsonl: only {n} '{l}' claims, need >={MIN_PER_LABEL}")
-    check_dupes([(f"claims:{c['_line']}", c["claim"]) for c in claims if isinstance(c.get("claim"), str)], errs, "claims")
+    # Duplicates: identical text anywhere is an error; near-duplicates only within one label
+    # (minimal pairs with different labels, e.g. '12 turbines' vs '20 turbines', are intentional).
+    cl = [c for c in claims if isinstance(c.get("claim"), str)]
+    seen = {}
+    for c in cl:
+        k = norm(c["claim"])
+        if k in seen:
+            errs.append(f"claims: duplicate claim text at lines {seen[k]} and {c['_line']}")
+        seen.setdefault(k, c["_line"])
+    for l in LABELS:
+        check_dupes([(f"claims:{c['_line']}", c["claim"]) for c in cl if c.get("label") == l], errs, f"claims[{l}]")
 
-    stats = {"test": len(test), "dev": len(dev), "claims": len(claims), "test_by_type": counts, "claims_by_label": lab}
+    # dev/test split of claims (T10 tunes on 'dev', reports on 'test'): enough of each label per split,
+    # and no source document cited by claims in both splits (otherwise tuning leaks into the report).
+    by_split = {s: [c for c in claims if c.get("split") == s] for s in SPLITS}
+    for s, cs in by_split.items():
+        for l in LABELS:
+            n = sum(1 for c in cs if c.get("label") == l)
+            if n < MIN_PER_SPLIT_LABEL:
+                errs.append(f"verifier_claims.jsonl: split '{s}' has only {n} '{l}' claims, need >={MIN_PER_SPLIT_LABEL}")
+    docs = {s: set().union(*(c.get("_docs", set()) for c in cs)) if cs else set() for s, cs in by_split.items()}
+    for d in sorted(docs["dev"] & docs["test"]):
+        errs.append(f"verifier_claims.jsonl: doc {d} is cited by claims in both 'dev' and 'test' splits")
+
+    stats = {"test": len(test), "dev": len(dev), "claims": len(claims), "test_by_type": counts, "claims_by_label": lab,
+             "claims_by_split": {s: len(cs) for s, cs in by_split.items()}}
     return errs, warns, stats
 
 
 if __name__ == "__main__":
     strict = "--strict" in sys.argv
-    errs, warns, stats = validate(strict=strict)
+    errs, warns, stats = validate(strict=strict, quotes="--no-quotes" not in sys.argv)
     print(("STRICT " if strict else "") + "stats:", json.dumps(stats))
     for w in warns:
         print("WARN ", w)

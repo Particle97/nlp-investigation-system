@@ -62,8 +62,8 @@ def _good_files(root, n_test=6, n_dev=2):
     test = [_query(i, types[i % 6], [c1, h1] if types[i % 6] in ("multihop", "conflict") else [c1]) for i in range(n_test)]
     test.append(_query(90, "missing", [], answerable=False, question="What is the budget of a project absent from the corpus?"))
     dev = [_query(100 + i, "exact", [c1], question=DEV_WORDS[i]) for i in range(n_dev)]
-    claims = [{"claim": CLAIM_WORDS[i], "evidence_chunk_ids": [c1],
-               "label": ve.LABELS[i % 3]} for i in range(6)]
+    claims = [{"claim": CLAIM_WORDS[i], "evidence_chunk_ids": [c1 if i % 2 == 0 else h1],
+               "label": ve.LABELS[i % 3], "split": ve.SPLITS[i % 2]} for i in range(6)]
     _write(ev / "test.jsonl", test)
     _write(ev / "dev.jsonl", dev)
     _write(ev / "verifier_claims.jsonl", claims)
@@ -77,6 +77,7 @@ def relaxed(monkeypatch):
     monkeypatch.setattr(ve, "DEV_RANGE", (2, 5))
     monkeypatch.setattr(ve, "MIN_CLAIMS", 6)
     monkeypatch.setattr(ve, "MIN_PER_LABEL", 2)
+    monkeypatch.setattr(ve, "MIN_PER_SPLIT_LABEL", 1)
     ve._text_cache.clear()
 
 
@@ -214,7 +215,7 @@ def test_committed_eval_files_validate():
     """Real data: default mode must pass on a fresh clone. Skipped until the files exist."""
     if not (ve.ROOT / "eval" / "test.jsonl").exists():
         pytest.skip("eval files not built yet")
-    errs, _, _ = ve.validate()
+    errs, _, _ = ve.validate(quotes=False)   # fast: schema/splits only; run scripts/validate_eval.py for the quote check
     assert not errs, errs
 
 
@@ -227,3 +228,44 @@ def test_quote_matches_across_linebreak_hyphen(toy, relaxed):
         ve._text_cache.clear()
         errs, _, _ = ve.validate(toy)
         assert not errs, (q, errs)
+
+
+def test_claim_split_required_and_valid(toy, relaxed):
+    _, _, claims = _good_files(toy)
+    claims[0]["split"] = "train"
+    del claims[1]["split"]
+    _write(toy / "eval" / "verifier_claims.jsonl", claims)
+    errs, _, _ = ve.validate(toy)
+    assert sum("split" in e and "not in" in e for e in errs) >= 2
+
+
+def test_claim_doc_leak_across_splits(toy, relaxed):
+    _, _, claims = _good_files(toy)
+    claims[0]["evidence_chunk_ids"] = [f"H01 :: {Q2}"]   # dev claim now cites a doc the test claims cite
+    _write(toy / "eval" / "verifier_claims.jsonl", claims)
+    errs, _, _ = ve.validate(toy)
+    assert any("both 'dev' and 'test'" in e for e in errs)
+
+
+def test_claim_split_label_balance(toy, relaxed, monkeypatch):
+    monkeypatch.setattr(ve, "MIN_PER_SPLIT_LABEL", 2)
+    _good_files(toy)
+    errs, _, _ = ve.validate(toy)
+    assert any("split 'dev' has only 1" in e for e in errs)
+
+
+def test_minimal_pairs_with_different_labels_allowed(toy, relaxed):
+    _, _, claims = _good_files(toy)
+    claims[0]["claim"] = "South Fork Wind consists of 12 turbines off New York."
+    claims[1]["claim"] = "South Fork Wind consists of 20 turbines off New York."
+    _write(toy / "eval" / "verifier_claims.jsonl", claims)
+    errs, _, _ = ve.validate(toy)
+    assert not any("near-duplicate" in e for e in errs), errs
+
+
+def test_identical_claim_text_rejected(toy, relaxed):
+    _, _, claims = _good_files(toy)
+    claims[1]["claim"] = claims[0]["claim"]
+    _write(toy / "eval" / "verifier_claims.jsonl", claims)
+    errs, _, _ = ve.validate(toy)
+    assert any("duplicate claim text" in e for e in errs)
