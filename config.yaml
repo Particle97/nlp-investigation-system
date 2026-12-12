@@ -39,6 +39,12 @@ retrieval:
     labels: [ORG, GPE, PROJECT, PER, TECHNOLOGY]   # entity labels that become graph nodes (dates and quantities are not)
     case_min_count: 5     # a node is judged "generic" only if its name occurs at least this often in the text docs (any case)...
     min_case_ratio: 0.5   # ...and its exact-case spelling is under this share of them (common words: "Capacity", "Solar", "Project")
+    min_case_ratio_word: 0.75  # T06: stricter bar for single-word, non-acronym nodes. Title-case headings keep words such as
+                          # Marine/Sea/Government/National 56-73% capitalised, while a proper name is written lower-case in under
+                          # 1 of 4 running-text uses (highest real name: Caribbean, 20%, URLs removed). Phrases and acronyms stay
+                          # at min_case_ratio: title-case spelling variants ("Neart Na Gaoithe") and RED/CO would be lost.
+                          # A kept node that fails this bar (e.g. the IRENA table category "Marine") links only when the query
+                          # capitalises it. Chosen from corpus counts over all graph nodes, not from dev queries.
     entity_weight: 1.0    # per query entity found in the chunk (times its idf)
     relation_weight: 1.0  # chunk holds a relation triple with a query entity as head or tail (of the asked relation type if any)
     neighbour_weight: 0.5 # chunk mentions an entity linked to a query entity by a relation edge
@@ -51,8 +57,30 @@ retrieval:
       connected_to: [connected, connects, connection, linked, interconnected]
       located_in: [located, situated, where]
       capacity: [capacity, capacities, megawatts, gigawatts]
-  fusion: rrf
+  fusion: rrf             # rrf | minmax (min-max score averaging, kept as an ablation)
   rrf_k: 60
+  router:                 # T06 adaptive router. All weights below are PRIORS set by hand, only sanity-checked on
+                          # eval/dev.jsonl (reports/results/router_intent_dev.json). FROZEN before any eval/test.jsonl result.
+    pool: 50              # candidates taken from each retriever before fusion
+    temporal_mode: boost  # how a query year is applied: boost, not restrict - reports describe the prior year (a 2024 IRENA
+                          # report gives 2023 capacity), so restrict's doc-date fallback would drop the right chunks
+    table_row_cap: 2      # max CSV/JSON row chunks in the fused top-k (strategies with cap_tables: true)
+    secondary_weight: 0.5 # each other intent whose cues fired adds this share of its strategy weights to the primary's
+    strategies:           # intent -> retriever weights (weighted RRF) + whether table rows are capped
+      exact:      {bm25: 1.0, dense: 0.5, graph: 0.25, cap_tables: false}
+      semantic:   {bm25: 0.5, dense: 1.0, graph: 0.25, cap_tables: true}
+      temporal:   {bm25: 0.75, dense: 1.0, graph: 0.25, cap_tables: true}
+      relational: {bm25: 0.5, dense: 0.5, graph: 1.0, cap_tables: true}
+      default:    {bm25: 1.0, dense: 1.0, graph: 0.5, cap_tables: true}   # multihop / conflict / missing (T08 decomposes)
+    rules:                # fallback intent rules (and the baseline the T07 intent model must beat). Precedence:
+                          # relational > exact > temporal > semantic
+      relation_types: [owns, operates, develops, connected_to]   # relation cue types (retrieval.graph.relation_cues) that make a query relational
+      extra_relation_words: {owns: [own], operates: [operate], connected_to: [connect]}  # base verb forms; router only (adding them to the graph cues would change its neighbour filter)
+      wh_words: [who, whom, whose, which]                        # + a recognised entity or relation cue -> relational
+      cue_entity_max_gap: 3   # T06: without a wh-word, a relation cue counts only within 3 words of a recognised entity: relations
+                              # are stated locally ("Orsted operates", "operated by Orsted"); same idea as enrich.relations.max_gap_words
+      temporal_words: [since, latest, trend, trends, recent, recently, until, timeline, history, historical]
+      temporal_lead_words: [when]  # temporal only as the first word ("When did ...", not "... sold for, and when?")
 multihop:
   max_hops: 3
 verification:

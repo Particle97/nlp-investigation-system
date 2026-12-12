@@ -10,7 +10,8 @@ Graph (built in memory from the corpus on every load, a few seconds; nothing is 
 
 Search
   1. link the query to nodes: longest-match of folded word n-grams against the node names, the configured aliases and the
-     project gazetteer. Short keys (<= 3 characters, e.g. "us", "uk") only match when written upper-case in the query.
+     project gazetteer. Short keys (<= 3 characters, e.g. "us", "uk") only match when written upper-case in the query; table
+     nodes that are also ordinary words ("Marine", `case_sensitive`) only when capitalised ("marine environment" is not).
   2. relation cue words in the query ("operates", "owned", "connected", "where", "capacity") select the relation types asked for.
   3. score(chunk) = entity_weight * sum(idf of the query entities it mentions)
                   + relation_weight * (number of query entities that are head/tail of a triple stored in the chunk,
@@ -33,6 +34,8 @@ from .base import TABULAR, Corpus, Retriever, top_positions
 
 log = logging.getLogger("nlpinv.retrieval.graph")
 _WORD = re.compile(r"[A-Za-z0-9]+")
+# URLs, e-mail addresses and bare domains: 'irena.org' or 'nrel.gov' would otherwise count as lower-case uses of IRENA / NREL
+_URLISH = re.compile(r"(?:https?://|www\.)\S+|\S+@\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|gov|eu|net|edu|int|uk|de|io)\b\S*")
 
 
 class GraphRetriever(Retriever):
@@ -99,32 +102,43 @@ class GraphRetriever(Retriever):
     def _generic_nodes(self, ent_rows: dict[str, list[int]]) -> set[str]:
         """Nodes that are common words the NER mis-tagged ("Capacity", "Lease", "Solar", "Project"): in the text documents their
         exact-case spelling is a small share of all case-insensitive occurrences (they are mostly written in lower case),
-        whereas real names ("Hornsea 2", "Orsted", "Germany") keep their capitals. Their idf is huge (rare as *entities*),
+        whereas real names ("Hornsea 2", "Orsted", "Germany") keep their capitals (URLs and domains are removed before
+        counting, so 'irena.org' is not a lower-case use of IRENA). Their idf is huge (rare as *entities*),
         so they would otherwise dominate the ranking. Only nodes mentioned in text docs are judged: table-derived nodes
         (CSV group keys) have no running text to judge by and are kept."""
         c, gc = self.corpus, self.gc
         text_rows = [i for i in range(len(c)) if c.fmts[i] not in TABULAR]
-        blob = "\n".join(c.texts[i] for i in text_rows)
+        blob = _URLISH.sub(" ", "\n".join(c.texts[i] for i in text_rows))
         low = blob.lower()
         words = Counter(re.findall(r"\w+", blob))           # case-sensitive whole-word counts (single-token nodes)
         words_low = Counter(re.findall(r"\w+", low))
         curated = set(ner.alias_map(self.cfg).values()) | set(self.cfg["enrich"]["projects"])  # hand-maintained names are kept
         is_text = set(text_rows)
-        out = set()
+        out, self.case_sensitive = set(), set()
+        word_ratio = gc.get("min_case_ratio_word", gc["min_case_ratio"])
         for norm, rows in ent_rows.items():
-            if norm in curated or not any(r in is_text for r in rows):
+            if norm in curated:
                 continue
+            single = norm.isalpha() and not norm.isupper()      # one ordinary word, not an acronym
             if " " in norm or not norm.replace("_", "").isalnum():   # phrases: substring counts are safe enough
                 ci, exact = low.count(norm.lower()), blob.count(norm)
             else:
                 ci, exact = words_low[norm.lower()], words[norm]
-            if ci >= gc["case_min_count"] and exact / ci < gc["min_case_ratio"]:
+            if ci < gc["case_min_count"]:
+                continue
+            common_word = single and exact / ci < word_ratio
+            if not any(r in is_text for r in rows):
+                if common_word:                                  # table-derived node that is also an ordinary word
+                    self.case_sensitive.add(norm)
+                continue
+            if exact / ci < gc["min_case_ratio"] or common_word:
                 out.add(norm)
         return out
 
     def _build_gazetteer(self):
         cfg = self.cfg
         gaz: dict[str, str] = {}
+        self.cs_keys = {ner.fold(n) for n in getattr(self, "case_sensitive", set())}
         for norm in self.ent_rows:
             gaz.setdefault(ner.fold(norm), norm)
         for key, canon in ner.alias_map(cfg).items():
@@ -142,6 +156,14 @@ class GraphRetriever(Retriever):
     # ---- query analysis ------------------------------------------------------
     def link_entities(self, query: str) -> list[str]:
         """Graph nodes mentioned in the query (longest match first, left to right)."""
+        out = []
+        for node, _, _ in self.link_spans(query):
+            if node not in out:
+                out.append(node)
+        return out
+
+    def link_spans(self, query: str) -> list[tuple[str, int, int]]:
+        """(node, first word, end word) for every mention; word positions index `_WORD` tokens of the ASCII-folded query."""
         orig = _WORD.findall(ner.ascii_fold(query))  # fold first: 'Ørsted' must not split into 'rsted'
         folded = [ner.fold(w) for w in orig]
         out, i = [], 0
@@ -149,12 +171,13 @@ class GraphRetriever(Retriever):
             hit = None
             for n in range(min(self.max_n, len(orig) - i), 0, -1):
                 key = " ".join(folded[i:i + n])
-                if key in self.gaz and (len(key) > 3 or all(w.isupper() or any(ch.isdigit() for ch in w) for w in orig[i:i + n])):
+                words = orig[i:i + n]
+                if key in self.gaz and (len(key) > 3 or all(w.isupper() or any(ch.isdigit() for ch in w) for w in words)) \
+                        and (key not in self.cs_keys or words[0][:1].isupper()):
                     hit = (self.gaz[key], n)
                     break
             if hit:
-                if hit[0] not in out:
-                    out.append(hit[0])
+                out.append((hit[0], i, i + hit[1]))
                 i += hit[1]
             else:
                 i += 1
