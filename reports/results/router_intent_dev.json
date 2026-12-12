@@ -2,8 +2,8 @@
   "source": "eval/dev.jsonl",
   "n": 16,
   "n_routable": 11,
-  "accuracy_routable": 0.5455,
-  "accuracy_all": 0.375,
+  "accuracy_routable": 0.6364,
+  "accuracy_all": 0.4375,
   "note": "rules never predict `default` (multihop/conflict/missing), so accuracy_all counts those as errors; accuracy_routable is over exact/semantic/temporal/relational gold types only. Rules are hand-written, not fitted; weights and rules frozen before any eval/test.jsonl result.",
   "confusion": {
     "exact": {
@@ -12,8 +12,7 @@
       "temporal": 3
     },
     "semantic": {
-      "semantic": 1,
-      "relational": 1
+      "semantic": 2
     },
     "temporal": {
       "temporal": 3
@@ -115,13 +114,10 @@
       "id": "d006",
       "type": "semantic",
       "gold_intent": "semantic",
-      "predicted": "relational",
-      "fired": [
-        "relational"
-      ],
+      "predicted": "semantic",
+      "fired": [],
       "cues": {
         "entities": [
-          "Marine",
           "ENTSO-E"
         ],
         "relation_cues": [
@@ -201,6 +197,9 @@
           "Hornsea 2"
         ],
         "relation_cues": [
+          "connected_to"
+        ],
+        "relation_cues_near_entity": [
           "connected_to"
         ]
       }

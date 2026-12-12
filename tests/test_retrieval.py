@@ -341,6 +341,29 @@ def test_graph_drops_common_words_tagged_as_entities(cfg):
     assert g.search("Orsted", 3)[0].chunk_id == "T#0"
 
 
+def test_graph_generic_rule_title_case_words_urls_and_table_words(cfg):
+    """T06: an ordinary word kept capitalised by headings is still generic; URLs are not lower-case uses of a name; a table
+    category that is also an ordinary word links only when the query capitalises it; phrases keep the looser bar."""
+    docs = {"T": doc("T", date="2023"), "S": doc("S", "csv", date="2023", columns=["Area", "Year"])}
+    rows = [chunk("T#0", "Marine Spatial Planning. National Grid. Orsted builds Seagreen Wind Farm", "2023",
+                  [ent("National", "ORG"), ent("Orsted", "ORG"), ent("Seagreen Wind Farm", "PROJECT")]),
+            chunk("S#0", "Area: Marine; Year: 2023; Capacity: 1", "2023", meta={"group": "Area=Marine"})]  # table-derived node
+    # 'National': 7 capitalised (headings), 3 lower-case uses -> 70% capitalised: generic under the word bar (0.75)
+    rows += [chunk(f"T#{i}", "National Policy. National Targets. a national plan", "2023") for i in range(1, 4)]
+    rows += [chunk("T#4", "National Report. marine habitats, marine life and marine birds. See orsted.com and www.orsted.com/x", "2023"),
+             chunk("T#5", "Marine Strategy. Marine Areas. Marine Protected. Marine Life. Marine Birds. Marine Sites", "2023"),
+             chunk("T#6", "seagreen wind farm notes", "2023")]
+    g = graph(cfg, rows, docs)
+    assert "National" in g.generic and "Orsted" not in g.generic          # orsted.com does not count as lower case
+    assert "Seagreen Wind Farm" not in g.generic                           # phrase: 1 of 2 capitalised, looser bar 0.5 holds
+    assert "Marine" in g.case_sensitive and "Marine" not in g.generic      # table node: kept, but case-sensitive
+    assert g.link_entities("effects on the marine environment") == []
+    assert g.link_entities("Marine energy capacity") == ["Marine"]
+    cfg["retrieval"]["graph"]["min_case_ratio_word"] = 0.5               # old bar: 70% capitalised is not generic
+    g2 = graph(cfg, rows, docs)
+    assert "National" not in g2.generic and g2.link_entities("the marine environment") == ["Marine"]
+
+
 def test_config_stopword_list_is_all_strings(base_cfg):
     sw = base_cfg["retrieval"]["bm25"]["stopword_list"]
     assert sw and all(isinstance(w, str) for w in sw)          # YAML reads a bare on / no as booleans: they must be quoted

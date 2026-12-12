@@ -3,9 +3,10 @@
 Query analysis (rules; the same label set is the baseline the T07 fine-tuned intent model must beat)
   exact       quoted phrase, a code (letters and digits mixed: "AR4", "P02") or a number that is not a 4-digit year
   temporal    a year (19xx/20xx), a temporal word (since, latest, trend ...) or a question starting with "When"
-  relational  a relation cue of type owns/operates/develops/connected_to together with a recognised entity or a wh-word,
-              or a who/which question naming an entity the graph recognises (whatever the verb: "Who is the reserve bidder
-              for Hornsea 2")
+  relational  a who/which clause with a relation cue (owns/operates/develops/connected_to) or a recognised entity (whatever
+              the verb: "Who is the reserve bidder for Hornsea 2"), or a relation cue within `cue_entity_max_gap` words of
+              a recognised entity ("What does Orsted operate", "developed by Equinor"). A cue and an entity far apart in
+              the sentence ("be developed in relation to ..., according to ENTSO-E") do not make a relation question.
   semantic    none of the above
   default     never produced by the rules; for multihop / conflict / missing questions (T07 model, T08 sub-queries)
   Precedence of the primary label: relational > exact > temporal > semantic. Every other intent whose cues fired is
@@ -54,6 +55,7 @@ _QUOTED = re.compile(r"\"[^\"]{2,}\"|“[^”]{2,}”")
 _CODE = re.compile(r"(?<![\w-])(?=[\w-]*\d)(?=[\w-]*[A-Za-z])[A-Za-z0-9][\w-]*(?![\w-])")
 _NUMBER = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*(?![\w])")   # "4,885", "1.5"; never a trailing comma ("2023,")
 _WORD = re.compile(r"[A-Za-z]+")
+_GWORD = re.compile(r"[A-Za-z0-9]+")   # graph.link_spans word positions
 
 
 @dataclass
@@ -103,8 +105,13 @@ class Router:
         codes = [c for c in _CODE.findall(query) if not _NUMBER.fullmatch(c) and not _YEAR.fullmatch(c)]
         words = [w.lower() for w in _WORD.findall(query)]
         clause_starts = {m.group(1).lower() for m in re.finditer(r"(?:^|[,;:?]\s*)([A-Za-z]+)", query.strip())}
-        entities = self.graph.link_entities(query) if self.graph is not None else []
-        rels = sorted({self.rel_cue[w] for w in (ner.fold(x) for x in _WORD.findall(ner.ascii_fold(query))) if w in self.rel_cue})
+        spans = self.graph.link_spans(query) if self.graph is not None else []
+        entities = list(dict.fromkeys(n for n, _, _ in spans))
+        toks = [ner.fold(x) for x in _GWORD.findall(ner.ascii_fold(query))]   # same tokens as the graph's word positions
+        cue_pos = [(i, self.rel_cue[w]) for i, w in enumerate(toks) if w in self.rel_cue]
+        rels = sorted({r for _, r in cue_pos})
+        gap = int(self.rc["rules"]["cue_entity_max_gap"])
+        near = sorted({r for i, r in cue_pos for _, s, e in spans if s - gap - 1 <= i <= e + gap})
         return {
             "quoted": _QUOTED.findall(query),
             "codes": codes,
@@ -114,12 +121,13 @@ class Router:
             "wh": sorted(clause_starts & self.wh),
             "entities": entities,
             "relation_cues": rels,
+            "relation_cues_near_entity": near,
         }
 
     @staticmethod
     def fired(c: dict) -> list[str]:
         out = []
-        if (c["relation_cues"] and (c["entities"] or c["wh"])) or (c["wh"] and c["entities"]):
+        if (c["wh"] and (c["relation_cues"] or c["entities"])) or c["relation_cues_near_entity"]:
             out.append("relational")
         if c["quoted"] or c["codes"] or c["numbers"]:
             out.append("exact")

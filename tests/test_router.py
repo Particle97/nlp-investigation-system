@@ -80,6 +80,22 @@ def test_rule_intents(router, q, intent):
     assert router.classify(q) == intent
 
 
+@pytest.mark.parametrize("q,intent", [
+    ("What does Orsted operate today?", "relational"),                    # cue right after the entity
+    ("Is the farm operated by Orsted?", "relational"),                     # passive: entity right after the cue
+    ("Offshore grids should be developed carefully across many coastal regions, says Orsted", "semantic"),   # cue far from entity
+    ("How should cable routes be connected near sensitive habitats according to Orsted?", "semantic"),
+])
+def test_relation_cue_must_be_near_an_entity_without_wh(router, q, intent):
+    assert router.classify(q) == intent
+
+
+def test_cue_gap_comes_from_config(router, cfg):
+    q = "Offshore grids should be developed carefully across many coastal regions, says Orsted"
+    cfg["retrieval"]["router"]["rules"]["cue_entity_max_gap"] = 10
+    assert Router(router.retrievers, cfg).classify(q) == "relational"
+
+
 def test_years_are_not_numbers_and_entity_numbers_are(router):
     c = router.cues("Hornsea 2 capacity in 2023 and 2024")
     assert c["years"] == [2023, 2024] and c["numbers"] == ["2"]
