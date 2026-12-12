@@ -1,0 +1,57 @@
+{
+  "queries": 16,
+  "k": 8,
+  "chunks": 109380,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "hnsw": {
+    "M": 32,
+    "ef_construction": 200,
+    "ef_search": 512
+  },
+  "source": "eval/dev.jsonl",
+  "flat_sync_s": 0.81,
+  "flat_ms_per_query": 51.79,
+  "hnsw_sync_s": 9.32,
+  "hnsw_ms_per_query": 26.87,
+  "overlap_at_k_mean": 0.9922,
+  "overlap_at_k_min": 0.875,
+  "top1_agree": 1.0,
+  "flat_index_ms_per_query": 1.16,
+  "ef_search_sweep": [
+    {
+      "ef_search": 16,
+      "overlap_at_k": 0.5469,
+      "ms_per_query": 0.03
+    },
+    {
+      "ef_search": 32,
+      "overlap_at_k": 0.5625,
+      "ms_per_query": 0.02
+    },
+    {
+      "ef_search": 64,
+      "overlap_at_k": 0.7344,
+      "ms_per_query": 0.05
+    },
+    {
+      "ef_search": 128,
+      "overlap_at_k": 0.8594,
+      "ms_per_query": 0.07
+    },
+    {
+      "ef_search": 256,
+      "overlap_at_k": 0.9297,
+      "ms_per_query": 0.08
+    },
+    {
+      "ef_search": 512,
+      "overlap_at_k": 0.9922,
+      "ms_per_query": 0.14
+    },
+    {
+      "ef_search": 1024,
+      "overlap_at_k": 0.9922,
+      "ms_per_query": 0.25
+    }
+  ]
+}

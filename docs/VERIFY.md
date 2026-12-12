@@ -16,7 +16,7 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] Add one new doc → only it is processed (timing/log shows no full rebuild)
 
 ## B. Retrieval (T05, T06)
-- [ ] BM25 file uses no retrieval library; you can explain IDF and the k1/b terms
+- [x] BM25 file uses no retrieval library; you can explain IDF and the k1/b terms (bm25.py imports only stdlib + numpy, grepped for rank_bm25/sklearn/whoosh/pyserini/elasticsearch/faiss; walked through idf/score/add/remove with the author; maths in docs/bm25_math.md)
 - [ ] Exact-term query (e.g. a project name or number) → router picks lexical
 - [ ] Paraphrased query → router picks dense
 - [ ] "in 2023…" query → temporal filter applied
