@@ -144,6 +144,18 @@ def test_routed_search_writes_trace_and_uses_graph(router):
     assert len(trace["retrieval"]) == 2 and trace["sub_queries"] == []          # one entry per call, rest untouched
 
 
+@pytest.mark.parametrize("q,period", [
+    ("UK offshore target for 2030", None),                  # target year: no period filter/boost
+    ("Offshore wind outlook 2023-2027", None),             # year range
+    ("Offshore wind installed in 2023", [2023]),
+    ("Did installations rise from 2022 to 2023 in 2023?", [2023]),   # "2022 to 2023" is a range, the last 2023 is not
+])
+def test_question_years_read_like_chunk_periods(router, q, period):
+    p = router.plan(q)
+    assert p.filters.get("period") == period and p.years == (period or [])
+    assert p.cues["years"] and "temporal" in [p.intent] + p.secondary   # the year still makes the question temporal
+
+
 def test_year_query_boosts_matching_period_without_dropping_others(router):
     hits = [h.chunk_id for h in router.search("solar capacity offshore wind in 2022", 10)]
     assert hits[0] == "B#0" and "C#0" in hits                                  # boost: undated chunk still there

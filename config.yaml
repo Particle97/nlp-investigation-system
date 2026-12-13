@@ -7,6 +7,19 @@ chunking:
   size_tokens: 256
   overlap_tokens: 32
   require_exact_tokenizer: true   # real build fails loudly if the embedding tokenizer isn't cached (tests leave this off)
+dates:                    # T03 follow-up: chunk.period extraction (ingest.dates.extract_period). General rules, no per-chunk cases.
+  period:                 # years in ranges and in target/forecast phrases are ignored; if none is left, period = null (doc.date fallback)
+    range_connectors: ["-", "\u2013", "\u2014", "\ufffd", to, through, until, till]   # 2023-2027, 2023-27, 2023 to 2027; \ufffd = a PDF dash decoded as the replacement char
+    range_between: [[between, and], [from, to]]                         # between 2023 and 2027
+    cue_before: [by, to, until, till, up to, through, target, targets, targeted, targeting, outlook, forecast, forecasts,
+                 forecasted, projected, projection, projections, expected, expect, expects, goal, goals, ambition]
+    cue_fillers: [the, end, of, in, for, year, around, about, approximately, early, mid, late]  # allowed between a cue and the year ("by the end of 2030")
+    cue_after: [target, targets, goal, goals, ambition, ambitions, outlook, forecast, forecasts, projection, projections]   # "2030 targets"
+    cue_after_window: 3   # words allowed between the year and a cue_after word ("2030 climate and energy targets")
+    source_prefixes: ["Source:", "Sources:", "SOURCE:", "SOURCES:"]   # parenthesised years after this label, to line end: "Source: Wood Mackenzie (2024)"
+    source_max_chars: 200 # ...but at most this far (PDF captions often run on into body text without a line break)
+    citation_leads: [et al.]   # "et al. (2023)", "et al., 2023". Other parenthesised years ("Europe (2023)") are kept
+    comparison_before: [vs, vs., versus, compared with, compared to, relative to, baseline]   # year right after: "vs 1990", "compared to 1990 levels"
 models:
   embedding: sentence-transformers/all-MiniLM-L6-v2
   nli: cross-encoder/nli-deberta-v3-small

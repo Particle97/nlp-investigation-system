@@ -16,6 +16,9 @@ Query analysis (rules; the same label set is the baseline the T07 fine-tuned int
 Strategy (config `retrieval.router.strategies`)
   weights per retriever -> weighted Reciprocal Rank Fusion (fusion.py) of each retriever's top `pool`;
   any year in the query -> filter {period: years, period_mode: router.temporal_mode} on every retriever (boost by default);
+  only years that count as a period under config `dates.period` (ingest.dates.period_years, the same rules as chunk.period):
+  a target/forecast year ("target for 2030", "by 2030") or a year range ("2023-2027") adds no filter/boost. The intent cue
+  "a year" still counts every year;
   cap_tables -> at most `table_row_cap` CSV/JSON row chunks in the fused top-k (all strategies except exact).
 
 Baselines, same `search` call: strategy = "bm25" | "dense" | "hybrid" (equal-weight RRF of bm25 + dense, no routing, no
@@ -40,6 +43,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..enrich import ner
+from ..ingest.dates import period_years
 from ..schema import Hit
 from .base import _YEAR, TABULAR, Filters, Retriever
 from .fusion import cap_rows, fuse
@@ -76,6 +80,7 @@ class Router:
         self.retrievers = retrievers
         self.cfg = cfg
         self.rc = cfg["retrieval"]["router"]
+        self.period_rules = (cfg.get("dates") or {}).get("period")   # question years read like chunk periods
         self.intent_fn = intent_fn
         self.graph = retrievers.get("graph")
         rules = self.rc["rules"]
@@ -120,6 +125,7 @@ class Router:
             "codes": codes,
             "numbers": numbers,
             "years": years,
+            "period_years": sorted({int(y) for y in period_years(query, self.period_rules, _YEAR)}),
             "temporal_words": sorted({w for w in words if w in self.tw} | ({words[0]} & self.lead if words else set())),
             "wh": sorted(clause_starts & self.wh),
             "entities": entities,
@@ -164,10 +170,10 @@ class Router:
                 if r != "cap_tables":
                     weights[r] = weights.get(r, 0.0) + float(self.rc["secondary_weight"]) * float(w)
         f = dict(filters or {})
-        if c["years"] and "period" not in f:
-            f.update(period=c["years"], period_mode=self.rc["temporal_mode"])
+        if c["period_years"] and "period" not in f:
+            f.update(period=c["period_years"], period_mode=self.rc["temporal_mode"])
         Filters.parse(f)  # validate early
-        return Plan(query, primary, source, secondary, c, c["years"], {r: round(w, 4) for r, w in weights.items()}, f,
+        return Plan(query, primary, source, secondary, c, c["period_years"], {r: round(w, 4) for r, w in weights.items()}, f,
                     bool(strat[primary].get("cap_tables", True)))
 
     # ---- search ----------------------------------------------------------------
