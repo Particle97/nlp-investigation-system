@@ -1,0 +1,422 @@
+{
+ "n_pairs": 20,
+ "gold_counts": {
+  "period": 6,
+  "entity": 2,
+  "scope": 6,
+  "terminology": 3,
+  "genuine": 3
+ },
+ "nli_threshold": 0.5,
+ "baseline_fallback_label": "period",
+ "classifier": {
+  "accuracy_5way": 0.95,
+  "genuine": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "accuracy_genuine_vs_explained": 1.0
+  },
+  "accuracy_5way_excluding_seen": 0.944,
+  "confusion": {
+   "entity": {
+    "entity": 2
+   },
+   "genuine": {
+    "genuine": 3
+   },
+   "period": {
+    "period": 6
+   },
+   "scope": {
+    "scope": 6
+   },
+   "terminology": {
+    "none": 1,
+    "terminology": 2
+   }
+  }
+ },
+ "nli_only_baseline": {
+  "accuracy_5way": 0.15,
+  "genuine": {
+   "precision": 0.091,
+   "recall": 0.333,
+   "f1": 0.143,
+   "tp": 1,
+   "fp": 10,
+   "fn": 2,
+   "accuracy_genuine_vs_explained": 0.4
+  },
+  "accuracy_5way_excluding_seen": 0.111
+ },
+ "excluded_from_second_count": [
+  "cp01",
+  "cp13"
+ ],
+ "pairs": [
+  {
+   "id": "cp01",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: 2024 vs 2023",
+   "values": [
+    "3.3 GW",
+    "5.1 GW"
+   ],
+   "chunks": [
+    "P09#3",
+    "P19#3"
+   ],
+   "nli_contradiction_normalised": 0.008,
+   "nli_contradiction_raw": 0.0592,
+   "baseline": "period"
+  },
+  {
+   "id": "cp02",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: 2022 vs 2023",
+   "values": [
+    "4.1 MW",
+    "4.5 MW"
+   ],
+   "chunks": [
+    "P05#39",
+    "P06#44"
+   ],
+   "nli_contradiction_normalised": 0.4182,
+   "nli_contradiction_raw": 0.4182,
+   "baseline": "period"
+  },
+  {
+   "id": "cp03",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: as of the document date (2023-02-28) vs as of the document date (2024-02-28)",
+   "values": [
+    "255 GW",
+    "272 GW"
+   ],
+   "chunks": [
+    "P05#104",
+    "P06#62"
+   ],
+   "nli_contradiction_normalised": 0.9274,
+   "nli_contradiction_raw": 0.9965,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp04",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: 2024 vs 2023",
+   "values": [
+    "15.1 GW",
+    "14.3 GW"
+   ],
+   "chunks": [
+    "P09#7",
+    "P19#4"
+   ],
+   "nli_contradiction_normalised": 0.2161,
+   "nli_contradiction_raw": 0.8996,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp05",
+   "gold": "entity",
+   "pred": "entity",
+   "ok": true,
+   "reason": "subjects differ: sweden vs france",
+   "values": [
+    "1.9 GW",
+    "1.8 GW"
+   ],
+   "chunks": [
+    "H07#2",
+    "P06#23"
+   ],
+   "nli_contradiction_normalised": 0.0174,
+   "nli_contradiction_raw": 0.0422,
+   "baseline": "period"
+  },
+  {
+   "id": "cp06",
+   "gold": "entity",
+   "pred": "entity",
+   "ok": true,
+   "reason": "subjects differ: wales vs caithness",
+   "values": [
+    "35 MW",
+    "100 MW"
+   ],
+   "chunks": [
+    "P06#50",
+    "P13#10"
+   ],
+   "nli_contradiction_normalised": 0.4702,
+   "nli_contradiction_raw": 0.4702,
+   "baseline": "period"
+  },
+  {
+   "id": "cp07",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "qualifiers differ - segment: onshore vs -",
+   "values": [
+    "4.1 MW",
+    "5.1 MW"
+   ],
+   "chunks": [
+    "P05#39",
+    "P06#70"
+   ],
+   "nli_contradiction_normalised": 0.8673,
+   "nli_contradiction_raw": 0.8673,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp08",
+   "gold": "terminology",
+   "pred": "none",
+   "ok": false,
+   "reason": "equal values, but of different periods or subjects",
+   "values": [
+    "1,500 MW",
+    "1.5 GW"
+   ],
+   "chunks": [
+    "P11#40",
+    "P06#27"
+   ],
+   "nli_contradiction_normalised": 0.0133,
+   "nli_contradiction_raw": 0.1431,
+   "baseline": "period"
+  },
+  {
+   "id": "cp09",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: 2022 vs 2023",
+   "values": [
+    "454 MW",
+    "736 MW"
+   ],
+   "chunks": [
+    "P05#26",
+    "P06#66"
+   ],
+   "nli_contradiction_normalised": 0.9949,
+   "nli_contradiction_raw": 0.9949,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp10",
+   "gold": "genuine",
+   "pred": "genuine",
+   "ok": true,
+   "reason": "same subject, period and scope, but the values disagree beyond their written precision",
+   "values": [
+    "489 TWh",
+    "487 TWh"
+   ],
+   "chunks": [
+    "H06#3",
+    "P05#6"
+   ],
+   "nli_contradiction_normalised": 0.0035,
+   "nli_contradiction_raw": 0.005,
+   "baseline": "period"
+  },
+  {
+   "id": "cp11",
+   "gold": "terminology",
+   "pred": "terminology",
+   "ok": true,
+   "reason": "30 GW and 31 GW are the same value at the precision written",
+   "values": [
+    "30 GW",
+    "31 GW"
+   ],
+   "chunks": [
+    "H06#2",
+    "P05#100"
+   ],
+   "nli_contradiction_normalised": 0.9136,
+   "nli_contradiction_raw": 0.9428,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp12",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "qualifiers differ - basis: expect* vs need*, target*; increment: new vs -",
+   "values": [
+    "29 GW",
+    "33 GW"
+   ],
+   "chunks": [
+    "P06#7",
+    "H07#3"
+   ],
+   "nli_contradiction_normalised": 0.0253,
+   "nli_contradiction_raw": 0.1586,
+   "baseline": "period"
+  },
+  {
+   "id": "cp13",
+   "gold": "genuine",
+   "pred": "genuine",
+   "ok": true,
+   "reason": "same subject, period and scope, but the values disagree beyond their written precision",
+   "values": [
+    "1,386 MW",
+    "1,386 GW"
+   ],
+   "chunks": [
+    "P05#24",
+    "P11#40"
+   ],
+   "nli_contradiction_normalised": 0.9757,
+   "nli_contradiction_raw": 0.0402,
+   "baseline": "period"
+  },
+  {
+   "id": "cp14",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "qualifiers differ - accounting: - vs gross; increment: added, new vs new",
+   "values": [
+    "16.2 GW",
+    "18.3 GW"
+   ],
+   "chunks": [
+    "P06#20",
+    "H07#2"
+   ],
+   "nli_contradiction_normalised": 0.9704,
+   "nli_contradiction_raw": 0.9867,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp15",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "qualifiers differ - stage: install* vs decommission*, install*; increment: new vs -",
+   "values": [
+    "19.1 GW",
+    "18.6 GW"
+   ],
+   "chunks": [
+    "H06#2",
+    "P05#19"
+   ],
+   "nli_contradiction_normalised": 0.9804,
+   "nli_contradiction_raw": 0.7225,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp16",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "one subject is nested in the other: european union / europe",
+   "values": [
+    "200 GW",
+    "260 GW"
+   ],
+   "chunks": [
+    "H07#2",
+    "P06#12"
+   ],
+   "nli_contradiction_normalised": 0.9218,
+   "nli_contradiction_raw": 0.9432,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp17",
+   "gold": "period",
+   "pred": "period",
+   "ok": true,
+   "reason": "periods differ: 2023- 2027 vs 2024- 2030",
+   "values": [
+    "2 GW",
+    "2.3 GW"
+   ],
+   "chunks": [
+    "P05#75",
+    "P06#91"
+   ],
+   "nli_contradiction_normalised": 0.958,
+   "nli_contradiction_raw": 0.9782,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp18",
+   "gold": "genuine",
+   "pred": "genuine",
+   "ok": true,
+   "reason": "same subject, period and scope, but the values disagree beyond their written precision",
+   "values": [
+    "1.7 GW",
+    "1.5 GW"
+   ],
+   "chunks": [
+    "P06#49",
+    "P13#4"
+   ],
+   "nli_contradiction_normalised": 0.0194,
+   "nli_contradiction_raw": 0.987,
+   "baseline": "genuine"
+  },
+  {
+   "id": "cp19",
+   "gold": "terminology",
+   "pred": "terminology",
+   "ok": true,
+   "reason": "1.9 GW and 2 GW are the same value at the precision written",
+   "values": [
+    "1.9 GW",
+    "2 GW"
+   ],
+   "chunks": [
+    "H07#2",
+    "P06#23"
+   ],
+   "nli_contradiction_normalised": 0.0006,
+   "nli_contradiction_raw": 0.0034,
+   "baseline": "period"
+  },
+  {
+   "id": "cp20",
+   "gold": "scope",
+   "pred": "scope",
+   "ok": true,
+   "reason": "qualifiers differ - segment: onshore vs -",
+   "values": [
+    "1.7 GW",
+    "3.7 GW"
+   ],
+   "chunks": [
+    "P06#50",
+    "P13#3"
+   ],
+   "nli_contradiction_normalised": 0.8065,
+   "nli_contradiction_raw": 0.9973,
+   "baseline": "genuine"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Validate with `python scripts/validate_eval.py` (default: fresh clone, restricti
 
 ## Queries: `test.jsonl` and `dev.jsonl`
 
-JSONL, one query per line. `test.jsonl` (>=50) is **test-only**: never tune, train or pick thresholds on it. `dev.jsonl` (~15, different questions) is for tuning.
+JSONL, one query per line. `test.jsonl` (>=50) is **test-only**: never tune, train or pick thresholds on it. `dev.jsonl` (42, different questions) is for tuning.
 
 ```json
 {"id":"t001","type":"exact|semantic|temporal|relational|multihop|conflict|missing","question":"...","answer":"...","evidence":["P02 :: verbatim quote"],"answerable":true,"notes":""}
@@ -31,3 +31,18 @@ JSONL, one query per line. `test.jsonl` (>=50) is **test-only**: never tune, tra
 - `split`: `dev` (tune verifier thresholds here) or `test` (report metrics here, never tune). The split is by **source document**: no document is cited by claims in both splits, so tuning cannot leak facts into the reported numbers. The validator enforces this, plus >=5 claims of each label per split.
 - `notes`: free text (why the label holds, caveats such as cross-source inconsistencies).
 - Near-duplicate claims are rejected only within the same label; minimal pairs with different labels (for example "12 turbines" vs "20 turbines") are intentional.
+
+## T10 extension of the dev data (2026-12-13)
+
+The dev side was extended for T10 abstention and verifier tuning (dev only; nothing in `test.jsonl` or in the `test` split of
+`verifier_claims.jsonl` changed):
+
+- `dev.jsonl` d017-d042: 10 answerable queries and 16 unanswerable (`missing`) queries, so the abstention threshold can be tuned
+  on more than the original 2 unanswerable dev questions. Each `missing` query records its absence search in `notes`. The
+  validator's dev range was widened to 10-60 for this.
+- `verifier_claims.jsonl` c061-c091 (`split: dev`): 31 claims (11 supported, 10 unsupported, 10 contradicted) citing only
+  documents that no `test`-split claim cites (split-by-document rule kept).
+- Drafted with AI assistance from dev-side documents, then every row checked and corrected by the author. Drafts, tooling and
+  the review sheet are in `data/labels/t10_drafts/` (`make_drafts.py`, `check_drafts.py`, `REVIEW.md`, `dropped.json`). Before
+  the merge: every quote verbatim in `data/raw` (strict validator), and the new questions checked against `test.jsonl` and
+  `data/train/intent.jsonl` with the T07 overlap rules (in-process, ids and scores only); 9 overlapping drafts were dropped.

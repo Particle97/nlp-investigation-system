@@ -237,11 +237,78 @@ contradictions:               # T09 (exam §4E)
     max_findings: 12
   nli:
     threshold: 0.5            # contradiction probability, either direction. Fixed, never tuned
-verification:
-  support_threshold: 0.5  # tune on eval/dev.jsonl only
-  abstain_below: 0.3
+verification:                 # T10 (exam §4F). Thresholds are TUNED on dev data only or FIXED as stated; never on test.
+  thresholds:                 # claim verdict (reasoning.verify): TUNED on the dev split of eval/verifier_claims.jsonl (61 claims),
+                              # PRIMARY chunk setting (evidence = the chunk holding each quote, as in the pipeline)
+    support: 0.4              # NLI entailment (number-normalised) needed for "supported". TUNED (grid floor 0.1, see grid)
+    contradict: 0.95          # NLI contradiction alone that makes "contradicted". TUNED
+    contradict_numeric: 0.0   # NLI contradiction needed when a number disagrees: 0 = a disagreeing number alone. TUNED
+                              # dev macro-F1 0.758 (reports/results/verifier_dev.json); a fit, not a held-out result
+  setting_thresholds:         # the comparison systems, re-tuned on dev per evidence setting (verifier_eval --tune); dev macro-F1
+    chunk:
+      nli_norm_tuned:       {support: 0.55, contradict: 0.3}                         # 0.710
+      full_minus_numeric:   {support: 0.55, contradict: 0.3}                         # 0.681
+      full_minus_grounding: {support: 0.4, contradict: 0.95, contradict_numeric: 0.0} # 0.787
+    quote:
+      full:                 {support: 0.1, contradict: 0.6, contradict_numeric: 0.1}  # 0.773
+      nli_norm_tuned:       {support: 0.5, contradict: 0.05}                         # 0.770
+      full_minus_numeric:   {support: 0.5, contradict: 0.05}                         # 0.753
+      full_minus_grounding: {support: 0.1, contradict: 0.6, contradict_numeric: 0.1}  # 0.789
+  tuning:                     # grid searched by `python -m nlpinv.eval.verifier_eval --tune` (dev split only)
+    objective: macro_f1       # macro-F1 over supported / unsupported / contradicted; ties -> closest to the 0.5 prior
+    grid: {support: [0.1, 0.95, 0.05], contradict: [0.05, 0.95, 0.05], contradict_numeric: [0.0, 0.95, 0.05]}   # [from, to, step]
+                              # support starts at 0.1, not 0: at 0 entailment leaves the decision (any grounded claim with
+                              # matching numbers passes, no inference is ever flagged). On dev 0.0 beat 0.1 by one claim
+                              # (macro-F1 0.773 vs 0.758), because the short quotes leave out the subject and NLI says neutral
+  premise_sentences: 3        # FIXED: sentences of a cited chunk used as the NLI premise (most related to the claim)
+  premise_context: 1          # previous prose sentence prepended to each premise sentence. ONE dev experiment (T10 notes):
+                              # kept because dev improved (chunk-setting macro-F1 0.744 -> 0.758; abstention BA 0.77 -> 0.79)
+  premise_min_word_share: 0.25     # FIXED: a "sentence" with under 25% lowercase words is a table row, chart axis, reference
+                                   # or contents line (20% of PDF/HTML sentences in a 300-chunk sample), never an NLI premise:
+                                   # NLI reads "Empire Wind 2024 ... Edison Chouest Offshore, Equinor/BP" as "developed by
+                                   # Edison Chouest". A claim from a table chunk can at best be an inference (figures match).
+                                   # Reference-list entries (URL, or a sentence opening with a quote) are skipped too.
+  self_check:                 # baseline: the LLM asked whether the claim is supported (not used by the system)
+    max_new_tokens: 6
+  bootstrap: {n: 2000, seed: 13}   # 95% percentile intervals over claims (test report) / queries
+  policy:
+    inferences: true          # unsupported but fully grounded claims go to Answer.inferences (flagged), not dropped
+    inferences_need_numbers: true  # FIXED policy from dev evidence: 0 of 4 number-less inference moves were correct (dev
+                              # run 4, author-confirmed labels). A claim without numbers is supported or dropped.
+    repair_citations: true    # a claim failing against its cited chunk is re-checked against the other chunks shown to the
+                              # model; the citation is corrected if one supports it (the small LLMs often cite the wrong [n])
+  coverage:                   # does the answer cover the question? -> missing_information, retry, abstain
+    threshold: 0.7            # abstain below this aspect coverage after one retry. TUNED on eval/dev.jsonl (42 queries, 18
+                              # unanswerable): the author's pre-set rule, max balanced accuracy of abstention on the 1.5B runs,
+                              # applied to the final configuration's curve (premise_context 1): 0.81 at 0.7. Was 0.85 when
+                              # picked on the earlier configuration. Curve is flat (T10 notes, generation_dev_tau_curve.csv)
+    grid: [0.0, 1.0, 0.05]
+    rare_term_max_df: 0.02    # FIXED prior: a question word in at most 2% of the text chunks is a key term the answer must contain
+    term_pos: [NOUN, ADJ]     # FIXED: only nouns/adjectives can be key terms (spaCy POS of the question); verbs never
+    answer_types:             # FIXED cue lists: the kind of value the question asks for -> number kinds that answer it
+      currency: {cues: [cost, costs, price, prices, paid, pay, budget, revenue, impairment, invested, investment, spent, sold for,
+                        strike price, worth], kinds: [currency, price]}
+      length:   {cues: [how long, length, how deep, depth, distance, how far, diameter, height], kinds: [length]}
+      share:    {cues: [what share, what percentage, what proportion, what percent], kinds: [percent, pp]}
+      date:     {cues: [when, what year, which year, what date], kinds: [date]}
+      name:     {cues: [who, which company, which developer, which port, which firm, which organisation, which organization,
+                        which country], kinds: [name]}
+      count:    {cues: [how many], kinds: [count, number]}
+      amount:   {cues: [how much, how large, how big, by how much, what capacity, what is the capacity, what was the capacity,
+                        capacity of], kinds: [power, energy, currency, price, percent, pp, count, number, length, area]}
+    ignore_names: [what, how, which, who, whom, when, where, why, did, does, do, is, was, were, are, according, has, have,
+                   in, by, from, the, a, an]
+    ignore_terms: [rise, rose, risen, fall, fell, fallen, increase, increased, decrease, decreased, grow, grew, grown, change,
+                   changed, compare, compared, comparison, differ, difference, much, many, more, less, larger, smaller, higher,
+                   lower, largest, biggest, smallest, mention, mentioned, say, says, said, state, stated, report, reports,
+                   reported, according, give, given, list, name, named, describe, described, between]
+                              # FIXED: question phrasing, never a key term of the answer (the rare-term check skips them)
+  retry:
+    k: 8                      # FIXED: new chunks fetched for the missing aspects in the one extra retrieval round
+    rounds: 1
 generation:
-  max_context_tokens: 2048
+  max_context_tokens: 2048    # evidence budget in LLM tokens (exam §G varies it in T11)
+  per_chunk_tokens: 300
   max_new_tokens: 256
 enrich:                       # T04. Rule/prompt changes here change the enrichment cache keys.
   enabled: true
@@ -273,6 +340,9 @@ enrich:                       # T04. Rule/prompt changes here change the enrichm
     label_map: {PER: PER, ORG: ORG, LOC: GPE}   # MISC dropped (noisy)
     stop_entities: [Wind, Offshore, Onshore, Cost, Costs, LCOE, CAPEX, OPEX, "O & M", "O&M", ONDP, ONDPs, OREC, ORECs, WACC, CSP, IRA, OWDB, Total, Source, Figure, Table]  # generic words / acronyms of non-organisations the model tags as ORG (found by counting the top ORGs in the corpus)
     label_overrides: {"wood mackenzie": ORG}   # a consultancy the model calls a person (75 mentions)
+    quantity_kinds: [power, energy, currency, price, length, area, voltage, pp, count]   # T10: kinds of the shared number
+                               # parser (config `numbers`) stored as QUANTITY; PERCENT always. Bare numbers (kind number) are
+                               # never stored: only the T10 verifier reads them, straight from the text
   csv_entities:                # light entities derived from chunk metadata, not stored (see enrich.ner.csv_entities)
     gpe_keys: [Area]           # group key -> GPE
     entity_key: entity         # GPE if the doc has a 'code' column, else TECHNOLOGY
@@ -305,3 +375,20 @@ enrich:                       # T04. Rule/prompt changes here change the enrichm
     "European Union": ["eu", "e u", "european union"]
     "Orsted": ["orsted", "oersted"]
     "Ofgem": ["ofgem", "office of gas and electricity markets"]
+numbers:                      # T10 shared number parser (src/nlpinv/numbers.py), used by T04 NER and the T10 verifier.
+                              # Word lists only, no thresholds. Changing them changes the enrichment cache key (rebuild).
+  scales: {thousand: 1.0e3, million: 1.0e6, billion: 1.0e9, trillion: 1.0e12, bn: 1.0e9, mn: 1.0e6}   # "m" = million
+                              # only right after a currency ("£5m"); after any other number "m" is metres ("5 m")
+  currencies:                 # code -> how it is written (symbols before the number, codes and words before or after)
+    GBP: ["£", GBP, pounds, pound sterling]
+    USD: ["$", "US$", USD, dollars, US dollars]
+    EUR: ["€", EUR, euros, euro]
+  minor_units: {cents: [USD, 0.01]}   # "24.15 cents/kWh" -> 0.2415 USD/kWh (EIA pages are US)
+  count_nouns: [turbine, project, contract, home, household, job, country, TSO, member, wind farm, site, vessel, lease area,
+                bid, auction, round, operating project, employee, worker, people, company, developer, unit, foundation,
+                monopile, substation, interconnector, cable, port, state, region, offshore wind farm]
+                              # "12 turbines", "17,394 direct jobs" (one adjective allowed between number and noun)
+  count_max_gap_words: 1
+  label_words: [round, task, figure, fig, table, phase, article, section, chapter, annex, page, "no", number, tier, scope,
+                stage, item, step, version, edition, part, appendix, box, note, ref, footnote, reference]
+                              # a bare number right after these is a label, not a value ("Round 4", "Figure 31")

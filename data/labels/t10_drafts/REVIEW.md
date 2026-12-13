@@ -1,0 +1,190 @@
+# T10 drafts for author review (AI-drafted, NOT verified)
+
+Tick `[x]` to accept, or write a correction. Nothing here is in `eval/` yet.
+
+Automatic checks (`check_drafts.py`): validator on eval/ + drafts merged, strict: 0 errors (DEV_RANGE widened in-process: dev.jsonl would hold 42 queries, the validator allows 10-25). T07 overlap of the new questions vs eval/test.jsonl, data/train/intent.jsonl: 0 lexical fails, 0 cosine flags (max cosine 0.7854 vs test, 0.8316 vs train). Vs the old dev questions: [['d021', 'd004', ['jaccard'], 0.5, 0.1538]] (same doc, different field; kept).
+
+Dropped after the overlap check (draft ids, before renumbering): {'d019': 'test overlap', 'd024': 'test overlap', 'd036': 'test overlap', 'd044': 'test overlap', 'd028': 'train overlap', 'd029': 'train overlap', 'd030': 'train overlap', 'd048': 'test overlap (round 2)', 'd049': 'train overlap (round 2)'}
+
+## A. New dev queries (10 answerable, 16 missing)
+
+- [x] **d017** `exact` How many turbines will the Dogger Bank wind farm be fitted with?
+  - answer: 277 Haliade-X 13 MW turbines.
+  - evidence: P13 :: The wind farm will be fitted with 277 Haliade-X 13 MW turbines
+- [x] **d018** `exact` How much did RWE pay Vattenfall for the Norfolk Offshore Wind Zone?
+  - answer: Nearly GBP 1 billion (December 2023).
+  - evidence: P13 :: RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion
+  - FIX: answer -> "Nearly GBP 1 billion" (year not in the quote).
+- [x] **d019** `temporal` When was the Seagreen offshore wind farm commissioned?
+  - answer: October 2023.
+  - evidence: P13 :: Seagreen was commissioned in October 2023
+- [x] **d020** `semantic` Why did Orsted cancel the Ocean Wind 1 and 2 projects?
+  - answer: Rising interest rates, high inflation and supply chain delays.
+  - evidence: H03 :: developer Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays
+- [x] **d021** `exact` What was the average retail electricity price in Rhode Island in EIA's 2024 profile?
+  - answer: 24.15 cents/kWh.
+  - evidence: H05 :: Average retail price (cents/kWh) 24.15
+- [x] **d022** `temporal` By how much did global renewable power capacity grow in 2024, according to IRENA?
+  - answer: By 585 GW (+15.1%), to 4 448 GW.
+  - evidence: P09 :: Renewable power capacity increased by 585 GW (+15.1%) in 2024.
+  - evidence: P09 :: At the end of 2024, global renewable power capacity amounted to 4 448 GW.
+- [x] **d023** `semantic` According to ENTSO-E's President, what does connecting offshore wind generation to the grid require?
+  - answer: Close coordination and involvement of all European stakeholders (TSOs, generators, manufacturers, governments) acting together.
+  - evidence: H10 :: The ONDPs presented today emphasise the need for close coordination and involvement of all European stakeholders
+  - FIX: add H10 evidence quotes: the preceding sentence ("Connecting offshore wind generation to the grid is a challenge for all TSOs in Europe, as well as for generators, manufacturers, national governments and all other interested parties") and "Only by acting together will be able to successfully meet this tremendous challenge".
+- [x] **d024** `temporal` When were the UK's CfD Allocation Round 5 results announced, and how much capacity did the round deliver?
+  - answer: September 2023; 3.7 GW (95 contracts).
+  - evidence: P13 :: In September 2023, CfD Allocation Round 5 results were announced which delivered 3.7 GW of capacity, awarding 95 contracts
+- [x] **d025** `conflict` What share of the UK's electricity came from wind in 2023?
+  - answer: About 29%: IEA Wind gives 28.7% of electricity production (close to 29% of demand); WindEurope gives 29% for the UK. Rounding/terminology difference, not a genuine conflict.
+  - evidence: P13 :: Wind energy, on the other hand, accounted for a record 28.7% of total electricity production
+  - evidence: H07 :: Wind met at least 20% of electricity demand in another eight countries: Germany (31%), the UK (29%)
+  - notes: Terminology/rounding case (28.7% of production vs 29% of demand); must not be flagged as genuine.
+  - FIX: notes -> scope difference (28.7% of production vs 29% of demand), not genuine.
+- [x] **d026** `exact` What share of all new power capacity added worldwide in 2024 was renewable, according to IRENA?
+  - answer: 92.5% (up from 85.8% in 2023).
+  - evidence: P09 :: The share of renewables in total capacity expansion has increased significantly in 2024 and reached 92.5%, compared to 85.8% in 2023.
+- [x] **d027** `missing` How many jobs has the Dogger Bank wind farm created?
+  - answer: Not answerable: Dogger Bank appears with capacity, turbine model and first-turbine date only.
+  - notes: Absence check: 'Dogger Bank' within 300 chars of jobs|employ|workforce|workers -> 0 chunks.
+- [x] **d028** `missing` What is the water depth at the Sunrise Wind project site?
+  - answer: Not answerable: Sunrise Wind appears in capacity, lease-area and offtake tables; water depth is given only as regional averages.
+  - notes: Absence check: 'Sunrise Wind' within 300 chars of depth|metres|meters|feet|miles|km -> only lease-area tables (km2) and a construction footnote.
+- [x] **d029** `missing` When will the Pentland Floating Offshore Wind Farm begin commercial operation?
+  - answer: Not answerable: P13 says the 100 MW project completed its offshore surveys and will power ~70,000 homes; no operation date.
+  - notes: Absence check: 'Pentland' within 300 chars of operation|commission|online|2025-2028|turbines -> 0 chunks.
+- [x] **d030** `missing` What is the rotor diameter of the Haliade-X 13 MW turbine?
+  - answer: Not answerable: Haliade-X appears with ratings (13 MW, 15.5 MW, 17-18 MW plans) and a patent settlement; no rotor diameter.
+  - notes: Absence check: 'Haliade' within 300 chars of rotor|diameter|blade|metres -> P01#221 (Mingyang 280 m rotor, different turbine), P01#261 (reference title). Regex 'Haliade[^.]{0,200}' reviewed by hand.
+- [x] **d031** `missing` Who is the Secretary-General of ENTSO-E?
+  - answer: Not answerable: H10 names ENTSO-E's President (Zbynek Boldis) and Chair of the Board (Damian Cortinas), not a Secretary-General.
+  - notes: Absence check: 'ENTSO-E' within 300 chars of Secretary-General|CEO|chief executive|director general -> 0 chunks.
+- [x] **d032** `missing` How many seabird collisions were recorded at the European Offshore Wind Deployment Centre?
+  - answer: Not answerable: P13 says a EUR 3 million radar/AI study showed how seabirds avoid offshore wind farms; no collision count.
+  - notes: Absence check: 'seabird|Aberdeen|EOWDC' within 300 chars of collision|fatalit|killed|N birds -> only P11#77-78 (generic vessel-collision risk).
+- [x] **d033** `missing` What is the budget of the Carbo4Power project?
+  - answer: Not answerable: P13 describes Carbo4Power's aims and ORE Catapult's role; no budget.
+  - notes: Absence check: 'Carbo4Power' within 300 chars of EUR|budget|million|funding -> 0 chunks.
+- [x] **d034** `missing` What was the average wholesale electricity price in Rhode Island in 2024?
+  - answer: Not answerable: H05 gives the average RETAIL price (24.15 cents/kWh), not a wholesale price.
+  - notes: Absence check: 'Rhode Island' within 300 chars of wholesale -> 0 chunks. Near miss by design: retail price is present.
+- [x] **d035** `missing` How large was the impairment Orsted recorded for cancelling Ocean Wind 1 and 2?
+  - answer: Not answerable: H03 and the DOE reports give the cancellation, capacity (2,400 MW) and reasons; no financial charge.
+  - notes: Absence check: 'Ocean Wind' within 300 chars of impairment|write-down|write-off|charge|billion|loss -> 0 chunks.
+- [x] **d036** `missing` How many turbines will Empire Wind 1 use?
+  - answer: Not answerable: Empire Wind 1 appears with capacity (810/816 MW), offtake and status only.
+  - notes: Absence check: 'Empire Wind' within 300 chars of turbines|MW turbine -> P02#92 (Vineyard Wind footnote), P02#215 (reference title). No count.
+- [x] **d037** `missing` How much revenue did the Crown Estate raise from the Celtic Sea floating wind leasing round?
+  - answer: Not answerable: P13 says the round's capacity was raised from 4 GW to 4.5 GW and it runs in 2024; no revenue.
+  - notes: Absence check: 'Celtic Sea' within 300 chars of GBP|option fee|billion|million|revenue -> P13#4 only (onshore CfD strike price in the preceding sentence).
+- [x] **d038** `missing` What is the capacity of the Thor offshore wind farm in Denmark?
+  - answer: Not answerable: Thor is not mentioned in the corpus.
+  - notes: Absence check: whole-word 'Thor' -> 0 chunks.
+- [x] **d039** `missing` What is the transmission capacity of the NeuConnect interconnector?
+  - answer: Not answerable: NeuConnect is not mentioned in the corpus.
+  - notes: Absence check: 'NeuConnect' -> 0 chunks.
+- [x] **d040** `missing` Which port is being used to assemble the turbines for the Dogger Bank wind farm?
+  - answer: Not answerable: Dogger Bank appears with capacity, turbine model and installation dates only.
+  - notes: Absence check: 'Dogger Bank' within 300 chars of port|harbour|harbor|quay|marshal -> 0 chunks.
+- [x] **d041** `missing` How deep is the water at the Pentland Floating Offshore Wind Farm site?
+  - answer: Not answerable: P13 gives the 100 MW size, the Caithness location and the survey milestone only.
+  - notes: Absence check: 'Pentland' within 300 chars of depth|metres|meters|km|miles -> P13#10 only (survey sentence, no depth).
+- [x] **d042** `missing` How many staff does ENTSO-E employ?
+  - answer: Not answerable: H10 gives ENTSO-E's 40 member TSOs and 36 countries, not its staff.
+  - notes: Absence check: 'ENTSO-E' within 300 chars of staff|employees|employs|headcount -> 0 chunks. Near miss by design: member counts are present.
+
+## B. New dev verifier claims (31: supported 11, unsupported 10, contradicted 10)
+
+- [x] **c061** `supported` Seagreen, Scotland's largest offshore wind farm, has a capacity of 1,100 MW.
+  - evidence: P13 :: Seagreen was commissioned in October 2023, which is now Scotland's largest offshore wind farm at 1.1 GW
+  - notes: Unit conversion: 1.1 GW = 1,100 MW.
+- [x] **c062** `supported` The UK's renewable energy capacity grew by 2,700 MW in 2023.
+  - evidence: P13 :: The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy.
+  - notes: Unit conversion. 'UK' comes from the document (IEA Wind UK country report).
+  - FIX: remove "The UK's" from the claim (UK not in the quote).
+- [x] **c063** `supported` RWE bought the Norfolk Offshore Wind Zone from Vattenfall for almost £1 billion.
+  - evidence: P13 :: RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion
+  - notes: Currency symbol (GBP vs £) and bound word (nearly vs almost).
+- [x] **c064** `supported` At the end of 2024, renewable power capacity worldwide totalled 4,448 GW.
+  - evidence: P09 :: At the end of 2024, global renewable power capacity amounted to 4 448 GW.
+  - notes: Thousands separator: space vs comma.
+- [x] **c065** `supported` Global wind capacity additions were 113.2 GW in 2024, of which China contributed 79.9 GW.
+  - evidence: P09 :: Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024.
+  - evidence: P09 :: China led the expansion, contributing to more than two-thirds of the total capacity added (+79.9 GW)
+  - notes: Multi-evidence (two sentences of one document).
+- [x] **c066** `supported` The 704-MW Revolution Wind project is located offshore of Rhode Island.
+  - evidence: H03 :: started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project located offshore of Rhode Island
+- [x] **c067** `supported` Wind made up 56% of Denmark's electricity mix.
+  - evidence: H07 :: Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively.
+  - notes: Needs 'respectively' resolved.
+- [x] **c068** `supported` ENTSO-E's 40 member TSOs represent 36 countries.
+  - evidence: H10 :: The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe's electricity system
+- [x] **c069** `supported` The UK offshore wind workforce numbered 32,257, of whom 17,394 held direct jobs.
+  - evidence: P13 :: The current offshore wind energy workforce is 32,257, up 4% from 2022.
+  - evidence: P13 :: This is made up of 17,394 direct jobs and 14,863 indirect jobs.
+  - notes: Bare counts.
+  - FIX: remove "UK" from the claim (UK not in the quote).
+- [x] **c070** `supported` Europe's new offshore wind installations grew from 2.5 GW in 2022 to 3.8 GW in 2023.
+  - evidence: H06 :: In 2022 new wind installations in Europe amounted to 19.1 GW (16.7 GW onshore and 2.5 GW offshore)
+  - evidence: P06 :: New offshore wind installations in Europe were a record 3.8 GW
+  - notes: Multi-document support. P06 is already a dev-claim document.
+- [x] **c071** `supported` The Coastal Virginia Offshore Wind Commercial Project has a capacity of about 1.3 GW.
+  - evidence: H03 :: Dominion Energy built the first monopile at the 1,265-MW Coastal Virginia Offshore Wind (CVOW) Commercial Project
+  - notes: Rounding: 1,265 MW is about 1.3 GW (within the written precision of '1.3 GW' plus 'about').
+- [x] **c072** `unsupported` Seagreen uses turbines rated at 10.1 MW.
+  - evidence: P13 :: The average rating of new offshore turbines installed was 10.1 MW with the completion of Seagreen
+  - notes: Hard negative: 10.1 MW is the average over all new UK offshore turbines in 2023 (incl. Neart na Gaoithe, Dogger Bank A), not Seagreen's rating.
+- [x] **c073** `unsupported` RWE plans to complete the Norfolk Offshore Wind Zone projects by 2027.
+  - evidence: P13 :: All three projects have been awarded consent and, at 4.2 GW, once complete, will form one of the largest developments worldwide
+- [x] **c074** `unsupported` The turbines of the South Fork Wind project were supplied by Siemens Gamesa.
+  - evidence: H03 :: It consists of 12 turbines located off the coast of Long Island, New York.
+- [x] **c075** `unsupported` Global wind capacity additions in 2024 were the second highest on record.
+  - evidence: P09 :: Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024.
+  - notes: 2023 was the record; the evidence does not rank 2024.
+  - KEEP as unsupported: the evidence does not rank 2024 against years before 2023.
+- [x] **c076** `unsupported` ENTSO-E's first Offshore Network Development Plans estimate grid investment needs of EUR 400 billion.
+  - evidence: H10 :: Offshore Network Development Plans highlight the financial and technical needs for grids to be developed and upgraded
+- [x] **c077** `unsupported` Vineyard Wind 1 uses turbines rated at 13 MW.
+  - evidence: H03 :: The project under construction is the 800-MW Vineyard Wind 1 project located offshore of Martha's Vineyard, Massachusetts
+  - notes: True elsewhere (P02 first power of 13-MW turbines), but not in the given evidence.
+- [x] **c078** `unsupported` Sweden installed 1.9 GW of new wind capacity in 2023, mostly in its northern regions.
+  - evidence: H07 :: Sweden was third with 1.9 GW of new capacity installed, all onshore.
+  - notes: Only part supported (the region is not stated).
+- [x] **c079** `unsupported` The Pentland Floating Offshore Wind Farm will use seven floating turbines.
+  - evidence: P13 :: This marks a significant milestone in the development of this 100 MW project, which will be located off the coast of Caithness in Scotland.
+- [x] **c080** `unsupported` The Rhode Island electricity profile shows that natural gas plants made up 2,322 MW of the state's net summer capacity.
+  - evidence: H05 :: Net summer capacity (megawatts) 2,322
+  - notes: Hard negative: 2,322 MW is total net summer capacity; the gas share is not given (natural gas is only named as the primary energy source elsewhere in the table).
+- [x] **c081** `unsupported` The UK's first offshore wind champion recommended building 10 new ports.
+  - evidence: P13 :: This report outlined six key areas of opportunity for the U.K. offshore wind industry
+  - FIX: add the preceding P13 sentence naming Tim Pick as the U.K.'s first offshore wind champion as extra evidence.
+- [x] **c082** `contradicted` Seagreen was commissioned in October 2022.
+  - evidence: P13 :: Seagreen was commissioned in October 2023
+  - notes: Date swap.
+- [x] **c083** `contradicted` The UK's renewable energy capacity grew by 3.7 GW in 2023.
+  - evidence: P13 :: The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy.
+  - notes: Number swap (3.7 GW is the AR5 figure elsewhere in the document).
+  - FIX: remove "The UK's" from the claim (UK not in the quote).
+- [x] **c084** `contradicted` Average load factors for UK offshore wind rose in 2023, to 39.7%.
+  - evidence: P13 :: Average load factors for offshore wind were 39.7% and 24.5% for onshore wind, both down from 2022 due to lower wind speeds
+  - notes: Direction swap; the number is right.
+  - FIX: remove "UK" from the claim (UK not in the quote).
+- [x] **c085** `contradicted` Global renewable power capacity reached 4,448 MW at the end of 2024.
+  - evidence: P09 :: At the end of 2024, global renewable power capacity amounted to 4 448 GW.
+  - notes: Unit slip (MW vs GW, 1000x).
+- [x] **c086** `contradicted` The 924-MW Sunrise Wind project is expected to come on line in 2025.
+  - evidence: H03 :: The 924-MW Sunrise Wind project is one of two active projects that New York State awarded in February, and developers Orsted and Eversource expect to bring it on line in 2026.
+  - notes: Year swap.
+- [x] **c087** `contradicted` ENTSO-E's 40 member TSOs represent 40 countries.
+  - evidence: H10 :: The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe's electricity system
+- [x] **c088** `contradicted` Denmark had the lowest share of wind in its electricity mix among European countries.
+  - evidence: H07 :: Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively.
+- [x] **c089** `contradicted` The UK offshore wind workforce fell by 4% from 2022.
+  - evidence: P13 :: The current offshore wind energy workforce is 32,257, up 4% from 2022.
+  - notes: Direction swap.
+- [x] **c090** `contradicted` Of the 18.3 GW of new wind capacity Europe installed in 2023, 79% was offshore.
+  - evidence: H07 :: Europe installed 18.3 GW of new wind capacity in 2023 (gross installations). Onshore wind made up 79% of new installations for a total of 14.5 GW.
+  - notes: Entity/segment swap (onshore -> offshore).
+- [x] **c091** `contradicted` Rhode Island's net summer capacity of 2,322 MW in 2024 ranked first among US states.
+  - evidence: H05 :: Net summer capacity (megawatts) 2,322 49
+  - notes: Rank 49 in the table.

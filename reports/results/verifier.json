@@ -1,0 +1,3848 @@
+{
+ "split": "test",
+ "primary_setting": "chunk",
+ "premise_context": 1,
+ "quotes_not_located": [
+  "c059",
+  "c060"
+ ],
+ "settings": {
+  "chunk": {
+   "split": "test",
+   "setting": "chunk",
+   "n": 30,
+   "label_counts": {
+    "supported": 10,
+    "unsupported": 10,
+    "contradicted": 10
+   },
+   "systems": {
+    "nli_raw_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.75,
+       "recall": 0.6,
+       "f1": 0.6666666666666665
+      },
+      "unsupported": {
+       "precision": 0.5555555555555556,
+       "recall": 1.0,
+       "f1": 0.7142857142857143
+      },
+      "contradicted": {
+       "precision": 1.0,
+       "recall": 0.4,
+       "f1": 0.5714285714285715
+      },
+      "macro_f1": 0.6507936507936508,
+      "accuracy": 0.6666666666666666,
+      "supported_vs_not": {
+       "precision": 0.75,
+       "recall": 0.6,
+       "f1": 0.6666666666666665
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 6,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 10,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "nli_norm_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.75,
+       "recall": 0.6,
+       "f1": 0.6666666666666665
+      },
+      "unsupported": {
+       "precision": 0.5882352941176471,
+       "recall": 1.0,
+       "f1": 0.7407407407407407
+      },
+      "contradicted": {
+       "precision": 0.8,
+       "recall": 0.4,
+       "f1": 0.5333333333333333
+      },
+      "macro_f1": 0.6469135802469136,
+      "accuracy": 0.6666666666666666,
+      "supported_vs_not": {
+       "precision": 0.75,
+       "recall": 0.6,
+       "f1": 0.6666666666666665
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 6,
+       "unsupported": 3,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 10,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "nli_norm_tuned": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      },
+      "unsupported": {
+       "precision": 0.6666666666666666,
+       "recall": 1.0,
+       "f1": 0.8
+      },
+      "contradicted": {
+       "precision": 0.8,
+       "recall": 0.4,
+       "f1": 0.5333333333333333
+      },
+      "macro_f1": 0.7111111111111111,
+      "accuracy": 0.7333333333333333,
+      "supported_vs_not": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 8,
+       "unsupported": 1,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 10,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "full": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      },
+      "unsupported": {
+       "precision": 0.6153846153846154,
+       "recall": 0.8,
+       "f1": 0.6956521739130435
+      },
+      "contradicted": {
+       "precision": 0.5714285714285714,
+       "recall": 0.4,
+       "f1": 0.47058823529411764
+      },
+      "macro_f1": 0.6554134697357205,
+      "accuracy": 0.6666666666666666,
+      "supported_vs_not": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 8,
+       "unsupported": 1,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 8,
+       "contradicted": 2
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "full_minus_numeric": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      },
+      "unsupported": {
+       "precision": 0.6666666666666666,
+       "recall": 1.0,
+       "f1": 0.8
+      },
+      "contradicted": {
+       "precision": 0.8,
+       "recall": 0.4,
+       "f1": 0.5333333333333333
+      },
+      "macro_f1": 0.7111111111111111,
+      "accuracy": 0.7333333333333333,
+      "supported_vs_not": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 8,
+       "unsupported": 1,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 10,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "full_minus_grounding": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      },
+      "unsupported": {
+       "precision": 0.6153846153846154,
+       "recall": 0.8,
+       "f1": 0.6956521739130435
+      },
+      "contradicted": {
+       "precision": 0.5714285714285714,
+       "recall": 0.4,
+       "f1": 0.47058823529411764
+      },
+      "macro_f1": 0.6554134697357205,
+      "accuracy": 0.6666666666666666,
+      "supported_vs_not": {
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1": 0.8000000000000002
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 8,
+       "unsupported": 1,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 8,
+       "contradicted": 2
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 4,
+       "contradicted": 4
+      }
+     }
+    },
+    "llm_selfcheck_1.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.43478260869565216,
+       "recall": 1.0,
+       "f1": 0.6060606060606061
+      },
+      "unsupported": {
+       "precision": 0.5714285714285714,
+       "recall": 0.4,
+       "f1": 0.47058823529411764
+      },
+      "contradicted": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "macro_f1": 0.35888294711824126,
+      "accuracy": 0.4666666666666667,
+      "supported_vs_not": {
+       "precision": 0.43478260869565216,
+       "recall": 1.0,
+       "f1": 0.6060606060606061
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 10,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 6,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 7,
+       "unsupported": 3,
+       "contradicted": 0
+      }
+     }
+    },
+    "llm_selfcheck_0.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.4,
+       "recall": 1.0,
+       "f1": 0.5714285714285715
+      },
+      "unsupported": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "contradicted": {
+       "precision": 0.6,
+       "recall": 0.3,
+       "f1": 0.4
+      },
+      "macro_f1": 0.3238095238095238,
+      "accuracy": 0.43333333333333335,
+      "supported_vs_not": {
+       "precision": 0.4,
+       "recall": 1.0,
+       "f1": 0.5714285714285715
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 10,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 8,
+       "unsupported": 0,
+       "contradicted": 2
+      },
+      "contradicted": {
+       "supported": 7,
+       "unsupported": 0,
+       "contradicted": 3
+      }
+     }
+    }
+   },
+   "per_claim": [
+    {
+     "id": "c005",
+     "gold": "supported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm.",
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years.",
+      "Green energy developer Ørsted’s 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW. Its associated transmission assets, which connect to National Grid’s electricity transmission network at Killingholme, are the most valuable yet brought to market through Ofgem’s OFTO regime."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9983,
+     "contra_norm": 0.0015,
+     "entail_raw": 0.9981,
+     "contra_raw": 0.0028,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c006",
+     "gold": "supported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity.",
+      "Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country.",
+      "Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country. An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9952,
+     "contra_norm": 0.0015,
+     "entail_raw": 0.9933,
+     "contra_raw": 0.0012,
+     "numbers": [
+      {
+       "text": "8.1 per cent",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c007",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#0"
+     ],
+     "premises": [
+      "Developers plan to add 6 gigawatts of U.S. offshore wind capacity through 2029 Data source: U.S.",
+      "These additions include projects off the coasts of New Jersey, Maryland, and Virginia, as well as on Lake Erie, near Cleveland, Ohio. In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States.",
+      "In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States. Since then, one additional project, the Coastal Virginia Offshore Wind Project , began commercial operation in 2021."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9976,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.9978,
+     "contra_raw": 0.0008,
+     "numbers": [
+      {
+       "text": "2016",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c008",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "However, offshore wind electricity generation is generally more expensive than land-based energy sources. Siting offshore wind on the Outer Continental Shelf requires a lease from the U.S.",
+      "BOEM has held lease sales at several sites on the eastern seaboard since 2013. Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability, additional construction, or transmission interconnection.",
+      "Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability, additional construction, or transmission interconnection. So far this year, BOEM has announced two offshore wind lease sales."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9922,
+     "contra_norm": 0.0019,
+     "entail_raw": 0.9922,
+     "contra_raw": 0.0019,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c010",
+     "gold": "supported",
+     "chunk_ids": [
+      "P10#79"
+     ],
+     "premises": [
+      "HydropowerGeothermal 54.5% 71.9% 82.1% 53.5% Figure S3 Global weighted average LCOE reduction and capacity factor from newly commissioned, utility-scale renewable power technologies, 2023 Note: The colour shading indicates the year-on-year percentage LCOE reduction (increase or decrease), starting from top (0%) to bottom (25%).",
+      "China accounted for 65% of the total offshore capacity additions. Indeed, driven by China’s share in new capacity additions and the commissioning of projects in new markets, the global weighted average cost of electricity of new projects saw a decrease of 7% in 2023, compared to 2022, from USD 0.080/kWh to USD 0.075/kWh.",
+      "Indeed, driven by China’s share in new capacity additions and the commissioning of projects in new markets, the global weighted average cost of electricity of new projects saw a decrease of 7% in 2023, compared to 2022, from USD 0.080/kWh to USD 0.075/kWh. Between 2022 and 2023, the global weighted average total installed costs of offshore wind decreased from USD 3 478/kW to USD 2 800/kW, while the weighted average capacity factor for newly-commissioned projects fell slightly, from 42% in 2022 to 41% in 2023."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.995,
+     "contra_norm": 0.0041,
+     "entail_raw": 0.9954,
+     "contra_raw": 0.002,
+     "numbers": [
+      {
+       "text": "USD 3 478/kW",
+       "kind": "price",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "USD 2 800/kW",
+       "kind": "price",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c011",
+     "gold": "supported",
+     "chunk_ids": [
+      "P18#4",
+      "P02#8"
+     ],
+     "premises": [
+      "Market Growth as of May 31, 2023, While Inflationary Cost Increases May Hinder Near-Term Growth • U.S. offshore wind energy target set in March 2021 for 30 gigawatts (GW) by 2030 with pathway to 110 GW by 2050 • 42,730 megawatts (MW) of policy commitments from seven eastern states by 2040 • 52,687 MW is estimated in total project pipeline • 42 MW of installed capacity.",
+      "Market Growth as of May 31, 2023, While Inflationary Cost Increases May Hinder Near-Term Growth • U.S. offshore wind energy target set in March 2021 for 30 gigawatts (GW) by 2030 with pathway to 110 GW by 2050 • 42,730 megawatts (MW) of policy commitments from seven eastern states by 2040 • 52,687 MW is estimated in total project pipeline • 42 MW of installed capacity. Locations of U.S. offshore wind energy pipeline activity and Call Areas as of May 31, 2023.",
+      "Offshore Wind Energy Pipeline by Classification Status Status Description Total (Megawatts) Operating The project is fully operational with all wind turbines generating power to the grid. 42 Under Construction All permitting processes completed.",
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation.",
+      "Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation. The U.S. offshore wind energy pipeline had 4,097 MW under construction as of May 31, 2024.",
+      "By May 31, 2024, the U.S. offshore wind energy project development and operational pipeline reached a potential generating capacity of 80,523 MW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0163,
+     "contra_norm": 0.0179,
+     "entail_raw": 0.0135,
+     "contra_raw": 0.0096,
+     "numbers": [
+      {
+       "text": "42 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "May 2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "174 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "May 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c012",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm.",
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years.",
+      "Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years. Green energy developer Ørsted’s 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.0007,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "£4 billion",
+       "kind": "currency",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "Contradicted"
+     }
+    },
+    {
+     "id": "c013",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "sites, generation per GVA, and load factors.",
+      "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland.",
+      "An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW). Scotland accounted for nearly all of this additional capacity, primarily from Moray West (882 MW) and Neart Na Gaoithe (224 MW)."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0022,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0027,
+     "numbers": [],
+     "grounding_missing": [
+      "EDP",
+      "Renewables"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c017",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H11#0"
+     ],
+     "premises": [
+      "In line with EU countries’ regional cumulative offshore goals of 86-89 GW by 2030 and 355-366 GW by 2050, offshore renewables are poised to become a major pillar of Europe’s future electricity mix.",
+      "In line with EU countries’ regional cumulative offshore goals of 86-89 GW by 2030 and 355-366 GW by 2050, offshore renewables are poised to become a major pillar of Europe’s future electricity mix. The installed offshore wind capacity in the EU was 23 GW in 2026."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0028,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0015,
+     "numbers": [
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "North",
+      "Sea",
+      "Baltic"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c020",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P10#79"
+     ],
+     "premises": [
+      "HydropowerGeothermal 54.5% 71.9% 82.1% 53.5% Figure S3 Global weighted average LCOE reduction and capacity factor from newly commissioned, utility-scale renewable power technologies, 2023 Note: The colour shading indicates the year-on-year percentage LCOE reduction (increase or decrease), starting from top (0%) to bottom (25%). EXECUTIVE SUMMARY The offshore wind market added 11 GW of new capacity in 2023 – the second-highest year on record since 2021.",
+      "China accounted for 65% of the total offshore capacity additions. Indeed, driven by China’s share in new capacity additions and the commissioning of projects in new markets, the global weighted average cost of electricity of new projects saw a decrease of 7% in 2023, compared to 2022, from USD 0.080/kWh to USD 0.075/kWh.",
+      "Indeed, driven by China’s share in new capacity additions and the commissioning of projects in new markets, the global weighted average cost of electricity of new projects saw a decrease of 7% in 2023, compared to 2022, from USD 0.080/kWh to USD 0.075/kWh. Between 2022 and 2023, the global weighted average total installed costs of offshore wind decreased from USD 3 478/kW to USD 2 800/kW, while the weighted average capacity factor for newly-commissioned projects fell slightly, from 42% in 2022 to 41% in 2023."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0012,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0009,
+     "contra_raw": 0.0009,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Europe"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c026",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm.",
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years.",
+      "Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years. Green energy developer Ørsted’s 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0016,
+     "contra_norm": 0.0076,
+     "entail_raw": 0.0017,
+     "contra_raw": 0.0064,
+     "numbers": [
+      {
+       "text": "40",
+       "kind": "number",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c027",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity.",
+      "Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country.",
+      "Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country. An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW)."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0015,
+     "contra_norm": 0.9966,
+     "entail_raw": 0.0012,
+     "contra_raw": 0.9971,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c028",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H04#0"
+     ],
+     "premises": [
+      "These additions include projects off the coasts of New Jersey, Maryland, and Virginia, as well as on Lake Erie, near Cleveland, Ohio. In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States.",
+      "In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States. Since then, one additional project, the Coastal Virginia Offshore Wind Project , began commercial operation in 2021.",
+      "Since then, one additional project, the Coastal Virginia Offshore Wind Project , began commercial operation in 2021. Developers plan to expand that project, which currently has a generating capacity of 12 MW, to a total of 1,277 MW by 2027."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0009,
+     "contra_norm": 0.9976,
+     "entail_raw": 0.0008,
+     "contra_raw": 0.9973,
+     "numbers": [
+      {
+       "text": "130 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2021",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c029",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "However, offshore wind electricity generation is generally more expensive than land-based energy sources. Siting offshore wind on the Outer Continental Shelf requires a lease from the U.S.",
+      "BOEM has held lease sales at several sites on the eastern seaboard since 2013. Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability, additional construction, or transmission interconnection.",
+      "Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability, additional construction, or transmission interconnection. So far this year, BOEM has announced two offshore wind lease sales."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0009,
+     "contra_norm": 0.0033,
+     "entail_raw": 0.0009,
+     "contra_raw": 0.0033,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c030",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P01#96"
+     ],
+     "premises": [
+      "has also indicated to the Governor and New Jersey Board of Public Utilities its Phase 1 project was at risk and needs additional financial support (Parry.",
+      "Despite near-term financial setbacks, the U.S. offshore wind energy market experienced multiple developments that put it on a trajectory for potential long-term growth: • The IRA includes several tax provisions that apply to offshore wind energy (U.S.",
+      "Offshore Wind Market Report: 2023 Edition • Following respective groundbreakings in late 2021 and early 2022, Vineyard Wind 1 (800 MW) and South Fork Wind (132 MW) are on track to complete onshore and offshore export cable installation and electrical grid infrastructure upgrades in 2023 and began installing offshore wind turbine foundations in the summer of 2023, with the projects expected to become fully operational in 2024."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.1047,
+     "contra_norm": 0.8515,
+     "entail_raw": 0.1047,
+     "contra_raw": 0.8515,
+     "numbers": [
+      {
+       "text": "806 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c032",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P18#4",
+      "P02#8"
+     ],
+     "premises": [
+      "Market Growth as of May 31, 2023, While Inflationary Cost Increases May Hinder Near-Term Growth • U.S. offshore wind energy target set in March 2021 for 30 gigawatts (GW) by 2030 with pathway to 110 GW by 2050 • 42,730 megawatts (MW) of policy commitments from seven eastern states by 2040 • 52,687 MW is estimated in total project pipeline • 42 MW of installed capacity.",
+      "Market Growth as of May 31, 2023, While Inflationary Cost Increases May Hinder Near-Term Growth • U.S. offshore wind energy target set in March 2021 for 30 gigawatts (GW) by 2030 with pathway to 110 GW by 2050 • 42,730 megawatts (MW) of policy commitments from seven eastern states by 2040 • 52,687 MW is estimated in total project pipeline • 42 MW of installed capacity. Locations of U.S. offshore wind energy pipeline activity and Call Areas as of May 31, 2023.",
+      "Offshore Wind Energy Pipeline by Classification Status Status Description Total (Megawatts) Operating The project is fully operational with all wind turbines generating power to the grid.",
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation.",
+      "Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation. The U.S. offshore wind energy pipeline had 4,097 MW under construction as of May 31, 2024.",
+      "By May 31, 2024, the U.S. offshore wind energy project development and operational pipeline reached a potential generating capacity of 80,523 MW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0903,
+     "contra_norm": 0.137,
+     "entail_raw": 0.103,
+     "contra_raw": 0.0623,
+     "numbers": [
+      {
+       "text": "May 2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "May 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c047",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P02#8"
+     ],
+     "premises": [
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024.",
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation.",
+      "The U.S. offshore wind energy pipeline had 4,097 MW under construction as of May 31, 2024. Three projects contribute to this total: Vineyard Wind 1 (806 MW), Revolution Wind (704 MW), and Coastal Virginia Offshore Wind (2,587 MW)."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.1033,
+     "contra_norm": 0.797,
+     "entail_raw": 0.3782,
+     "contra_raw": 0.4105,
+     "numbers": [
+      {
+       "text": "March 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c048",
+     "gold": "supported",
+     "chunk_ids": [
+      "P02#139"
+     ],
+     "premises": [
+      "the integration of offshore wind energy into the U.S. grid, highlighting the importance of efficient planning, costeffectiveness, and collaboration across regions. 3 Global Offshore Wind Energy Development This section explores offshore wind energy development for both fixed-bottom and floating technologies in key markets around the world.",
+      "31, 2023, is presented first, followed by forecasts for growth and country-specific offshore wind deployment goals. 3.1 Global Offshore Wind Energy Industry Current Status 3.1.1 Aggregate Global Deployment Summary In 2023, 6,326 MW of offshore wind energy were deployed globally, bringing total installed capacity to 68,258 MW across 319 operating projects and more than 13,096 operating offshore wind turbines (Figure 13).",
+      "This growth in cumulative operating capacity represents an increase of 10.2% compared to the end of 2022.26 Figure 13. Global cumulative offshore wind energy deployment (top) and annual capacity additions (bottom) through Dec."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9526,
+     "contra_norm": 0.0008,
+     "entail_raw": 0.9408,
+     "contra_raw": 0.0017,
+     "numbers": [
+      {
+       "text": "10%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c049",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P02#8"
+     ],
+     "premises": [
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation.",
+      "Another commercial-scale offshore wind power plant, the 806-MW Vineyard Wind 1 project, also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024).2 As of May 31, 2024, there were 174 MW of offshore wind power in operation. The U.S. offshore wind energy pipeline had 4,097 MW under construction as of May 31, 2024.",
+      "The U.S. offshore wind energy pipeline had 4,097 MW under construction as of May 31, 2024. Three projects contribute to this total: Vineyard Wind 1 (806 MW), Revolution Wind (704 MW), and Coastal Virginia Offshore Wind (2,587 MW)."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0328,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0204,
+     "contra_raw": 0.0017,
+     "numbers": [
+      {
+       "text": "4,097 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c050",
+     "gold": "supported",
+     "chunk_ids": [
+      "P02#7"
+     ],
+     "premises": [
+      "wind database SGRE Siemens Gamesa Renewable Energy SOFR Secured Overnight Financing Rate SOV service operation vessel USD U.S. dollars WTIV wind turbine installation vessel iv Executive Summary The Offshore Wind Market Report: 2024 Edition provides detailed information on the U.S. and global offshore wind energy industries to inform policymakers, researchers, and analysts about technology, economic, and market trends.",
+      "wind database SGRE Siemens Gamesa Renewable Energy SOFR Secured Overnight Financing Rate SOV service operation vessel USD U.S. dollars WTIV wind turbine installation vessel iv Executive Summary The Offshore Wind Market Report: 2024 Edition provides detailed information on the U.S. and global offshore wind energy industries to inform policymakers, researchers, and analysts about technology, economic, and market trends. The report provides the status of more than 322 operating offshore wind energy projects in the global fleet through Dec.",
+      "Offshore Wind Energy Market The first commercial-scale1 offshore wind power plant in the United States, the 132megawatt (MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9958,
+     "contra_norm": 0.0011,
+     "entail_raw": 0.9962,
+     "contra_raw": 0.0007,
+     "numbers": [
+      {
+       "text": "November 2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c051",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P02#7"
+     ],
+     "premises": [
+      "wind database SGRE Siemens Gamesa Renewable Energy SOFR Secured Overnight Financing Rate SOV service operation vessel USD U.S. dollars WTIV wind turbine installation vessel iv Executive Summary The Offshore Wind Market Report: 2024 Edition provides detailed information on the U.S. and global offshore wind energy industries to inform policymakers, researchers, and analysts about technology, economic, and market trends.",
+      "wind database SGRE Siemens Gamesa Renewable Energy SOFR Secured Overnight Financing Rate SOV service operation vessel USD U.S. dollars WTIV wind turbine installation vessel iv Executive Summary The Offshore Wind Market Report: 2024 Edition provides detailed information on the U.S. and global offshore wind energy industries to inform policymakers, researchers, and analysts about technology, economic, and market trends. The report provides the status of more than 322 operating offshore wind energy projects in the global fleet through Dec.",
+      "Offshore Wind Energy Market The first commercial-scale1 offshore wind power plant in the United States, the 132megawatt (MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.8958,
+     "contra_norm": 0.2211,
+     "entail_raw": 0.8803,
+     "contra_raw": 0.216,
+     "numbers": [
+      {
+       "text": "November 2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c052",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#4"
+     ],
+     "premises": [
+      "Notes to editors The reserve bidder for the Hornsea 2 project is Transmission Capital Partners.",
+      "Notes to editors The reserve bidder for the Hornsea 2 project is Transmission Capital Partners. The reserve bidder may replace the preferred bidder if it fails to successfully complete the tender process.",
+      "The reserve bidder may replace the preferred bidder if it fails to successfully complete the tender process. The initial estimated value of the transmission assets of £1.189bn is subject to Ofgem’s ongoing cost assessment process, with a final transfer value of the transmission assets being published as part of the licence grant process."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0215,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0088,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c053",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm.",
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years.",
+      "Green energy developer Ørsted’s 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW. Its associated transmission assets, which connect to National Grid’s electricity transmission network at Killingholme, are the most valuable yet brought to market through Ofgem’s OFTO regime."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0008,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0008,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c054",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm.",
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years.",
+      "Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years. Green energy developer Ørsted’s 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0026,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0024,
+     "numbers": [
+      {
+       "text": "£1.2bn",
+       "kind": "currency",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c055",
+     "gold": "supported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland.",
+      "Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity.",
+      "Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9863,
+     "contra_norm": 0.005,
+     "entail_raw": 0.9749,
+     "contra_raw": 0.0067,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c056",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland.",
+      "Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity.",
+      "Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country. An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.8627,
+     "contra_norm": 0.0304,
+     "entail_raw": 0.8881,
+     "contra_raw": 0.0238,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c057",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "Department of the Interior’s Bureau of Ocean Energy Management (BOEM). BOEM has held lease sales at several sites on the eastern seaboard since 2013.",
+      "Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability, additional construction, or transmission interconnection. So far this year, BOEM has announced two offshore wind lease sales.",
+      "In May, BOEM sold two leases in the Carolina Long Bay area in North Carolina, totaling 110,091 acres. BOEM proposed plans to auction lease sites off the coast of California later this year."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.002,
+     "contra_norm": 0.0093,
+     "entail_raw": 0.0009,
+     "contra_raw": 0.0063,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [
+      "Carolinas"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c058",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "Department of the Interior’s Bureau of Ocean Energy Management (BOEM). BOEM has held lease sales at several sites on the eastern seaboard since 2013.",
+      "So far this year, BOEM has announced two offshore wind lease sales. In February, BOEM sold six leases in the New York Bight area, totaling 488,000 acres.",
+      "In February, BOEM sold six leases in the New York Bight area, totaling 488,000 acres. In May, BOEM sold two leases in the Carolina Long Bay area in North Carolina, totaling 110,091 acres."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0232,
+     "contra_norm": 0.6961,
+     "entail_raw": 0.0224,
+     "contra_raw": 0.1573,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "mismatched"
+      },
+      {
+       "text": "598,000 acres",
+       "kind": "area",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c059",
+     "gold": "contradicted",
+     "chunk_ids": [],
+     "premises": [],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0,
+     "contra_norm": 0.0,
+     "entail_raw": 0.0,
+     "contra_raw": 0.0,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "LCOE"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c060",
+     "gold": "unsupported",
+     "chunk_ids": [],
+     "premises": [],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0,
+     "contra_norm": 0.0,
+     "entail_raw": 0.0,
+     "contra_raw": 0.0,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "LCOE"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    }
+   ],
+   "self_check_seconds_per_claim": {
+    "1.5B": 0.39,
+    "0.5B": 0.196
+   },
+   "bootstrap95": {
+    "nli_raw_argmax": {
+     "macro_f1": [
+      0.4426130254154447,
+      0.8088605191730188
+     ],
+     "accuracy": [
+      0.5,
+      0.8333333333333334
+     ],
+     "supported_precision": [
+      0.4,
+      1.0
+     ],
+     "supported_recall": [
+      0.2857142857142857,
+      0.9
+     ],
+     "supported_f1": [
+      0.3633689839572192,
+      0.8888888888888888
+     ],
+     "unsupported_precision": [
+      0.3125,
+      0.7897368421052617
+     ],
+     "unsupported_recall": [
+      1.0,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.47619047619047616,
+      0.8825163398692801
+     ],
+     "contradicted_precision": [
+      1.0,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "contradicted_f1": [
+      0.18181818181818182,
+      0.8333333333333333
+     ],
+     "supported_vs_not_precision": [
+      0.4,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.2857142857142857,
+      0.9
+     ],
+     "supported_vs_not_f1": [
+      0.3633689839572192,
+      0.8888888888888888
+     ]
+    },
+    "nli_norm_argmax": {
+     "macro_f1": [
+      0.445242022762184,
+      0.8039839499110092
+     ],
+     "accuracy": [
+      0.5,
+      0.8333333333333334
+     ],
+     "supported_precision": [
+      0.4,
+      1.0
+     ],
+     "supported_recall": [
+      0.2857142857142857,
+      0.9
+     ],
+     "supported_f1": [
+      0.3633689839572192,
+      0.8888888888888888
+     ],
+     "unsupported_precision": [
+      0.3333333333333333,
+      0.8235294117647058
+     ],
+     "unsupported_recall": [
+      1.0,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5,
+      0.9032258064516129
+     ],
+     "contradicted_precision": [
+      0.3333333333333333,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "contradicted_f1": [
+      0.16666666666666666,
+      0.8
+     ],
+     "supported_vs_not_precision": [
+      0.4,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.2857142857142857,
+      0.9
+     ],
+     "supported_vs_not_f1": [
+      0.3633689839572192,
+      0.8888888888888888
+     ]
+    },
+    "nli_norm_tuned": {
+     "macro_f1": [
+      0.5257364163614164,
+      0.8664478114478115
+     ],
+     "accuracy": [
+      0.5666666666666667,
+      0.8666666666666667
+     ],
+     "supported_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ],
+     "unsupported_precision": [
+      0.4117647058823529,
+      0.9
+     ],
+     "unsupported_recall": [
+      1.0,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5833333333333334,
+      0.9473684210526316
+     ],
+     "contradicted_precision": [
+      0.3333333333333333,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "contradicted_f1": [
+      0.16666666666666666,
+      0.8
+     ],
+     "supported_vs_not_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ]
+    },
+    "full": {
+     "macro_f1": [
+      0.47686573335696136,
+      0.8151187966622747
+     ],
+     "accuracy": [
+      0.5,
+      0.8333333333333334
+     ],
+     "supported_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ],
+     "unsupported_precision": [
+      0.3333333333333333,
+      0.8888888888888888
+     ],
+     "unsupported_recall": [
+      0.5,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.42857142857142855,
+      0.8800588235294114
+     ],
+     "contradicted_precision": [
+      0.16666666666666666,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1111111111111111,
+      0.7272727272727273
+     ],
+     "contradicted_f1": [
+      0.13333333333333333,
+      0.7368421052631579
+     ],
+     "supported_vs_not_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ]
+    },
+    "full_minus_numeric": {
+     "macro_f1": [
+      0.5257364163614164,
+      0.8664478114478115
+     ],
+     "accuracy": [
+      0.5666666666666667,
+      0.8666666666666667
+     ],
+     "supported_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ],
+     "unsupported_precision": [
+      0.4117647058823529,
+      0.9
+     ],
+     "unsupported_recall": [
+      1.0,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5833333333333334,
+      0.9473684210526316
+     ],
+     "contradicted_precision": [
+      0.3333333333333333,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "contradicted_f1": [
+      0.16666666666666666,
+      0.8
+     ],
+     "supported_vs_not_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ]
+    },
+    "full_minus_grounding": {
+     "macro_f1": [
+      0.47686573335696136,
+      0.8151187966622747
+     ],
+     "accuracy": [
+      0.5,
+      0.8333333333333334
+     ],
+     "supported_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ],
+     "unsupported_precision": [
+      0.3333333333333333,
+      0.8888888888888888
+     ],
+     "unsupported_recall": [
+      0.5,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.42857142857142855,
+      0.8800588235294114
+     ],
+     "contradicted_precision": [
+      0.16666666666666666,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.1111111111111111,
+      0.7272727272727273
+     ],
+     "contradicted_f1": [
+      0.13333333333333333,
+      0.7368421052631579
+     ],
+     "supported_vs_not_precision": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.5,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5555555555555556,
+      0.9565217391304348
+     ]
+    },
+    "llm_selfcheck_1.5B": {
+     "macro_f1": [
+      0.21690815580618214,
+      0.4771259029927761
+     ],
+     "accuracy": [
+      0.3,
+      0.6333333333333333
+     ],
+     "supported_precision": [
+      0.23809523809523808,
+      0.6363636363636364
+     ],
+     "supported_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_f1": [
+      0.3846153846153846,
+      0.7777777777777778
+     ],
+     "unsupported_precision": [
+      0.16666666666666666,
+      1.0
+     ],
+     "unsupported_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "unsupported_f1": [
+      0.14285714285714285,
+      0.7272727272727273
+     ],
+     "contradicted_precision": [
+      0.0,
+      0.0
+     ],
+     "contradicted_recall": [
+      0.0,
+      0.0
+     ],
+     "contradicted_f1": [
+      0.0,
+      0.0
+     ],
+     "supported_vs_not_precision": [
+      0.23809523809523808,
+      0.6363636363636364
+     ],
+     "supported_vs_not_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.3846153846153846,
+      0.7777777777777778
+     ]
+    },
+    "llm_selfcheck_0.5B": {
+     "macro_f1": [
+      0.18014722039112285,
+      0.44582812125381777
+     ],
+     "accuracy": [
+      0.26666666666666666,
+      0.6
+     ],
+     "supported_precision": [
+      0.20833333333333334,
+      0.5833333333333334
+     ],
+     "supported_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_f1": [
+      0.3448275862068966,
+      0.7368421052631579
+     ],
+     "unsupported_precision": [
+      0.0,
+      0.0
+     ],
+     "unsupported_recall": [
+      0.0,
+      0.0
+     ],
+     "unsupported_f1": [
+      0.0,
+      0.0
+     ],
+     "contradicted_precision": [
+      0.0,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.0,
+      0.625
+     ],
+     "contradicted_f1": [
+      0.0,
+      0.6957608695652169
+     ],
+     "supported_vs_not_precision": [
+      0.20833333333333334,
+      0.5833333333333334
+     ],
+     "supported_vs_not_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.3448275862068966,
+      0.7368421052631579
+     ]
+    }
+   }
+  },
+  "quote": {
+   "split": "test",
+   "setting": "quote",
+   "n": 30,
+   "label_counts": {
+    "supported": 10,
+    "unsupported": 10,
+    "contradicted": 10
+   },
+   "systems": {
+    "nli_raw_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      },
+      "unsupported": {
+       "precision": 0.6666666666666666,
+       "recall": 1.0,
+       "f1": 0.8
+      },
+      "contradicted": {
+       "precision": 0.875,
+       "recall": 0.7,
+       "f1": 0.7777777777777777
+      },
+      "macro_f1": 0.8004357298474946,
+      "accuracy": 0.8,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 7,
+       "unsupported": 2,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 10,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "nli_norm_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      },
+      "unsupported": {
+       "precision": 0.6428571428571429,
+       "recall": 0.9,
+       "f1": 0.75
+      },
+      "contradicted": {
+       "precision": 0.7777777777777778,
+       "recall": 0.7,
+       "f1": 0.7368421052631577
+      },
+      "macro_f1": 0.7701238390092878,
+      "accuracy": 0.7666666666666667,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 7,
+       "unsupported": 2,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 9,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "nli_norm_tuned": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      },
+      "unsupported": {
+       "precision": 0.5833333333333334,
+       "recall": 0.7,
+       "f1": 0.6363636363636365
+      },
+      "contradicted": {
+       "precision": 0.6363636363636364,
+       "recall": 0.7,
+       "f1": 0.6666666666666666
+      },
+      "macro_f1": 0.7088532382650029,
+      "accuracy": 0.7,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 7,
+       "unsupported": 2,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 7,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "full": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      },
+      "unsupported": {
+       "precision": 0.6,
+       "recall": 0.9,
+       "f1": 0.7200000000000001
+      },
+      "contradicted": {
+       "precision": 0.7777777777777778,
+       "recall": 0.7,
+       "f1": 0.7368421052631577
+      },
+      "macro_f1": 0.7356140350877193,
+      "accuracy": 0.7333333333333333,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 6,
+       "unsupported": 3,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 9,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "full_minus_numeric": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      },
+      "unsupported": {
+       "precision": 0.5384615384615384,
+       "recall": 0.7,
+       "f1": 0.608695652173913
+      },
+      "contradicted": {
+       "precision": 0.6363636363636364,
+       "recall": 0.7,
+       "f1": 0.6666666666666666
+      },
+      "macro_f1": 0.6751207729468599,
+      "accuracy": 0.6666666666666666,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 6,
+       "unsupported": 3,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 7,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "full_minus_grounding": {
+     "metrics": {
+      "supported": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      },
+      "unsupported": {
+       "precision": 0.6,
+       "recall": 0.9,
+       "f1": 0.7200000000000001
+      },
+      "contradicted": {
+       "precision": 0.7777777777777778,
+       "recall": 0.7,
+       "f1": 0.7368421052631577
+      },
+      "macro_f1": 0.7356140350877193,
+      "accuracy": 0.7333333333333333,
+      "supported_vs_not": {
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 6,
+       "unsupported": 3,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 0,
+       "unsupported": 9,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 7
+      }
+     }
+    },
+    "llm_selfcheck_1.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.5263157894736842,
+       "recall": 1.0,
+       "f1": 0.6896551724137931
+      },
+      "unsupported": {
+       "precision": 0.5,
+       "recall": 0.4,
+       "f1": 0.4444444444444445
+      },
+      "contradicted": {
+       "precision": 1.0,
+       "recall": 0.3,
+       "f1": 0.4615384615384615
+      },
+      "macro_f1": 0.5318793594655663,
+      "accuracy": 0.5666666666666667,
+      "supported_vs_not": {
+       "precision": 0.5263157894736842,
+       "recall": 1.0,
+       "f1": 0.6896551724137931
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 10,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 6,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 3,
+       "unsupported": 4,
+       "contradicted": 3
+      }
+     }
+    },
+    "llm_selfcheck_0.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.35714285714285715,
+       "recall": 1.0,
+       "f1": 0.5263157894736842
+      },
+      "unsupported": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "contradicted": {
+       "precision": 0.5,
+       "recall": 0.1,
+       "f1": 0.16666666666666669
+      },
+      "macro_f1": 0.2309941520467836,
+      "accuracy": 0.36666666666666664,
+      "supported_vs_not": {
+       "precision": 0.35714285714285715,
+       "recall": 1.0,
+       "f1": 0.5263157894736842
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 10,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 9,
+       "unsupported": 0,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 9,
+       "unsupported": 0,
+       "contradicted": 1
+      }
+     }
+    }
+   },
+   "per_claim": [
+    {
+     "id": "c005",
+     "gold": "supported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9987,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.9986,
+     "contra_raw": 0.0003,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c006",
+     "gold": "supported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country. Offshore wind capacity grew by 8.1 per cent (1.2 GW)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9948,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.9932,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "8.1 per cent",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c007",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#0"
+     ],
+     "premises": [
+      "These additions include projects off the coasts of New Jersey, Maryland, and Virginia, as well as on Lake Erie, near Cleveland, Ohio. In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9974,
+     "contra_norm": 0.0005,
+     "entail_raw": 0.9977,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "2016",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c008",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "BOEM has held lease sales at several sites on the eastern seaboard since 2013. Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9922,
+     "contra_norm": 0.0004,
+     "entail_raw": 0.9922,
+     "contra_raw": 0.0004,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c010",
+     "gold": "supported",
+     "chunk_ids": [
+      "P10#79"
+     ],
+     "premises": [
+      "Indeed, driven by China’s share in new capacity additions and the commissioning of projects in new markets, the global weighted average cost of electricity of new projects saw a decrease of 7% in 2023, compared to 2022, from USD 0.080/kWh to USD 0.075/kWh. from USD 3 478/kW to USD 2 800/kW"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0005,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "USD 3 478/kW",
+       "kind": "price",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "USD 2 800/kW",
+       "kind": "price",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c011",
+     "gold": "supported",
+     "chunk_ids": [
+      "P18#4",
+      "P02#8"
+     ],
+     "premises": [
+      "42 MW of installed capacity",
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. As of May 31, 2024, there were 174 MW of offshore wind power in operation."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.7465,
+     "contra_norm": 0.0387,
+     "entail_raw": 0.7998,
+     "contra_raw": 0.0302,
+     "numbers": [
+      {
+       "text": "42 MW",
+       "kind": "power",
+       "status": "mismatched",
+       "note": "figure dated differently in the evidence"
+      },
+      {
+       "text": "May 2023",
+       "kind": "date",
+       "status": "absent"
+      },
+      {
+       "text": "174 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "May 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "US"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c012",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Diamond Transmission Partners, a consortium comprising Mitsubishi Corporation and HICL Infrastructure plc, was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years. 165 turbine Hornsea 2 wind farm is located 89km from the Yorkshire coast and has a capacity of 1320MW"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0004,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "£4 billion",
+       "kind": "currency",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c013",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW). primarily from Moray West (882 MW) and Neart Na Gaoithe (224 MW)"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0005,
+     "numbers": [],
+     "grounding_missing": [
+      "EDP",
+      "Renewables"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c017",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H11#0"
+     ],
+     "premises": [
+      "regional cumulative offshore goals of 86-89 GW by 2030"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0018,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0018,
+     "numbers": [
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "EU",
+      "North",
+      "Sea",
+      "Baltic"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c020",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P10#79"
+     ],
+     "premises": [
+      "China accounted for 65% of the total offshore capacity additions. from USD 0.080/kWh to USD 0.075/kWh"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0005,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "Europe"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c026",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process to own and operate the asset for the next 24 years"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0007,
+     "contra_norm": 0.9838,
+     "entail_raw": 0.001,
+     "contra_raw": 0.9839,
+     "numbers": [
+      {
+       "text": "40",
+       "kind": "number",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c027",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "Chart 1: Renewable capacity at the end of 2024 by technology and country • Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country. Offshore wind capacity grew by 8.1 per cent (1.2 GW)."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0004,
+     "contra_norm": 0.9979,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9979,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c028",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H04#0"
+     ],
+     "premises": [
+      "These additions include projects off the coasts of New Jersey, Maryland, and Virginia, as well as on Lake Erie, near Cleveland, Ohio. In 2016, the 30-megawatt (MW) Block Island wind farm began operating off the coast of Rhode Island as the first offshore wind project in the United States"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0,
+     "contra_norm": 0.9999,
+     "entail_raw": 0.0,
+     "contra_raw": 0.9998,
+     "numbers": [
+      {
+       "text": "130 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2021",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c029",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "BOEM has held lease sales at several sites on the eastern seaboard since 2013. Acquiring a lease is a necessary step in developing an offshore wind project, but the lease does not ensure project viability"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.9944,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.9944,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c030",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P01#96"
+     ],
+     "premises": [
+      "Vineyard Wind 1 (800 MW) and South Fork Wind (132 MW)"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0165,
+     "contra_norm": 0.9669,
+     "entail_raw": 0.0165,
+     "contra_raw": 0.9669,
+     "numbers": [
+      {
+       "text": "806 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c032",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P18#4",
+      "P02#8"
+     ],
+     "premises": [
+      "42 MW of installed capacity",
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. As of May 31, 2024, there were 174 MW of offshore wind power in operation."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.023,
+     "contra_norm": 0.9293,
+     "entail_raw": 0.0246,
+     "contra_raw": 0.9314,
+     "numbers": [
+      {
+       "text": "May 2023",
+       "kind": "date",
+       "status": "absent"
+      },
+      {
+       "text": "May 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "US"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c047",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P02#8"
+     ],
+     "premises": [
+      "(MW) South Fork Wind Farm off Rhode Island, began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024. also achieved first power in January 2024 with the installation of several operating turbines and remained under construction through the publication of this report (August 2024)"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0277,
+     "contra_norm": 0.0394,
+     "entail_raw": 0.1861,
+     "contra_raw": 0.3079,
+     "numbers": [
+      {
+       "text": "March 2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Vineyard Wind 1"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c048",
+     "gold": "supported",
+     "chunk_ids": [
+      "P02#139"
+     ],
+     "premises": [
+      "3.1 Global Offshore Wind Energy Industry Current Status 3.1.1 Aggregate Global Deployment Summary In 2023, 6,326 MW of offshore wind energy were deployed globally, bringing total installed capacity to 68,258 MW across 319 operating projects and more than 13,096 operating offshore wind turbines (Figure 13). represents an increase of 10.2% compared to the end of 2022"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9962,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.9949,
+     "contra_raw": 0.0008,
+     "numbers": [
+      {
+       "text": "10%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c049",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P02#8"
+     ],
+     "premises": [
+      "Three projects contribute to this total: Vineyard Wind 1 (806 MW), Revolution Wind (704 MW), and Coastal Virginia Offshore Wind (2,587 MW). an increase of more than 300% from the 938 MW under construction reported in the Offshore Wind Market Report: 2023 Edition"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0565,
+     "contra_norm": 0.0631,
+     "entail_raw": 0.0187,
+     "contra_raw": 0.048,
+     "numbers": [
+      {
+       "text": "4,097 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [
+      "US"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c050",
+     "gold": "supported",
+     "chunk_ids": [
+      "P02#7"
+     ],
+     "premises": [
+      "began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "November 2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "South Fork Wind"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c051",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P02#7"
+     ],
+     "premises": [
+      "began delivering power to New York in November 2023 and was fully commissioned on March 14, 2024"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0015,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.0015,
+     "numbers": [
+      {
+       "text": "November 2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "South Fork Wind"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c052",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#4"
+     ],
+     "premises": [
+      "The reserve bidder for the Hornsea 2 project is Transmission Capital Partners"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.2128,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.2128,
+     "numbers": [],
+     "grounding_missing": [
+      "Ofgem"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c053",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "Related links Ofgem has today (Friday 2 September) announced its selection of Diamond Transmission Partners as the preferred bidder to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm. was selected by Ofgem following a competitive Offshore Transmission Owners (OFTOs) bidding process"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0012,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0015,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c054",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H12#1"
+     ],
+     "premises": [
+      "to own and operate the £1.2bn high voltage transmission connection link serving Hornsea 2 offshore wind farm"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0142,
+     "entail_raw": 0.0005,
+     "contra_raw": 0.0153,
+     "numbers": [
+      {
+       "text": "£1.2bn",
+       "kind": "currency",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Diamond",
+      "Partners"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c055",
+     "gold": "supported",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Solar PV capacity in the UK increased by 12.9 per cent, contributing to 50 per cent of the overall growth in the country"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.694,
+     "contra_norm": 0.0068,
+     "entail_raw": 0.6907,
+     "contra_raw": 0.0188,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c056",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P12#4"
+     ],
+     "premises": [
+      "An additional 1 GW of capacity has been added, 88 per cent of this new capacity was in England. • Offshore wind capacity grew by 8.1 per cent (1.2 GW). Scotland accounted for nearly all of this additional capacity"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0015,
+     "contra_norm": 0.0021,
+     "entail_raw": 0.001,
+     "contra_raw": 0.0047,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "UK"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c057",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "In May, BOEM sold two leases in the Carolina Long Bay area in North Carolina, totaling 110,091 acres. BOEM proposed plans to auction lease sites off the coast of California later this year."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.002,
+     "contra_norm": 0.6148,
+     "entail_raw": 0.0009,
+     "contra_raw": 0.1103,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "Carolinas"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c058",
+     "gold": "supported",
+     "chunk_ids": [
+      "H04#2"
+     ],
+     "premises": [
+      "So far this year, BOEM has announced two offshore wind lease sales. In February, BOEM sold six leases in the New York Bight area, totaling 488,000 acres. In May, BOEM sold two leases in the Carolina Long Bay area in North Carolina, totaling 110,091 acres."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0027,
+     "contra_norm": 0.9885,
+     "entail_raw": 0.015,
+     "contra_raw": 0.5997,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      },
+      {
+       "text": "598,000 acres",
+       "kind": "area",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c059",
+     "gold": "contradicted",
+     "chunk_ids": [],
+     "premises": [
+      "For offshore wind, the global weighted average of LCOE newly-commissioned projects dropped 7% year-on-year in 2023, from USD 0.080/kWh to USD 0.075/kWh"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.9995,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9996,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c060",
+     "gold": "unsupported",
+     "chunk_ids": [],
+     "premises": [
+      "For offshore wind, the global weighted average of LCOE newly-commissioned projects dropped 7% year-on-year in 2023, from USD 0.080/kWh to USD 0.075/kWh"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    }
+   ],
+   "self_check_seconds_per_claim": {
+    "1.5B": 0.324,
+    "0.5B": 0.19
+   },
+   "bootstrap95": {
+    "nli_raw_argmax": {
+     "macro_f1": [
+      0.6236126334591807,
+      0.933249791144528
+     ],
+     "accuracy": [
+      0.6333333333333333,
+      0.9333333333333333
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_f1": [
+      0.5454545454545454,
+      1.0
+     ],
+     "unsupported_precision": [
+      0.4166666666666667,
+      0.9090909090909091
+     ],
+     "unsupported_recall": [
+      1.0,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5882352941176471,
+      0.9523809523809523
+     ],
+     "contradicted_precision": [
+      0.6,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.5,
+      0.9523809523809523
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5454545454545454,
+      1.0
+     ]
+    },
+    "nli_norm_argmax": {
+     "macro_f1": [
+      0.5959552420759318,
+      0.9039888010540185
+     ],
+     "accuracy": [
+      0.6,
+      0.9
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_f1": [
+      0.5454545454545454,
+      1.0
+     ],
+     "unsupported_precision": [
+      0.38461538461538464,
+      0.8891666666666651
+     ],
+     "unsupported_recall": [
+      0.6666666666666666,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5262013729977116,
+      0.923076923076923
+     ],
+     "contradicted_precision": [
+      0.4613636363636364,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.4444444444444445,
+      0.9285714285714286
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5454545454545454,
+      1.0
+     ]
+    },
+    "nli_norm_tuned": {
+     "macro_f1": [
+      0.5190306425600544,
+      0.8456227820262908
+     ],
+     "accuracy": [
+      0.5333333333333333,
+      0.8666666666666667
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_f1": [
+      0.5454545454545454,
+      1.0
+     ],
+     "unsupported_precision": [
+      0.3,
+      0.875
+     ],
+     "unsupported_recall": [
+      0.375,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.3478260869565218,
+      0.8461538461538461
+     ],
+     "contradicted_precision": [
+      0.3333333333333333,
+      0.9090909090909091
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.380952380952381,
+      0.8695652173913043
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.375,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.5454545454545454,
+      1.0
+     ]
+    },
+    "full": {
+     "macro_f1": [
+      0.5572808833678399,
+      0.8839291225749559
+     ],
+     "accuracy": [
+      0.5666666666666667,
+      0.9
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ],
+     "unsupported_precision": [
+      0.35714285714285715,
+      0.8461538461538461
+     ],
+     "unsupported_recall": [
+      0.6666666666666666,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5,
+      0.896551724137931
+     ],
+     "contradicted_precision": [
+      0.4613636363636364,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.4444444444444445,
+      0.9285714285714286
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_vs_not_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ]
+    },
+    "full_minus_numeric": {
+     "macro_f1": [
+      0.48641891262859,
+      0.8285810485810485
+     ],
+     "accuracy": [
+      0.5,
+      0.8333333333333334
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ],
+     "unsupported_precision": [
+      0.26666666666666666,
+      0.8181818181818182
+     ],
+     "unsupported_recall": [
+      0.375,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.3333333333333333,
+      0.8181818181818181
+     ],
+     "contradicted_precision": [
+      0.3333333333333333,
+      0.9090909090909091
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.380952380952381,
+      0.8695652173913043
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_vs_not_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ]
+    },
+    "full_minus_grounding": {
+     "macro_f1": [
+      0.5572808833678399,
+      0.8839291225749559
+     ],
+     "accuracy": [
+      0.5666666666666667,
+      0.9
+     ],
+     "supported_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ],
+     "unsupported_precision": [
+      0.35714285714285715,
+      0.8461538461538461
+     ],
+     "unsupported_recall": [
+      0.6666666666666666,
+      1.0
+     ],
+     "unsupported_f1": [
+      0.5,
+      0.896551724137931
+     ],
+     "contradicted_precision": [
+      0.4613636363636364,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.375,
+      1.0
+     ],
+     "contradicted_f1": [
+      0.4444444444444445,
+      0.9285714285714286
+     ],
+     "supported_vs_not_precision": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_recall": [
+      0.2727272727272727,
+      0.9
+     ],
+     "supported_vs_not_f1": [
+      0.42857142857142855,
+      0.9473684210526316
+     ]
+    },
+    "llm_selfcheck_1.5B": {
+     "macro_f1": [
+      0.330726304397357,
+      0.7033238366571699
+     ],
+     "accuracy": [
+      0.4,
+      0.7333333333333333
+     ],
+     "supported_precision": [
+      0.29411764705882354,
+      0.75
+     ],
+     "supported_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_f1": [
+      0.45454545454545453,
+      0.8571428571428571
+     ],
+     "unsupported_precision": [
+      0.14285714285714285,
+      0.8571428571428571
+     ],
+     "unsupported_recall": [
+      0.1,
+      0.7142857142857143
+     ],
+     "unsupported_f1": [
+      0.13333333333333333,
+      0.7142857142857143
+     ],
+     "contradicted_precision": [
+      0.0,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.0,
+      0.625
+     ],
+     "contradicted_f1": [
+      0.0,
+      0.7692307692307693
+     ],
+     "supported_vs_not_precision": [
+      0.29411764705882354,
+      0.75
+     ],
+     "supported_vs_not_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.45454545454545453,
+      0.8571428571428571
+     ]
+    },
+    "llm_selfcheck_0.5B": {
+     "macro_f1": [
+      0.11764705882352942,
+      0.3555882352941175
+     ],
+     "accuracy": [
+      0.2,
+      0.5333333333333333
+     ],
+     "supported_precision": [
+      0.17857142857142858,
+      0.5357142857142857
+     ],
+     "supported_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_f1": [
+      0.30303030303030304,
+      0.6976744186046512
+     ],
+     "unsupported_precision": [
+      0.0,
+      0.0
+     ],
+     "unsupported_recall": [
+      0.0,
+      0.0
+     ],
+     "unsupported_f1": [
+      0.0,
+      0.0
+     ],
+     "contradicted_precision": [
+      0.0,
+      1.0
+     ],
+     "contradicted_recall": [
+      0.0,
+      0.3333333333333333
+     ],
+     "contradicted_f1": [
+      0.0,
+      0.47058823529411764
+     ],
+     "supported_vs_not_precision": [
+      0.17857142857142858,
+      0.5357142857142857
+     ],
+     "supported_vs_not_recall": [
+      1.0,
+      1.0
+     ],
+     "supported_vs_not_f1": [
+      0.30303030303030304,
+      0.6976744186046512
+     ]
+    }
+   }
+  }
+ },
+ "state_hash": "6eea91199c83e21b"
+}
