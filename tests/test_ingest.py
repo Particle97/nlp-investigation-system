@@ -2,8 +2,10 @@
 import json
 import logging
 import random
+from pathlib import Path
 
 import pytest
+import yaml
 
 from nlpinv.ingest import build as build_mod
 from nlpinv.ingest.chunking import approx_count, chunk_paragraphs, chunk_rows, get_counter
@@ -96,6 +98,29 @@ def test_dates():
     assert extract_period("no dates") is None
     assert doc_date("2024-08", "text 1999") == "2024-08"
     assert doc_date(None, "Published 2019-05-03.") == "2019-05-03"
+
+
+# period rules come from the repo config (dates.period), so these tests also check the configured word lists
+PERIOD_RULES = yaml.safe_load((Path(__file__).resolve().parents[1] / "config.yaml").read_text(encoding="utf-8"))[
+    "dates"]["period"]
+
+
+@pytest.mark.parametrize("text, plain, ruled", [
+    ("Installed costs, 2010-2023. Costs fell 12% in 2022.", "2010", "2022"),            # range ignored
+    ("Capacity reached 18 GW in 2023. The target is 50 GW by 2030 and 70 GW by 2030.", "2030", "2023"),  # target ignored
+    ("Costs fell in 2023.\nFigure 4.11 LCOE Source: Wood Mackenzie (2024). (2024)", "2024", "2023"),  # source citation
+    ("Costs fell in 2022 (Shields et al. (2023); Musial et al. (2023)).", "2023", "2022"),  # et al. citation ignored
+    ("Emissions in 2023 were 55% lower vs 1990 and 30% lower compared to 1990.", "1990", "2023"),  # vs baseline
+    ("The share kept increasing to 14% in 2023, after 2022.", "2023", "2023"),          # number breaks the "to" cue
+])
+def test_extract_period_rules(text, plain, ruled):
+    assert extract_period(text) == plain            # no rules: old behaviour (plain counting)
+    assert extract_period(text, PERIOD_RULES) == ruled
+
+
+def test_extract_period_rules_keep_plain_parenthesised_years_and_null_when_all_ignored():
+    assert extract_period("Europe (2023) installed 18 GW.", PERIOD_RULES) == "2023"
+    assert extract_period("Outlook for 2024-2030, up to 2030.", PERIOD_RULES) is None
 
 
 def test_token_counter_falls_back_offline_without_raising(caplog):

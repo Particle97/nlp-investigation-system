@@ -240,7 +240,8 @@ def markdown(res: dict) -> str:
                     L.append(f"  - hop {row['hop']} `{row['sub_question'][:70]}` key={row['key_entity']} -> no covering chunk")
             L.append("")
     L += [f"Evidence items matching no chunk (misses for every strategy): {res['unmatched_items'] or 'none'}. "
-          "Known data limits left as is: chunk periods H06#1 / H07#1 are wrong (T03/T04), which affects the router's year boost."]
+          "Known data limits: chunk.period ignores year ranges and target/forecast years since the T03 period fix (H06#1 / H07#1 "
+          "are now 2022 / 2023), so a query year that is a target year (\"target for 2030\") no longer boosts target chunks."]
     return "\n".join(L) + "\n"
 
 

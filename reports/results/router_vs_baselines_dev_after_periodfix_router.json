@@ -1,0 +1,2212 @@
+{
+  "source": "eval/dev.jsonl",
+  "k": 8,
+  "git": "7b1b523",
+  "n_queries": 14,
+  "excluded_unanswerable": [
+    "d015",
+    "d016"
+  ],
+  "router_config": {
+    "pool": 50,
+    "temporal_mode": "boost",
+    "table_row_cap": 2,
+    "secondary_weight": 0.5,
+    "intent_source": "rules",
+    "strategies": {
+      "exact": {
+        "bm25": 1.0,
+        "dense": 0.5,
+        "graph": 0.25,
+        "cap_tables": false
+      },
+      "semantic": {
+        "bm25": 0.5,
+        "dense": 1.0,
+        "graph": 0.25,
+        "cap_tables": true
+      },
+      "temporal": {
+        "bm25": 0.75,
+        "dense": 1.0,
+        "graph": 0.25,
+        "cap_tables": true
+      },
+      "relational": {
+        "bm25": 0.5,
+        "dense": 0.5,
+        "graph": 1.0,
+        "cap_tables": true
+      },
+      "default": {
+        "bm25": 1.0,
+        "dense": 1.0,
+        "graph": 0.5,
+        "cap_tables": true
+      }
+    },
+    "rules": {
+      "relation_types": [
+        "owns",
+        "operates",
+        "develops",
+        "connected_to"
+      ],
+      "extra_relation_words": {
+        "owns": [
+          "own"
+        ],
+        "operates": [
+          "operate"
+        ],
+        "connected_to": [
+          "connect"
+        ]
+      },
+      "wh_words": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "cue_entity_max_gap": 3,
+      "temporal_words": [
+        "since",
+        "latest",
+        "trend",
+        "trends",
+        "recent",
+        "recently",
+        "until",
+        "timeline",
+        "history",
+        "historical"
+      ],
+      "temporal_lead_words": [
+        "when"
+      ]
+    }
+  },
+  "fusion": "rrf",
+  "rrf_k": 60,
+  "index_type": "flat",
+  "gold_mapping_s": 9.5,
+  "gold": {
+    "d001": {
+      "gold_docs": [
+        "P17"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P17 :: were sold in December 2022, for over $750 million",
+          "in_doc": [
+            "P17#15",
+            "P17#16"
+          ],
+          "span": [],
+          "elsewhere": [
+            "P01#10",
+            "P01#11"
+          ]
+        }
+      ]
+    },
+    "d002": {
+      "gold_docs": [
+        "P17"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P17 :: three new lease areas in the Gulf of Mexico with an estimated capacity of 4,885 MW",
+          "in_doc": [
+            "P17#12",
+            "P17#13"
+          ],
+          "span": [],
+          "elsewhere": [
+            "P01#7"
+          ]
+        }
+      ]
+    },
+    "d003": {
+      "gold_docs": [
+        "H11"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H11 :: the strategy set Commission targets for an installed capacity of at least 60 GW of offshore wind and 1 GW of ocean energy by 2030, and 300 GW and 40 GW, respectively, by 2050",
+          "in_doc": [
+            "H11#5"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d004": {
+      "gold_docs": [
+        "H05"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H05 :: Net summer capacity (megawatts) 2,322",
+          "in_doc": [
+            "H05#1"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d005": {
+      "gold_docs": [
+        "H10"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H10 :: ENTSO-E's Offshore Network Development Plans highlight the financial and technical needs for grids to be developed and upgraded to accommodate additional new generation capacity from European offshore territories",
+          "in_doc": [
+            "H10#0"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d006": {
+      "gold_docs": [
+        "H10"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H10 :: the development of the offshore network infrastructure should take place in synergy with the protection of the marine environment",
+          "in_doc": [
+            "H10#1"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d007": {
+      "gold_docs": [
+        "H10"
+      ],
+      "unmatched": [
+        "H10 :: 23 January 2024 ONDP Today ENTSO-E is releasing the first Offshore Network Development Plans (ONDPs)"
+      ],
+      "items": [
+        {
+          "item": "H10 :: 23 January 2024 ONDP Today ENTSO-E is releasing the first Offshore Network Development Plans (ONDPs)",
+          "in_doc": [],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d008": {
+      "gold_docs": [
+        "P12"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P12 :: Solar PV capacity in the UK increased by 12.9 per cent",
+          "in_doc": [
+            "P12#4"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d009": {
+      "gold_docs": [
+        "P10"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P10 :: onshore wind to USD 0.033/kWh",
+          "in_doc": [
+            "P10#5"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d010": {
+      "gold_docs": [
+        "H12"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H12 :: The reserve bidder for the Hornsea 2 project is Transmission Capital Partners",
+          "in_doc": [
+            "H12#4"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d011": {
+      "gold_docs": [
+        "P05"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P05 :: the Moray West Offshore Wind Farm which secured support for 294 MW out of its total 882 MW capacity",
+          "in_doc": [
+            "P05#48"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d012": {
+      "gold_docs": [
+        "H06",
+        "H07"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "H06 :: Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022",
+          "in_doc": [
+            "H06#1"
+          ],
+          "span": [],
+          "elsewhere": []
+        },
+        {
+          "item": "H07 :: Europe installed 18.3 GW of new wind power capacity in 2023",
+          "in_doc": [
+            "H07#1"
+          ],
+          "span": [],
+          "elsewhere": [
+            "P06#5"
+          ]
+        }
+      ]
+    },
+    "d013": {
+      "gold_docs": [
+        "P05",
+        "P13"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P05 :: The UK auctioned the most offshore wind capacity with 7 GW awarded as part of the CfD AR 4",
+          "in_doc": [
+            "P05#48"
+          ],
+          "span": [],
+          "elsewhere": []
+        },
+        {
+          "item": "P13 :: the U.K. aims to reach 50 GW of offshore wind by 2030",
+          "in_doc": [
+            "P13#2"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    },
+    "d014": {
+      "gold_docs": [
+        "P11",
+        "P13"
+      ],
+      "unmatched": [],
+      "items": [
+        {
+          "item": "P13 :: Total offshore capacity 14.7 GW",
+          "in_doc": [
+            "P13#1"
+          ],
+          "span": [],
+          "elsewhere": []
+        },
+        {
+          "item": "P11 :: of which 14 GW are located in the UK waters",
+          "in_doc": [
+            "P11#38"
+          ],
+          "span": [],
+          "elsewhere": []
+        }
+      ]
+    }
+  },
+  "unmatched_items": {
+    "d007": [
+      "H10 :: 23 January 2024 ONDP Today ENTSO-E is releasing the first Offshore Network Development Plans (ONDPs)"
+    ]
+  },
+  "strategies": {
+    "bm25": {
+      "overall": {
+        "recall@5": 0.6786,
+        "recall@8": 0.6786,
+        "mrr@8": 0.5417,
+        "doc_recall@8": 1.0,
+        "n": 14
+      },
+      "by_type": {
+        "conflict": {
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "mrr@8": 1.0,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "exact": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.7667,
+          "doc_recall@8": 1.0,
+          "n": 5
+        },
+        "multihop": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "relational": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.5,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "semantic": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 1.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "temporal": {
+          "recall@5": 0.3333,
+          "recall@8": 0.3333,
+          "mrr@8": 0.0833,
+          "doc_recall@8": 1.0,
+          "n": 3
+        }
+      },
+      "latency_ms": {
+        "first_query": 5.5,
+        "mean_rest": 5.2
+      },
+      "per_query": [
+        {
+          "id": "d001",
+          "type": "exact",
+          "top": [
+            "P01#11",
+            "P17#16",
+            "P18#26",
+            "P01#134",
+            "P18#25",
+            "P17#15",
+            "P01#10",
+            "P01#13"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d002",
+          "type": "exact",
+          "top": [
+            "P02#9",
+            "P01#7",
+            "P17#12",
+            "P01#91",
+            "P15#11",
+            "P02#83",
+            "P15#10",
+            "P02#89"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d003",
+          "type": "exact",
+          "top": [
+            "H11#5",
+            "P18#89",
+            "P02#261",
+            "P01#203",
+            "P18#85",
+            "P18#86",
+            "P01#206",
+            "P02#263"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d004",
+          "type": "exact",
+          "top": [
+            "H05#1",
+            "P02#94",
+            "P18#74",
+            "P01#110",
+            "P18#82",
+            "H05#2",
+            "P01#342",
+            "P01#302"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d005",
+          "type": "semantic",
+          "top": [
+            "H10#0",
+            "H10#3",
+            "P11#0",
+            "P11#35",
+            "P11#5",
+            "P06#113",
+            "P11#102",
+            "P11#3"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d006",
+          "type": "semantic",
+          "top": [
+            "H10#1",
+            "P11#74",
+            "P11#79",
+            "P11#102",
+            "P11#85",
+            "P11#35",
+            "P11#14",
+            "P11#70"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d007",
+          "type": "temporal",
+          "top": [
+            "H10#0",
+            "H11#7",
+            "P11#0",
+            "P11#5",
+            "P11#25",
+            "H10#3",
+            "P11#28",
+            "P11#102"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d008",
+          "type": "temporal",
+          "top": [
+            "P10#35",
+            "P10#627",
+            "P12#13",
+            "P12#4",
+            "P19#3",
+            "P10#143",
+            "P19#4",
+            "P10#327"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d009",
+          "type": "temporal",
+          "top": [
+            "P10#39",
+            "P10#36",
+            "P10#200",
+            "P10#82",
+            "P10#143",
+            "P10#38",
+            "P10#317",
+            "P10#28"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d010",
+          "type": "relational",
+          "top": [
+            "H12#0",
+            "H12#4",
+            "H12#1",
+            "P14#71",
+            "P14#73",
+            "P14#27",
+            "P14#48",
+            "P14#38"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d011",
+          "type": "exact",
+          "top": [
+            "P13#17",
+            "P13#4",
+            "P05#48",
+            "P13#16",
+            "P05#52",
+            "P13#6",
+            "P06#50",
+            "P13#3"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.3333333333333333,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d012",
+          "type": "multihop",
+          "top": [
+            "P05#6",
+            "P05#16",
+            "P06#9",
+            "H06#2",
+            "P05#92",
+            "P06#110",
+            "P06#75",
+            "P05#69"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d013",
+          "type": "multihop",
+          "top": [
+            "P13#3",
+            "P13#16",
+            "P13#17",
+            "P06#61",
+            "P13#4",
+            "P13#21",
+            "P06#50",
+            "P14#84"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d014",
+          "type": "conflict",
+          "top": [
+            "P11#38",
+            "P02#141",
+            "P01#209",
+            "P13#17",
+            "P13#16",
+            "P13#21",
+            "P01#110",
+            "P10#471"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "recall@8": 0.5,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        }
+      ]
+    },
+    "dense": {
+      "overall": {
+        "recall@5": 0.4286,
+        "recall@8": 0.4286,
+        "mrr@8": 0.1929,
+        "doc_recall@8": 0.8571,
+        "n": 14
+      },
+      "by_type": {
+        "conflict": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 0.0,
+          "n": 1
+        },
+        "exact": {
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "mrr@8": 0.29,
+          "doc_recall@8": 0.8,
+          "n": 5
+        },
+        "multihop": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "relational": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.5,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "semantic": {
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "mrr@8": 0.125,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "temporal": {
+          "recall@5": 0.3333,
+          "recall@8": 0.3333,
+          "mrr@8": 0.1667,
+          "doc_recall@8": 1.0,
+          "n": 3
+        }
+      },
+      "latency_ms": {
+        "first_query": 9432.9,
+        "mean_rest": 39.0
+      },
+      "per_query": [
+        {
+          "id": "d001",
+          "type": "exact",
+          "top": [
+            "P18#26",
+            "P01#135",
+            "P18#25",
+            "P01#134",
+            "P02#10",
+            "P02#203",
+            "P15#12",
+            "P01#266"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 0.0
+          }
+        },
+        {
+          "id": "d002",
+          "type": "exact",
+          "top": [
+            "P02#83",
+            "P15#11",
+            "P02#9",
+            "P01#91",
+            "P17#12",
+            "P02#102",
+            "P02#89",
+            "P01#107"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.2,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d003",
+          "type": "exact",
+          "top": [
+            "P06#8",
+            "H11#0",
+            "P05#102",
+            "H11#5",
+            "P05#3",
+            "P05#98",
+            "H11#10",
+            "P06#76"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d004",
+          "type": "exact",
+          "top": [
+            "H05#1",
+            "H05#0",
+            "P01#337",
+            "C01#101818",
+            "C01#101784",
+            "C01#75680",
+            "C01#76034",
+            "C01#101733"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d005",
+          "type": "semantic",
+          "top": [
+            "P11#35",
+            "H11#7",
+            "P11#26",
+            "P11#25",
+            "P11#0",
+            "P11#14",
+            "P11#32",
+            "H10#3"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d006",
+          "type": "semantic",
+          "top": [
+            "P11#35",
+            "P11#85",
+            "P11#14",
+            "H10#1",
+            "P11#102",
+            "P11#98",
+            "H11#7",
+            "P11#74"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d007",
+          "type": "temporal",
+          "top": [
+            "H11#7",
+            "P11#0",
+            "P11#33",
+            "P11#14",
+            "H10#3",
+            "P11#3",
+            "P11#35",
+            "P11#102"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d008",
+          "type": "temporal",
+          "top": [
+            "P10#327",
+            "P12#4",
+            "P10#61",
+            "P10#121",
+            "P10#378",
+            "P10#317",
+            "C02#35",
+            "P10#401"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d009",
+          "type": "temporal",
+          "top": [
+            "P10#232",
+            "P10#454",
+            "P10#75",
+            "P10#489",
+            "P10#234",
+            "P10#270",
+            "P10#82",
+            "P10#66"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d010",
+          "type": "relational",
+          "top": [
+            "H12#1",
+            "H12#4",
+            "H12#0",
+            "P14#0",
+            "P14#4",
+            "P14#83",
+            "P14#50",
+            "P14#61"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d011",
+          "type": "exact",
+          "top": [
+            "P13#3",
+            "P13#4",
+            "P13#17",
+            "P05#78",
+            "P13#6",
+            "P13#2",
+            "P13#16",
+            "P02#256"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d012",
+          "type": "multihop",
+          "top": [
+            "H06#2",
+            "P06#19",
+            "P06#0",
+            "H06#3",
+            "P06#25",
+            "P06#75",
+            "P06#9",
+            "H07#2"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d013",
+          "type": "multihop",
+          "top": [
+            "P13#3",
+            "P05#78",
+            "P13#4",
+            "P13#15",
+            "P13#17",
+            "P06#50",
+            "P13#6",
+            "P13#16"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d014",
+          "type": "conflict",
+          "top": [
+            "P05#80",
+            "P05#78",
+            "P02#140",
+            "P10#474",
+            "P05#4",
+            "P02#256",
+            "P06#100",
+            "P06#25"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 0.0
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "overall": {
+        "recall@5": 0.6071,
+        "recall@8": 0.6071,
+        "mrr@8": 0.3869,
+        "doc_recall@8": 1.0,
+        "n": 14
+      },
+      "by_type": {
+        "conflict": {
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "mrr@8": 0.25,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "exact": {
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "mrr@8": 0.5,
+          "doc_recall@8": 1.0,
+          "n": 5
+        },
+        "multihop": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "relational": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.3333,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "semantic": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.6667,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "temporal": {
+          "recall@5": 0.3333,
+          "recall@8": 0.3333,
+          "mrr@8": 0.3333,
+          "doc_recall@8": 1.0,
+          "n": 3
+        }
+      },
+      "latency_ms": {
+        "first_query": 37.4,
+        "mean_rest": 36.9
+      },
+      "per_query": [
+        {
+          "id": "d001",
+          "type": "exact",
+          "top": [
+            "P18#26",
+            "P18#25",
+            "P01#134",
+            "P01#11",
+            "P01#135",
+            "P17#16",
+            "P02#10",
+            "P01#13"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d002",
+          "type": "exact",
+          "top": [
+            "P02#9",
+            "P02#83",
+            "P15#11",
+            "P17#12",
+            "P01#91",
+            "P01#7",
+            "P02#89",
+            "P01#107"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d003",
+          "type": "exact",
+          "top": [
+            "H11#5",
+            "H11#10",
+            "P01#199",
+            "P18#86",
+            "P05#97",
+            "P05#103",
+            "P05#98",
+            "P02#258"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d004",
+          "type": "exact",
+          "top": [
+            "H05#1",
+            "P01#337",
+            "H05#0",
+            "P02#94",
+            "P18#74",
+            "C01#101818",
+            "P01#110",
+            "C01#101784"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d005",
+          "type": "semantic",
+          "top": [
+            "P11#35",
+            "P11#0",
+            "H10#0",
+            "H10#3",
+            "H11#7",
+            "P11#102",
+            "P11#25",
+            "P11#32"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.3333333333333333,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d006",
+          "type": "semantic",
+          "top": [
+            "H10#1",
+            "P11#35",
+            "P11#85",
+            "P11#102",
+            "P11#74",
+            "P11#14",
+            "H10#0",
+            "P11#98"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d007",
+          "type": "temporal",
+          "top": [
+            "H11#7",
+            "P11#0",
+            "H10#3",
+            "H10#0",
+            "P11#14",
+            "P11#3",
+            "P11#102",
+            "P11#35"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d008",
+          "type": "temporal",
+          "top": [
+            "P12#4",
+            "P10#327",
+            "P10#378",
+            "P10#121",
+            "P19#3",
+            "P09#6",
+            "P10#35",
+            "P10#334"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d009",
+          "type": "temporal",
+          "top": [
+            "P10#82",
+            "P10#454",
+            "P10#232",
+            "P10#76",
+            "P10#489",
+            "P10#123",
+            "P10#66",
+            "P10#120"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d010",
+          "type": "relational",
+          "top": [
+            "H12#0",
+            "H12#1",
+            "H12#4",
+            "P14#28",
+            "P14#61",
+            "P14#72",
+            "P14#48",
+            "P14#73"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.3333333333333333,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d011",
+          "type": "exact",
+          "top": [
+            "P13#17",
+            "P13#4",
+            "P13#3",
+            "P13#16",
+            "P13#6",
+            "P05#78",
+            "P06#50",
+            "P13#15"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d012",
+          "type": "multihop",
+          "top": [
+            "H06#2",
+            "P06#9",
+            "P05#6",
+            "P05#16",
+            "P06#75",
+            "P05#0",
+            "P06#110",
+            "P06#19"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d013",
+          "type": "multihop",
+          "top": [
+            "P13#3",
+            "P13#17",
+            "P13#4",
+            "P13#16",
+            "P06#50",
+            "P13#6",
+            "P05#78",
+            "P06#96"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d014",
+          "type": "conflict",
+          "top": [
+            "P02#141",
+            "P05#78",
+            "P01#209",
+            "P11#38",
+            "P05#80",
+            "P05#4",
+            "P01#184",
+            "P13#17"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "recall@8": 0.5,
+            "mrr@8": 0.25,
+            "doc_recall@8": 1.0
+          }
+        }
+      ]
+    },
+    "hybrid_minmax": {
+      "overall": {
+        "recall@5": 0.6071,
+        "recall@8": 0.6071,
+        "mrr@8": 0.5143,
+        "doc_recall@8": 1.0,
+        "n": 14
+      },
+      "by_type": {
+        "conflict": {
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "mrr@8": 0.5,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "exact": {
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "mrr@8": 0.54,
+          "doc_recall@8": 1.0,
+          "n": 5
+        },
+        "multihop": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "relational": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 1.0,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "semantic": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 1.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "temporal": {
+          "recall@5": 0.3333,
+          "recall@8": 0.3333,
+          "mrr@8": 0.3333,
+          "doc_recall@8": 1.0,
+          "n": 3
+        }
+      },
+      "latency_ms": {
+        "first_query": 35.1,
+        "mean_rest": 36.4
+      },
+      "per_query": [
+        {
+          "id": "d001",
+          "type": "exact",
+          "top": [
+            "P18#26",
+            "P01#11",
+            "P17#16",
+            "P18#25",
+            "P01#135",
+            "P01#134",
+            "P01#13",
+            "P02#10"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d002",
+          "type": "exact",
+          "top": [
+            "P02#83",
+            "P15#11",
+            "P02#9",
+            "P01#91",
+            "P17#12",
+            "P01#7",
+            "P02#89",
+            "P15#10"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.2,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d003",
+          "type": "exact",
+          "top": [
+            "H11#5",
+            "H11#10",
+            "P06#8",
+            "P18#86",
+            "P01#199",
+            "P05#98",
+            "P05#97",
+            "P01#203"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d004",
+          "type": "exact",
+          "top": [
+            "H05#1",
+            "P02#94",
+            "P18#74",
+            "P01#110",
+            "P18#82",
+            "H05#2",
+            "P01#342",
+            "P01#302"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d005",
+          "type": "semantic",
+          "top": [
+            "H10#0",
+            "P11#35",
+            "H11#7",
+            "H10#3",
+            "P11#0",
+            "P11#25",
+            "P11#102",
+            "P11#26"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d006",
+          "type": "semantic",
+          "top": [
+            "H10#1",
+            "P11#35",
+            "P11#85",
+            "P11#14",
+            "P11#102",
+            "P11#74",
+            "H10#0",
+            "P11#19"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d007",
+          "type": "temporal",
+          "top": [
+            "H11#7",
+            "H10#0",
+            "P11#0",
+            "H10#3",
+            "P11#102",
+            "P11#3",
+            "P11#14",
+            "P11#35"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d008",
+          "type": "temporal",
+          "top": [
+            "P12#4",
+            "P10#327",
+            "P10#378",
+            "P10#35",
+            "P10#121",
+            "P19#3",
+            "P09#6",
+            "P10#61"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d009",
+          "type": "temporal",
+          "top": [
+            "P10#82",
+            "P10#454",
+            "P10#232",
+            "P10#39",
+            "P10#489",
+            "P10#36",
+            "P10#75",
+            "P10#76"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d010",
+          "type": "relational",
+          "top": [
+            "H12#4",
+            "H12#0",
+            "H12#1",
+            "P14#0",
+            "P14#4",
+            "P14#61",
+            "P14#28",
+            "P14#72"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d011",
+          "type": "exact",
+          "top": [
+            "P13#4",
+            "P13#17",
+            "P13#3",
+            "P13#6",
+            "P13#16",
+            "P06#50",
+            "P05#78",
+            "P13#15"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d012",
+          "type": "multihop",
+          "top": [
+            "H06#2",
+            "P05#6",
+            "P06#9",
+            "P05#16",
+            "P06#75",
+            "P06#19",
+            "P05#0",
+            "P06#110"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d013",
+          "type": "multihop",
+          "top": [
+            "P13#3",
+            "P13#17",
+            "P13#16",
+            "P13#4",
+            "P06#50",
+            "P05#78",
+            "P13#6",
+            "P06#61"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          }
+        },
+        {
+          "id": "d014",
+          "type": "conflict",
+          "top": [
+            "P02#141",
+            "P11#38",
+            "P05#78",
+            "P05#80",
+            "P01#209",
+            "P05#4",
+            "P02#140",
+            "P10#474"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "recall@8": 0.5,
+            "mrr@8": 0.5,
+            "doc_recall@8": 1.0
+          }
+        }
+      ]
+    },
+    "routed": {
+      "overall": {
+        "recall@5": 0.4286,
+        "recall@8": 0.5,
+        "mrr@8": 0.29,
+        "doc_recall@8": 0.8571,
+        "n": 14
+      },
+      "by_type": {
+        "conflict": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "exact": {
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "mrr@8": 0.2786,
+          "doc_recall@8": 0.6,
+          "n": 5
+        },
+        "multihop": {
+          "recall@5": 0.0,
+          "recall@8": 0.0,
+          "mrr@8": 0.0,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "relational": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.3333,
+          "doc_recall@8": 1.0,
+          "n": 1
+        },
+        "semantic": {
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "mrr@8": 0.6667,
+          "doc_recall@8": 1.0,
+          "n": 2
+        },
+        "temporal": {
+          "recall@5": 0.3333,
+          "recall@8": 0.3333,
+          "mrr@8": 0.3333,
+          "doc_recall@8": 1.0,
+          "n": 3
+        }
+      },
+      "latency_ms": {
+        "first_query": 43.2,
+        "mean_rest": 43.7
+      },
+      "per_query": [
+        {
+          "id": "d001",
+          "type": "exact",
+          "top": [
+            "P18#26",
+            "P01#135",
+            "P18#25",
+            "P01#11",
+            "P01#13",
+            "P02#10",
+            "P01#98",
+            "P01#10"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.25,
+            "doc_recall@8": 0.0
+          },
+          "intent": "semantic",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.5,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d002",
+          "type": "exact",
+          "top": [
+            "P01#91",
+            "P02#83",
+            "P01#107",
+            "P02#93",
+            "P01#106",
+            "P01#64",
+            "P01#85",
+            "P02#116"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 0.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2023
+            ],
+            "period_mode": "boost"
+          }
+        },
+        {
+          "id": "d003",
+          "type": "exact",
+          "top": [
+            "H11#10",
+            "P05#98",
+            "P05#103",
+            "H11#9",
+            "P02#259",
+            "P05#99",
+            "H11#5",
+            "P05#100"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.14285714285714285,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2020,
+              2030,
+              2050
+            ],
+            "period_mode": "boost"
+          }
+        },
+        {
+          "id": "d004",
+          "type": "exact",
+          "top": [
+            "H05#1",
+            "P01#337",
+            "H05#0",
+            "P15#9",
+            "C01#2937",
+            "P02#8",
+            "P02#7",
+            "P01#111"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2024
+            ],
+            "period_mode": "boost"
+          }
+        },
+        {
+          "id": "d005",
+          "type": "semantic",
+          "top": [
+            "P11#0",
+            "H11#7",
+            "H10#0",
+            "P11#25",
+            "P11#26",
+            "P11#102",
+            "P11#3",
+            "P11#35"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.3333333333333333,
+            "doc_recall@8": 1.0
+          },
+          "intent": "semantic",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.5,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d006",
+          "type": "semantic",
+          "top": [
+            "H10#1",
+            "P11#102",
+            "H10#0",
+            "H11#7",
+            "P11#90",
+            "P11#35",
+            "P11#85",
+            "P11#14"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "semantic",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.5,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d007",
+          "type": "temporal",
+          "top": [
+            "H11#7",
+            "P11#0",
+            "H10#0",
+            "P11#3",
+            "P11#102",
+            "P11#25",
+            "H10#2",
+            "H10#3"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d008",
+          "type": "temporal",
+          "top": [
+            "P12#4",
+            "P12#0",
+            "P09#6",
+            "P12#2",
+            "P10#35",
+            "P10#334",
+            "P09#1",
+            "P12#12"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 1.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2024
+            ],
+            "period_mode": "boost"
+          }
+        },
+        {
+          "id": "d009",
+          "type": "temporal",
+          "top": [
+            "P10#82",
+            "P10#454",
+            "P10#232",
+            "P10#123",
+            "P10#76",
+            "P10#231",
+            "P10#75",
+            "P10#120"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2023
+            ],
+            "period_mode": "boost"
+          }
+        },
+        {
+          "id": "d010",
+          "type": "relational",
+          "top": [
+            "H12#0",
+            "H12#1",
+            "H12#4",
+            "H12#2",
+            "P14#1",
+            "P14#0",
+            "P14#4",
+            "P14#7"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "recall@8": 1.0,
+            "mrr@8": 0.3333333333333333,
+            "doc_recall@8": 1.0
+          },
+          "intent": "relational",
+          "secondary": [
+            "exact"
+          ],
+          "weights": {
+            "bm25": 1.0,
+            "dense": 0.75,
+            "graph": 1.125
+          },
+          "filters": {}
+        },
+        {
+          "id": "d011",
+          "type": "exact",
+          "top": [
+            "P13#4",
+            "P13#3",
+            "P13#17",
+            "P13#16",
+            "P13#6",
+            "P06#50",
+            "P13#15",
+            "P05#78"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "exact",
+          "secondary": [],
+          "weights": {
+            "bm25": 1.0,
+            "dense": 0.5,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d012",
+          "type": "multihop",
+          "top": [
+            "H06#2",
+            "P06#75",
+            "P05#19",
+            "P06#9",
+            "P05#6",
+            "P05#16",
+            "P06#19",
+            "P05#0"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {}
+        },
+        {
+          "id": "d013",
+          "type": "multihop",
+          "top": [
+            "P13#4",
+            "P13#3",
+            "P13#17",
+            "P13#16",
+            "P06#50",
+            "P13#6",
+            "P06#61",
+            "P05#78"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "exact",
+          "secondary": [
+            "temporal"
+          ],
+          "weights": {
+            "bm25": 1.375,
+            "dense": 1.0,
+            "graph": 0.375
+          },
+          "filters": {}
+        },
+        {
+          "id": "d014",
+          "type": "conflict",
+          "top": [
+            "P05#78",
+            "P06#25",
+            "P02#141",
+            "P01#209",
+            "P05#80",
+            "P10#474",
+            "P05#79",
+            "P13#17"
+          ],
+          "metrics": {
+            "recall@5": 0.0,
+            "recall@8": 0.0,
+            "mrr@8": 0.0,
+            "doc_recall@8": 1.0
+          },
+          "intent": "temporal",
+          "secondary": [],
+          "weights": {
+            "bm25": 0.75,
+            "dense": 1.0,
+            "graph": 0.25
+          },
+          "filters": {
+            "period": [
+              2023
+            ],
+            "period_mode": "boost"
+          }
+        }
+      ]
+    }
+  },
+  "intent_accuracy": {
+    "routable": 0.6364,
+    "n_routable": 11,
+    "all": 0.4375,
+    "n_all": 16
+  }
+}

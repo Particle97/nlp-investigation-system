@@ -20,7 +20,7 @@ from .parsers import SUPPORTED, parse
 from .pipeline import make_chunks
 from .store import Store, params_fingerprint, sha256_file
 
-PARSER_VERSION = 7  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
+PARSER_VERSION = 8  # bump when parsing/cleaning/chunking logic changes, so stale store entries are rebuilt
 log = logging.getLogger("nlpinv.ingest")
 IndexUpdater = Callable[[list[str], list[str]], None]  # (added_chunk_ids, removed_chunk_ids)
 _updaters: list[IndexUpdater] = []
@@ -43,11 +43,8 @@ def _load_sources(path: Path) -> dict[str, dict]:
         return {r["filename"]: r for r in csv.DictReader(f)}
 
 
-def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None,
-          enrich: bool = True, indexes: bool = False) -> dict:
-    t0 = time.time()
-    raw = Path(raw_dir or cfg["paths"]["raw"])
-    index = Path(index_dir or cfg["paths"]["index"])
+def ingest_setup(cfg: dict) -> dict:
+    """Token counter, chunk sizes, period rules and the params fingerprint stored with each doc (shared with reperiod)."""
     size, overlap = cfg["chunking"]["size_tokens"], cfg["chunking"]["overlap_tokens"]
     tok_name = cfg["models"]["embedding"]
     count = get_counter(tok_name)
@@ -57,8 +54,21 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
             f"chunking.require_exact_tokenizer is true but the tokenizer for {tok_name!r} is not cached, so chunk "
             "sizes would be estimated and chunk ids would change once it is. Cache it once with network access: "
             f"python -c \"from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('{tok_name}')\"")
-    counter_used = tok_name if exact else "approx_word_x%.1f" % WORD_TOKEN_RATIO  # recorded in each doc's meta
-    params = params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name, exact=exact)
+    period_rules = (cfg.get("dates") or {}).get("period")
+    return {"size": size, "overlap": overlap, "count": count, "period_rules": period_rules,
+            "counter_used": tok_name if exact else "approx_word_x%.1f" % WORD_TOKEN_RATIO,  # recorded in each doc's meta
+            "params": params_fingerprint(v=PARSER_VERSION, size=size, overlap=overlap, tok=tok_name, exact=exact,
+                                         period=period_rules)}
+
+
+def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir: str | None = None,
+          enrich: bool = True, indexes: bool = False) -> dict:
+    t0 = time.time()
+    raw = Path(raw_dir or cfg["paths"]["raw"])
+    index = Path(index_dir or cfg["paths"]["index"])
+    su = ingest_setup(cfg)
+    size, overlap, count, period_rules = su["size"], su["overlap"], su["count"], su["period_rules"]
+    counter_used, params = su["counter_used"], su["params"]
     sources = _load_sources(Path(cfg["paths"]["sources"]))
     store = Store(index / "store.jsonl")
 
@@ -85,7 +95,7 @@ def build(cfg: dict, force: bool = False, raw_dir: str | None = None, index_dir:
         for w in parsed.warnings:
             log.warning("%s: %s", p.name, w)
             stats["warnings"] += 1
-        chunks = make_chunks(parsed, size, overlap, count)
+        chunks = make_chunks(parsed, size, overlap, count, period_rules)
         parsed.doc.meta["chunk_counter"] = counter_used
         if p.name in store.entries:
             removed += [c["chunk_id"] for c in store.entries[p.name]["chunks"]]
