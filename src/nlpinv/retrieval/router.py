@@ -96,6 +96,9 @@ class Router:
     @classmethod
     def load(cls, cfg: dict, intent_fn: Callable | None = None, **kw) -> "Router":
         from .index import load_retrievers
+        if intent_fn is None and cfg["retrieval"]["router"].get("intent_source", "rules") == "model":
+            from ..nlu.intent import make_intent_fn
+            intent_fn = make_intent_fn(cfg)
         return cls(load_retrievers(cfg, **kw), cfg, intent_fn)
 
     # ---- query analysis ----------------------------------------------------------

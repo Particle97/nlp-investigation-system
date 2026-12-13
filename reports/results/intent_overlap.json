@@ -1,0 +1,199 @@
+{
+  "n_queries": {
+    "train": 383,
+    "paraphrase_eval": 50
+  },
+  "n_refs": {
+    "dev": 16,
+    "test": 54
+  },
+  "thresholds": {
+    "jaccard": 0.5,
+    "trigram_containment": 0.6,
+    "embed_cosine": 0.9
+  },
+  "max_by_pair": {
+    "train_vs_dev": {
+      "jaccard": 0.4,
+      "trigram": 0.3333
+    },
+    "train_vs_test": {
+      "jaccard": 0.4545,
+      "trigram": 0.5714
+    },
+    "paraphrase_eval_vs_dev": {
+      "jaccard": 0.3636,
+      "trigram": 0.2222
+    },
+    "paraphrase_eval_vs_test": {
+      "jaccard": 0.5,
+      "trigram": 0.625
+    },
+    "paraphrase_eval_vs_train": {
+      "jaccard": 0.7143,
+      "trigram": 0.6667
+    }
+  },
+  "max_jaccard": 0.7143,
+  "max_trigram": 0.6667,
+  "failures": [],
+  "eval_set_overlap": [
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h001",
+      "ref_set": "test",
+      "ref_id": "t042",
+      "reasons": [
+        "trigram"
+      ],
+      "jaccard": 0.3636,
+      "trigram": 0.625
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h022",
+      "ref_set": "test",
+      "ref_id": "t017",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.125
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h007",
+      "ref_set": "train",
+      "ref_id": "exa14-1",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.0
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h007",
+      "ref_set": "train",
+      "ref_id": "exa14-3",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5556,
+      "trigram": 0.0
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h025",
+      "ref_set": "train",
+      "ref_id": "tem01-3",
+      "reasons": [
+        "trigram"
+      ],
+      "jaccard": 0.25,
+      "trigram": 0.6667
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h028",
+      "ref_set": "train",
+      "ref_id": "tem17-3",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.2
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h032",
+      "ref_set": "train",
+      "ref_id": "exa02-2",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.4286
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h032",
+      "ref_set": "train",
+      "ref_id": "exa02-3",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.3333
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h036",
+      "ref_set": "train",
+      "ref_id": "rel11-2",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5,
+      "trigram": 0.1429
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h039",
+      "ref_set": "train",
+      "ref_id": "exa16-1",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.5455,
+      "trigram": 0.4444
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h040",
+      "ref_set": "train",
+      "ref_id": "rel09-1",
+      "reasons": [
+        "jaccard"
+      ],
+      "jaccard": 0.7143,
+      "trigram": 0.3333
+    }
+  ],
+  "passed": true,
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_cosine": {
+    "train_and_paraphrase_vs_dev_test": 0.894,
+    "paraphrase_eval_vs_train": 0.924
+  },
+  "flagged_for_review": [
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h006",
+      "ref_set": "train",
+      "ref_id": "exa13-1",
+      "cosine": 0.9195
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h007",
+      "ref_set": "train",
+      "ref_id": "exa14-3",
+      "cosine": 0.9096
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h029",
+      "ref_set": "train",
+      "ref_id": "tem15-1",
+      "cosine": 0.924
+    },
+    {
+      "query_set": "paraphrase_eval",
+      "query_id": "h034",
+      "ref_set": "train",
+      "ref_id": "rel02-2",
+      "cosine": 0.9085
+    }
+  ]
+}

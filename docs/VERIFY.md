@@ -23,9 +23,9 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] "Who operates / is connected to X" → graph/relation retriever used ("Who operates Hornsea 2?": intent relational (+ exact secondary), weights graph 1.125 / bm25 1.0 / dense 0.75, top hits H12#0, H12#1, P14#1 = Hornsea 2 transmission docs)
 
 ## C. Transformers (T07)
-- [ ] Fine-tuned model beats baseline on held-out data (table in reports/)
+- [x] Fine-tuned model beats baseline on held-out data (table in reports/) — 2026-12-13, `python -m nlpinv.nlu.experiments`, reports/results/intent.md: the selected full-FT all-MiniLM-L12-v2 beats both TF-IDF+LR and the T06 rules on validation (acc/macro-F1 0.973/0.970 vs 0.743/0.737 and 0.460/0.406), dev (0.744/0.802 vs 0.538/0.503 and 0.538/0.537) and the paraphrase eval set (0.860/0.864 vs 0.760/0.759 and 0.460/0.379); fine-tuned = mean of 3 seeds. Caveat: all intent data AI-drafted
 - [ ] 3 tasks visibly used: intent, NER, NLI/contradiction
-- [ ] Train data has no overlap with eval/test.jsonl (run the overlap check)
+- [x] Train data has no overlap with eval/test.jsonl (run the overlap check) — 2026-12-13, `python -m nlpinv.nlu.overlap` (also in pytest): training queries vs dev/test pass (max Jaccard 0.45, trigram 0.57, cosine 0.89; reports/results/intent_overlap.json)
 
 ## D. Multi-hop (T08)
 - [ ] One multi-hop query: trace shows sub-queries and evidence from ≥2 docs

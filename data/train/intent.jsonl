@@ -1,0 +1,383 @@
+{"id": "exa01-1", "text": "What is the nameplate capacity of Hornsea 2?", "label": "exact", "group": "exa01", "source": "ai-generated"}
+{"id": "exa01-2", "text": "How many megawatts can Hornsea Two generate at full output?", "label": "exact", "group": "exa01", "source": "ai-generated"}
+{"id": "exa01-3", "text": "hornsea 2 rated capacity in MW", "label": "exact", "group": "exa01", "source": "ai-generated"}
+{"id": "exa02-1", "text": "How many turbines are installed at Block Island Wind Farm?", "label": "exact", "group": "exa02", "source": "ai-generated"}
+{"id": "exa02-2", "text": "Number of turbines at the Block Island wind farm", "label": "exact", "group": "exa02", "source": "ai-generated"}
+{"id": "exa02-3", "text": "Block Island Wind Farm has how many turbines?", "label": "exact", "group": "exa02", "source": "ai-generated"}
+{"id": "exa03-1", "text": "What does the abbreviation ONDP stand for?", "label": "exact", "group": "exa03", "source": "ai-generated"}
+{"id": "exa03-2", "text": "Expand the acronym ONDP used by ENTSO-E", "label": "exact", "group": "exa03", "source": "ai-generated"}
+{"id": "exa03-3", "text": "ONDP meaning", "label": "exact", "group": "exa03", "source": "ai-generated"}
+{"id": "exa04-1", "text": "What is the rated power of each turbine at South Fork Wind?", "label": "exact", "group": "exa04", "source": "ai-generated"}
+{"id": "exa04-2", "text": "Turbine size used on South Fork Wind, in MW", "label": "exact", "group": "exa04", "source": "ai-generated"}
+{"id": "exa04-3", "text": "How big are the individual turbines at South Fork Wind?", "label": "exact", "group": "exa04", "source": "ai-generated"}
+{"id": "exa05-1", "text": "What capacity factor does the IRENA 2024 cost report give for new offshore wind?", "label": "exact", "group": "exa05", "source": "ai-generated"}
+{"id": "exa05-2", "text": "In IRENA's 2024 renewable power generation costs report, what is the offshore wind capacity factor?", "label": "exact", "group": "exa05", "source": "ai-generated"}
+{"id": "exa05-3", "text": "offshore wind capacity factor according to IRENA's 2024 cost report", "label": "exact", "group": "exa05", "source": "ai-generated"}
+{"id": "exa06-1", "text": "How many offshore wind projects are listed in the pipeline table of the DOE 2023 market report?", "label": "exact", "group": "exa06", "source": "ai-generated"}
+{"id": "exa06-2", "text": "Count of pipeline projects in the 2023 DOE offshore wind market report table", "label": "exact", "group": "exa06", "source": "ai-generated"}
+{"id": "exa06-3", "text": "The 2023 Offshore Wind Market Report from DOE lists how many pipeline projects?", "label": "exact", "group": "exa06", "source": "ai-generated"}
+{"id": "exa07-1", "text": "What is the planned capacity of Empire Wind 1?", "label": "exact", "group": "exa07", "source": "ai-generated"}
+{"id": "exa07-2", "text": "Empire Wind 1 size in megawatts", "label": "exact", "group": "exa07", "source": "ai-generated"}
+{"id": "exa07-3", "text": "How large is the Empire Wind 1 project?", "label": "exact", "group": "exa07", "source": "ai-generated"}
+{"id": "exa08-1", "text": "What is the exact phrase \"holistic offshore network\" referring to in the ENTSO-E plan?", "label": "exact", "group": "exa08", "source": "ai-generated"}
+{"id": "exa08-2", "text": "Which concept does ENTSO-E call a \"holistic offshore network\"?", "label": "exact", "group": "exa08", "source": "ai-generated"}
+{"id": "exa09-1", "text": "What water depth limit is given for fixed-bottom foundations in the NREL cost study?", "label": "exact", "group": "exa09", "source": "ai-generated"}
+{"id": "exa09-2", "text": "Maximum depth for fixed-bottom offshore wind foundations stated by NREL", "label": "exact", "group": "exa09", "source": "ai-generated"}
+{"id": "exa09-3", "text": "Up to what water depth does NREL consider fixed-bottom turbines?", "label": "exact", "group": "exa09", "source": "ai-generated"}
+{"id": "exa10-1", "text": "What is the export cable voltage of Hornsea 1?", "label": "exact", "group": "exa10", "source": "ai-generated"}
+{"id": "exa10-2", "text": "Hornsea One export cable rating in kV", "label": "exact", "group": "exa10", "source": "ai-generated"}
+{"id": "exa10-3", "text": "Which voltage is used for the Hornsea Project One export cables?", "label": "exact", "group": "exa10", "source": "ai-generated"}
+{"id": "exa12-1", "text": "What is the strike price for offshore wind in AR5?", "label": "exact", "group": "exa12", "source": "ai-generated"}
+{"id": "exa12-2", "text": "AR5 administrative strike price for offshore wind", "label": "exact", "group": "exa12", "source": "ai-generated"}
+{"id": "exa12-3", "text": "What administrative strike price was set for offshore wind in Allocation Round 5?", "label": "exact", "group": "exa12", "source": "ai-generated"}
+{"id": "exa13-1", "text": "What figure does the 2022 WindEurope statistics report give for total installed wind capacity in Europe?", "label": "exact", "group": "exa13", "source": "ai-generated"}
+{"id": "exa13-2", "text": "Total European wind fleet size according to WindEurope's 2022 statistics", "label": "exact", "group": "exa13", "source": "ai-generated"}
+{"id": "exa13-3", "text": "WindEurope 2022 statistics: Europe's cumulative installed wind capacity", "label": "exact", "group": "exa13", "source": "ai-generated"}
+{"id": "exa14-1", "text": "What is the transmission asset value Ofgem assessed for the Hornsea Two connection?", "label": "exact", "group": "exa14", "source": "ai-generated"}
+{"id": "exa14-2", "text": "Final transfer value of the Hornsea 2 transmission assets as assessed by Ofgem", "label": "exact", "group": "exa14", "source": "ai-generated"}
+{"id": "exa14-3", "text": "How much did Ofgem value the Hornsea 2 transmission assets at?", "label": "exact", "group": "exa14", "source": "ai-generated"}
+{"id": "exa15-1", "text": "What is the area code used for Denmark in the IRENA capacity dataset?", "label": "exact", "group": "exa15", "source": "ai-generated"}
+{"id": "exa15-2", "text": "Which ISO code identifies Denmark in the IRENA statistics table?", "label": "exact", "group": "exa15", "source": "ai-generated"}
+{"id": "exa16-1", "text": "How many lease areas did BOEM offer in the New York Bight auction?", "label": "exact", "group": "exa16", "source": "ai-generated"}
+{"id": "exa16-2", "text": "Number of New York Bight lease areas put up by BOEM", "label": "exact", "group": "exa16", "source": "ai-generated"}
+{"id": "exa16-3", "text": "The New York Bight lease sale included how many areas?", "label": "exact", "group": "exa16", "source": "ai-generated"}
+{"id": "exa17-1", "text": "What is the hub height of the turbines at Vineyard Wind 1?", "label": "exact", "group": "exa17", "source": "ai-generated"}
+{"id": "exa17-2", "text": "Vineyard Wind 1 turbine hub height in metres", "label": "exact", "group": "exa17", "source": "ai-generated"}
+{"id": "exa17-3", "text": "How tall are the Vineyard Wind 1 turbine towers at the hub?", "label": "exact", "group": "exa17", "source": "ai-generated"}
+{"id": "exa18-1", "text": "What is the levelised cost of energy figure quoted for floating wind in the NREL report?", "label": "exact", "group": "exa18", "source": "ai-generated"}
+{"id": "exa18-2", "text": "NREL's LCOE estimate for floating offshore wind", "label": "exact", "group": "exa18", "source": "ai-generated"}
+{"id": "exa18-3", "text": "How much does floating offshore wind cost per MWh according to NREL?", "label": "exact", "group": "exa18", "source": "ai-generated"}
+{"id": "exa19-1", "text": "What capacity is Revolution Wind designed for?", "label": "exact", "group": "exa19", "source": "ai-generated"}
+{"id": "exa19-2", "text": "Revolution Wind project size in MW", "label": "exact", "group": "exa19", "source": "ai-generated"}
+{"id": "exa19-3", "text": "How many megawatts will Revolution Wind deliver?", "label": "exact", "group": "exa19", "source": "ai-generated"}
+{"id": "exa22-1", "text": "How many offshore substations does Hornsea 2 use?", "label": "exact", "group": "exa22", "source": "ai-generated"}
+{"id": "exa22-2", "text": "Number of offshore substations at Hornsea Two", "label": "exact", "group": "exa22", "source": "ai-generated"}
+{"id": "exa22-3", "text": "Hornsea 2 offshore substation count", "label": "exact", "group": "exa22", "source": "ai-generated"}
+{"id": "exa23-1", "text": "What is the 2035 offshore wind target in the New Jersey plan?", "label": "exact", "group": "exa23", "source": "ai-generated"}
+{"id": "exa23-2", "text": "New Jersey's offshore wind goal for 2035 in GW", "label": "exact", "group": "exa23", "source": "ai-generated"}
+{"id": "exa23-3", "text": "How many gigawatts of offshore wind does New Jersey aim for by 2035?", "label": "exact", "group": "exa23", "source": "ai-generated"}
+{"id": "exa24-1", "text": "What is the code P02 in the source list?", "label": "exact", "group": "exa24", "source": "ai-generated"}
+{"id": "exa24-2", "text": "Which document has the identifier P02?", "label": "exact", "group": "exa24", "source": "ai-generated"}
+{"id": "exa25-1", "text": "What is the total length of the Hornsea 2 export cable route?", "label": "exact", "group": "exa25", "source": "ai-generated"}
+{"id": "exa25-2", "text": "Hornsea Two export cable route length in km", "label": "exact", "group": "exa25", "source": "ai-generated"}
+{"id": "exa25-3", "text": "How long is the cable route bringing Hornsea 2 power ashore?", "label": "exact", "group": "exa25", "source": "ai-generated"}
+{"id": "exa26-1", "text": "How many MW of capacity does Sunrise Wind have?", "label": "exact", "group": "exa26", "source": "ai-generated"}
+{"id": "exa26-2", "text": "Sunrise Wind nameplate capacity", "label": "exact", "group": "exa26", "source": "ai-generated"}
+{"id": "exa26-3", "text": "Sunrise Wind: planned size in megawatts", "label": "exact", "group": "exa26", "source": "ai-generated"}
+{"id": "exa27-1", "text": "What is the rotor diameter of the turbines used at Hornsea 2?", "label": "exact", "group": "exa27", "source": "ai-generated"}
+{"id": "exa27-2", "text": "Hornsea 2 turbine rotor diameter", "label": "exact", "group": "exa27", "source": "ai-generated"}
+{"id": "exa27-3", "text": "How wide are the rotors on the Hornsea Two turbines?", "label": "exact", "group": "exa27", "source": "ai-generated"}
+{"id": "exa28-1", "text": "What did the IEA Wind UK country report for 2023 state as the number of operational offshore wind farms?", "label": "exact", "group": "exa28", "source": "ai-generated"}
+{"id": "exa28-2", "text": "Number of operating UK offshore wind farms in the IEA Wind 2023 UK report", "label": "exact", "group": "exa28", "source": "ai-generated"}
+{"id": "exa28-3", "text": "The 2023 IEA Wind UK report counts how many offshore wind farms in operation?", "label": "exact", "group": "exa28", "source": "ai-generated"}
+{"id": "exa29-1", "text": "What is the 2030 offshore wind target of the Netherlands?", "label": "exact", "group": "exa29", "source": "ai-generated"}
+{"id": "exa29-2", "text": "Dutch offshore wind goal for 2030 in GW", "label": "exact", "group": "exa29", "source": "ai-generated"}
+{"id": "exa29-3", "text": "How much offshore wind does the Netherlands plan to have by 2030?", "label": "exact", "group": "exa29", "source": "ai-generated"}
+{"id": "exax01-1", "text": "What is the capacity of the Viking Link interconnector?", "label": "exact", "group": "exax01", "source": "ai-generated"}
+{"id": "exax01-2", "text": "Viking Link rating in MW", "label": "exact", "group": "exax01", "source": "ai-generated"}
+{"id": "exax01-3", "text": "How many megawatts can Viking Link transfer?", "label": "exact", "group": "exax01", "source": "ai-generated"}
+{"id": "exax02-1", "text": "What does HVDC stand for?", "label": "exact", "group": "exax02", "source": "ai-generated"}
+{"id": "exax02-2", "text": "Expand the abbreviation HVDC", "label": "exact", "group": "exax02", "source": "ai-generated"}
+{"id": "sem01-1", "text": "What are the main challenges for connecting offshore wind farms to the grid?", "label": "semantic", "group": "sem01", "source": "ai-generated"}
+{"id": "sem01-2", "text": "Why is grid connection a bottleneck for offshore wind?", "label": "semantic", "group": "sem01", "source": "ai-generated"}
+{"id": "sem01-3", "text": "Explain the difficulties of linking offshore wind to onshore networks", "label": "semantic", "group": "sem01", "source": "ai-generated"}
+{"id": "sem02-1", "text": "How does floating offshore wind differ from fixed-bottom offshore wind?", "label": "semantic", "group": "sem02", "source": "ai-generated"}
+{"id": "sem02-2", "text": "Compare the concepts behind floating and fixed-bottom turbines", "label": "semantic", "group": "sem02", "source": "ai-generated"}
+{"id": "sem02-3", "text": "What makes floating wind technology different?", "label": "semantic", "group": "sem02", "source": "ai-generated"}
+{"id": "sem03-1", "text": "Why do supply chain constraints matter for offshore wind deployment?", "label": "semantic", "group": "sem03", "source": "ai-generated"}
+{"id": "sem03-2", "text": "How do supply chain bottlenecks affect the growth of offshore wind?", "label": "semantic", "group": "sem03", "source": "ai-generated"}
+{"id": "sem03-3", "text": "In what ways can the supply chain slow down offshore wind build-out?", "label": "semantic", "group": "sem03", "source": "ai-generated"}
+{"id": "sem04-1", "text": "What role do interconnectors play in integrating renewable energy?", "label": "semantic", "group": "sem04", "source": "ai-generated"}
+{"id": "sem04-2", "text": "How do cross-border interconnectors help with variable renewables?", "label": "semantic", "group": "sem04", "source": "ai-generated"}
+{"id": "sem04-3", "text": "Why are interconnectors important for a grid with lots of wind and solar?", "label": "semantic", "group": "sem04", "source": "ai-generated"}
+{"id": "sem05-1", "text": "What is a hybrid offshore interconnector?", "label": "semantic", "group": "sem05", "source": "ai-generated"}
+{"id": "sem05-2", "text": "Describe the idea of a hybrid offshore asset", "label": "semantic", "group": "sem05", "source": "ai-generated"}
+{"id": "sem05-3", "text": "Explain what ENTSO-E means by hybrid projects at sea", "label": "semantic", "group": "sem05", "source": "ai-generated"}
+{"id": "sem06-1", "text": "How do contracts for difference support renewable generators?", "label": "semantic", "group": "sem06", "source": "ai-generated"}
+{"id": "sem06-2", "text": "Explain how a CfD works for a wind farm", "label": "semantic", "group": "sem06", "source": "ai-generated"}
+{"id": "sem06-3", "text": "What is the mechanism behind contracts for difference?", "label": "semantic", "group": "sem06", "source": "ai-generated"}
+{"id": "sem07-1", "text": "What environmental concerns are raised about offshore wind farms?", "label": "semantic", "group": "sem07", "source": "ai-generated"}
+{"id": "sem07-2", "text": "How can offshore wind affect marine wildlife?", "label": "semantic", "group": "sem07", "source": "ai-generated"}
+{"id": "sem07-3", "text": "Which ecological impacts of offshore wind do reports discuss?", "label": "semantic", "group": "sem07", "source": "ai-generated"}
+{"id": "sem08-1", "text": "Why has the cost of offshore wind risen recently in the US?", "label": "semantic", "group": "sem08", "source": "ai-generated"}
+{"id": "sem08-2", "text": "What factors pushed up US offshore wind project costs?", "label": "semantic", "group": "sem08", "source": "ai-generated"}
+{"id": "sem08-3", "text": "Explain the drivers of cost pressure on American offshore wind projects", "label": "semantic", "group": "sem08", "source": "ai-generated"}
+{"id": "sem09-1", "text": "What are the benefits of a coordinated offshore grid compared with radial connections?", "label": "semantic", "group": "sem09", "source": "ai-generated"}
+{"id": "sem09-2", "text": "Why might a meshed offshore network be better than point-to-point links?", "label": "semantic", "group": "sem09", "source": "ai-generated"}
+{"id": "sem09-3", "text": "Advantages of coordinated offshore transmission over individual connections", "label": "semantic", "group": "sem09", "source": "ai-generated"}
+{"id": "sem10-1", "text": "How does the UK's offshore transmission owner regime work?", "label": "semantic", "group": "sem10", "source": "ai-generated"}
+{"id": "sem10-2", "text": "Explain the OFTO model for offshore transmission in Britain", "label": "semantic", "group": "sem10", "source": "ai-generated"}
+{"id": "sem10-3", "text": "What is the role of an offshore transmission owner?", "label": "semantic", "group": "sem10", "source": "ai-generated"}
+{"id": "sem11-1", "text": "What does the IRENA report say about the outlook for renewable capacity growth?", "label": "semantic", "group": "sem11", "source": "ai-generated"}
+{"id": "sem11-2", "text": "Summarise IRENA's view on how renewable capacity is expanding", "label": "semantic", "group": "sem11", "source": "ai-generated"}
+{"id": "sem11-3", "text": "How does IRENA characterise the pace of renewable energy deployment?", "label": "semantic", "group": "sem11", "source": "ai-generated"}
+{"id": "sem12-1", "text": "What policy measures help accelerate permitting for wind projects?", "label": "semantic", "group": "sem12", "source": "ai-generated"}
+{"id": "sem12-2", "text": "How can governments speed up wind farm permitting?", "label": "semantic", "group": "sem12", "source": "ai-generated"}
+{"id": "sem12-3", "text": "Which reforms to licensing are proposed to unlock faster wind deployment?", "label": "semantic", "group": "sem12", "source": "ai-generated"}
+{"id": "sem13-1", "text": "How does curtailment affect wind farm revenues?", "label": "semantic", "group": "sem13", "source": "ai-generated"}
+{"id": "sem13-2", "text": "Explain why curtailment is a problem for wind generators", "label": "semantic", "group": "sem13", "source": "ai-generated"}
+{"id": "sem13-3", "text": "What happens to a wind farm's income when its output is curtailed?", "label": "semantic", "group": "sem13", "source": "ai-generated"}
+{"id": "sem14-1", "text": "What is the purpose of a network development plan?", "label": "semantic", "group": "sem14", "source": "ai-generated"}
+{"id": "sem14-2", "text": "Why do transmission system operators publish network development plans?", "label": "semantic", "group": "sem14", "source": "ai-generated"}
+{"id": "sem14-3", "text": "Describe what a TSO network development plan is for", "label": "semantic", "group": "sem14", "source": "ai-generated"}
+{"id": "sem15-1", "text": "How do port facilities limit offshore wind installation?", "label": "semantic", "group": "sem15", "source": "ai-generated"}
+{"id": "sem15-2", "text": "Why are ports a constraint for building offshore wind farms?", "label": "semantic", "group": "sem15", "source": "ai-generated"}
+{"id": "sem15-3", "text": "Explain the importance of port infrastructure for offshore wind", "label": "semantic", "group": "sem15", "source": "ai-generated"}
+{"id": "sem16-1", "text": "What risks do developers face when building offshore wind farms?", "label": "semantic", "group": "sem16", "source": "ai-generated"}
+{"id": "sem16-2", "text": "Describe the main project risks in offshore wind development", "label": "semantic", "group": "sem16", "source": "ai-generated"}
+{"id": "sem16-3", "text": "Which uncertainties make offshore wind projects risky to build?", "label": "semantic", "group": "sem16", "source": "ai-generated"}
+{"id": "sem17-1", "text": "How is offshore wind expected to contribute to decarbonising the power sector?", "label": "semantic", "group": "sem17", "source": "ai-generated"}
+{"id": "sem17-2", "text": "Why is offshore wind central to net zero electricity plans?", "label": "semantic", "group": "sem17", "source": "ai-generated"}
+{"id": "sem17-3", "text": "What part does offshore wind play in power sector decarbonisation?", "label": "semantic", "group": "sem17", "source": "ai-generated"}
+{"id": "sem18-1", "text": "What does WindEurope recommend to governments to boost wind deployment?", "label": "semantic", "group": "sem18", "source": "ai-generated"}
+{"id": "sem18-2", "text": "Summarise WindEurope's policy recommendations", "label": "semantic", "group": "sem18", "source": "ai-generated"}
+{"id": "sem18-3", "text": "Which actions does WindEurope ask policymakers to take?", "label": "semantic", "group": "sem18", "source": "ai-generated"}
+{"id": "sem19-1", "text": "How do auctions for seabed leases work?", "label": "semantic", "group": "sem19", "source": "ai-generated"}
+{"id": "sem19-2", "text": "Explain how offshore wind lease auctions are run", "label": "semantic", "group": "sem19", "source": "ai-generated"}
+{"id": "sem19-3", "text": "What is the process for awarding seabed rights to developers?", "label": "semantic", "group": "sem19", "source": "ai-generated"}
+{"id": "sem20-1", "text": "What is the role of storage in a grid with high wind penetration?", "label": "semantic", "group": "sem20", "source": "ai-generated"}
+{"id": "sem20-2", "text": "How does energy storage help integrate large amounts of wind power?", "label": "semantic", "group": "sem20", "source": "ai-generated"}
+{"id": "sem20-3", "text": "Why is battery storage useful when wind supplies much of the electricity?", "label": "semantic", "group": "sem20", "source": "ai-generated"}
+{"id": "sem21-1", "text": "Why are transmission costs a concern for offshore wind?", "label": "semantic", "group": "sem21", "source": "ai-generated"}
+{"id": "sem21-2", "text": "Explain how the cost of transmission affects offshore wind economics", "label": "semantic", "group": "sem21", "source": "ai-generated"}
+{"id": "sem22-1", "text": "How do regulators assess the costs of transmission assets?", "label": "semantic", "group": "sem22", "source": "ai-generated"}
+{"id": "sem22-2", "text": "Describe Ofgem's approach to assessing transmission asset costs", "label": "semantic", "group": "sem22", "source": "ai-generated"}
+{"id": "sem22-3", "text": "What method does the regulator use to review offshore transmission costs?", "label": "semantic", "group": "sem22", "source": "ai-generated"}
+{"id": "sem23-1", "text": "What does the DOE report say about the US offshore wind supply chain?", "label": "semantic", "group": "sem23", "source": "ai-generated"}
+{"id": "sem23-2", "text": "Summarise the DOE's discussion of domestic supply chain development", "label": "semantic", "group": "sem23", "source": "ai-generated"}
+{"id": "sem23-3", "text": "How does the Department of Energy describe the state of the US offshore wind supply chain?", "label": "semantic", "group": "sem23", "source": "ai-generated"}
+{"id": "sem24-1", "text": "How does wake loss reduce wind farm output?", "label": "semantic", "group": "sem24", "source": "ai-generated"}
+{"id": "sem24-2", "text": "Explain the wake effect between turbines", "label": "semantic", "group": "sem24", "source": "ai-generated"}
+{"id": "sem24-3", "text": "Why do turbines downstream produce less energy?", "label": "semantic", "group": "sem24", "source": "ai-generated"}
+{"id": "sem25-1", "text": "What are the main components of the cost of an offshore wind farm?", "label": "semantic", "group": "sem25", "source": "ai-generated"}
+{"id": "sem25-2", "text": "Break down where the money goes in an offshore wind project", "label": "semantic", "group": "sem25", "source": "ai-generated"}
+{"id": "sem25-3", "text": "Which cost categories make up offshore wind capital expenditure?", "label": "semantic", "group": "sem25", "source": "ai-generated"}
+{"id": "sem26-1", "text": "How can offshore wind and fishing coexist?", "label": "semantic", "group": "sem26", "source": "ai-generated"}
+{"id": "sem26-2", "text": "Describe approaches to sharing sea space with fisheries", "label": "semantic", "group": "sem26", "source": "ai-generated"}
+{"id": "sem26-3", "text": "What measures reduce conflicts between wind farms and fishermen?", "label": "semantic", "group": "sem26", "source": "ai-generated"}
+{"id": "sem27-1", "text": "What is meant by grid-forming capability in renewable generators?", "label": "semantic", "group": "sem27", "source": "ai-generated"}
+{"id": "sem27-2", "text": "Explain grid-forming inverters and why they matter", "label": "semantic", "group": "sem27", "source": "ai-generated"}
+{"id": "sem27-3", "text": "Why do system operators want grid-forming wind and solar plants?", "label": "semantic", "group": "sem27", "source": "ai-generated"}
+{"id": "tem01-1", "text": "When did Hornsea 2 start commercial operation?", "label": "temporal", "group": "tem01", "source": "ai-generated"}
+{"id": "tem01-2", "text": "In which year did Hornsea Two become fully operational?", "label": "temporal", "group": "tem01", "source": "ai-generated"}
+{"id": "tem01-3", "text": "When was Hornsea 2 commissioned?", "label": "temporal", "group": "tem01", "source": "ai-generated"}
+{"id": "tem02-1", "text": "How has offshore wind capacity in the UK changed since 2015?", "label": "temporal", "group": "tem02", "source": "ai-generated"}
+{"id": "tem02-2", "text": "Trend in UK offshore wind capacity over the last decade", "label": "temporal", "group": "tem02", "source": "ai-generated"}
+{"id": "tem02-3", "text": "Describe the growth of British offshore wind capacity from 2015 onwards", "label": "temporal", "group": "tem02", "source": "ai-generated"}
+{"id": "tem03-1", "text": "What was Germany's installed offshore wind capacity in 2021?", "label": "temporal", "group": "tem03", "source": "ai-generated"}
+{"id": "tem03-2", "text": "How much offshore wind did Germany have at the end of 2021?", "label": "temporal", "group": "tem03", "source": "ai-generated"}
+{"id": "tem03-3", "text": "Germany offshore wind capacity, 2021", "label": "temporal", "group": "tem03", "source": "ai-generated"}
+{"id": "tem05-1", "text": "How did global solar PV capacity grow between 2020 and 2023?", "label": "temporal", "group": "tem05", "source": "ai-generated"}
+{"id": "tem05-2", "text": "Trend in worldwide solar PV installations from 2020 to 2023", "label": "temporal", "group": "tem05", "source": "ai-generated"}
+{"id": "tem05-3", "text": "By how much did solar capacity expand globally over 2020-2023?", "label": "temporal", "group": "tem05", "source": "ai-generated"}
+{"id": "tem06-1", "text": "What is the latest figure for Denmark's wind capacity?", "label": "temporal", "group": "tem06", "source": "ai-generated"}
+{"id": "tem06-2", "text": "Most recent Danish wind capacity number", "label": "temporal", "group": "tem06", "source": "ai-generated"}
+{"id": "tem06-3", "text": "What is the newest available statistic on wind capacity in Denmark?", "label": "temporal", "group": "tem06", "source": "ai-generated"}
+{"id": "tem09-1", "text": "How have offshore wind auction prices developed over time?", "label": "temporal", "group": "tem09", "source": "ai-generated"}
+{"id": "tem09-2", "text": "Historical trend of offshore wind strike prices", "label": "temporal", "group": "tem09", "source": "ai-generated"}
+{"id": "tem09-3", "text": "Have offshore wind auction prices fallen or risen over the years?", "label": "temporal", "group": "tem09", "source": "ai-generated"}
+{"id": "tem10-1", "text": "When is Vineyard Wind 1 expected to be fully operational?", "label": "temporal", "group": "tem10", "source": "ai-generated"}
+{"id": "tem10-2", "text": "Expected completion date for Vineyard Wind 1", "label": "temporal", "group": "tem10", "source": "ai-generated"}
+{"id": "tem10-3", "text": "By when should Vineyard Wind 1 be finished?", "label": "temporal", "group": "tem10", "source": "ai-generated"}
+{"id": "tem12-1", "text": "How did China's wind capacity change from 2019 to 2023?", "label": "temporal", "group": "tem12", "source": "ai-generated"}
+{"id": "tem12-2", "text": "Evolution of Chinese wind capacity across 2019-2023", "label": "temporal", "group": "tem12", "source": "ai-generated"}
+{"id": "tem12-3", "text": "Track China's installed wind capacity year by year since 2019", "label": "temporal", "group": "tem12", "source": "ai-generated"}
+{"id": "tem13-1", "text": "When did the UK set its 50 GW offshore wind ambition?", "label": "temporal", "group": "tem13", "source": "ai-generated"}
+{"id": "tem13-2", "text": "In what year was the UK's 50 GW by 2030 offshore wind goal announced?", "label": "temporal", "group": "tem13", "source": "ai-generated"}
+{"id": "tem14-1", "text": "What happened to US offshore wind project cancellations in 2023?", "label": "temporal", "group": "tem14", "source": "ai-generated"}
+{"id": "tem14-2", "text": "Which offshore wind contracts were cancelled in the US during 2023?", "label": "temporal", "group": "tem14", "source": "ai-generated"}
+{"id": "tem14-3", "text": "US offshore wind cancellations over the course of 2023", "label": "temporal", "group": "tem14", "source": "ai-generated"}
+{"id": "tem15-1", "text": "How much onshore wind capacity did France have in 2020?", "label": "temporal", "group": "tem15", "source": "ai-generated"}
+{"id": "tem15-2", "text": "France onshore wind capacity at end of 2020", "label": "temporal", "group": "tem15", "source": "ai-generated"}
+{"id": "tem15-3", "text": "French installed onshore wind, year 2020", "label": "temporal", "group": "tem15", "source": "ai-generated"}
+{"id": "tem16-1", "text": "Since when has Orsted been operating offshore wind farms in the UK?", "label": "temporal", "group": "tem16", "source": "ai-generated"}
+{"id": "tem16-2", "text": "How long has Orsted been active in British offshore wind?", "label": "temporal", "group": "tem16", "source": "ai-generated"}
+{"id": "tem17-1", "text": "What were total renewable capacity additions worldwide last year?", "label": "temporal", "group": "tem17", "source": "ai-generated"}
+{"id": "tem17-2", "text": "How much renewable capacity was added globally in the most recent year?", "label": "temporal", "group": "tem17", "source": "ai-generated"}
+{"id": "tem17-3", "text": "Most recent annual global renewable capacity additions", "label": "temporal", "group": "tem17", "source": "ai-generated"}
+{"id": "tem18-1", "text": "How has the average size of offshore turbines evolved?", "label": "temporal", "group": "tem18", "source": "ai-generated"}
+{"id": "tem18-2", "text": "Trend in offshore wind turbine rating over time", "label": "temporal", "group": "tem18", "source": "ai-generated"}
+{"id": "tem18-3", "text": "Have offshore turbines got bigger over the past decade?", "label": "temporal", "group": "tem18", "source": "ai-generated"}
+{"id": "tem19-1", "text": "When was the first contract for difference allocation round held?", "label": "temporal", "group": "tem19", "source": "ai-generated"}
+{"id": "tem19-2", "text": "In which year did CfD Allocation Round 1 take place?", "label": "temporal", "group": "tem19", "source": "ai-generated"}
+{"id": "tem20-1", "text": "How much hydropower capacity did Norway have in 2019?", "label": "temporal", "group": "tem20", "source": "ai-generated"}
+{"id": "tem20-2", "text": "Norway hydro capacity for the year 2019", "label": "temporal", "group": "tem20", "source": "ai-generated"}
+{"id": "tem20-3", "text": "Norwegian installed hydropower in 2019", "label": "temporal", "group": "tem20", "source": "ai-generated"}
+{"id": "tem21-1", "text": "What was the growth rate of renewable capacity in 2024?", "label": "temporal", "group": "tem21", "source": "ai-generated"}
+{"id": "tem21-2", "text": "By what percentage did renewable capacity increase during 2024?", "label": "temporal", "group": "tem21", "source": "ai-generated"}
+{"id": "tem21-3", "text": "Renewable capacity growth in 2024, in percent", "label": "temporal", "group": "tem21", "source": "ai-generated"}
+{"id": "tem22-1", "text": "When did BOEM approve the Ocean Wind 1 construction plan?", "label": "temporal", "group": "tem22", "source": "ai-generated"}
+{"id": "tem22-2", "text": "Date of BOEM's approval of Ocean Wind 1", "label": "temporal", "group": "tem22", "source": "ai-generated"}
+{"id": "tem22-3", "text": "In which month and year did Ocean Wind 1 get its federal construction approval?", "label": "temporal", "group": "tem22", "source": "ai-generated"}
+{"id": "tem23-1", "text": "How did Spain's solar capacity develop between 2018 and 2022?", "label": "temporal", "group": "tem23", "source": "ai-generated"}
+{"id": "tem23-2", "text": "Spanish solar PV capacity trend 2018-2022", "label": "temporal", "group": "tem23", "source": "ai-generated"}
+{"id": "tem25-1", "text": "Until when does the current offshore network development plan look ahead?", "label": "temporal", "group": "tem25", "source": "ai-generated"}
+{"id": "tem25-2", "text": "What time horizon does the ONDP cover?", "label": "temporal", "group": "tem25", "source": "ai-generated"}
+{"id": "tem25-3", "text": "Up to which year do the offshore network plans project?", "label": "temporal", "group": "tem25", "source": "ai-generated"}
+{"id": "tem26-1", "text": "When did South Fork Wind deliver first power?", "label": "temporal", "group": "tem26", "source": "ai-generated"}
+{"id": "tem26-2", "text": "First power date for South Fork Wind", "label": "temporal", "group": "tem26", "source": "ai-generated"}
+{"id": "tem26-3", "text": "In which year did South Fork Wind begin sending electricity to the grid?", "label": "temporal", "group": "tem26", "source": "ai-generated"}
+{"id": "tem27-1", "text": "How much wind power did India add in 2023?", "label": "temporal", "group": "tem27", "source": "ai-generated"}
+{"id": "tem27-2", "text": "India's wind capacity additions in 2023", "label": "temporal", "group": "tem27", "source": "ai-generated"}
+{"id": "tem27-3", "text": "New Indian wind installations during 2023", "label": "temporal", "group": "tem27", "source": "ai-generated"}
+{"id": "temx01-1", "text": "How has battery storage capacity in Great Britain grown since 2018?", "label": "temporal", "group": "temx01", "source": "ai-generated"}
+{"id": "temx01-2", "text": "Trend in GB grid-scale battery capacity after 2018", "label": "temporal", "group": "temx01", "source": "ai-generated"}
+{"id": "temx01-3", "text": "Describe the build-up of British battery storage over recent years", "label": "temporal", "group": "temx01", "source": "ai-generated"}
+{"id": "temx02-1", "text": "When did Italy reach 10 GW of wind power?", "label": "temporal", "group": "temx02", "source": "ai-generated"}
+{"id": "temx02-2", "text": "In which year did Italian wind capacity pass 10 GW?", "label": "temporal", "group": "temx02", "source": "ai-generated"}
+{"id": "temx03-1", "text": "What was Brazil's onshore wind capacity in 2020?", "label": "temporal", "group": "temx03", "source": "ai-generated"}
+{"id": "temx03-2", "text": "Brazilian onshore wind capacity at end-2020", "label": "temporal", "group": "temx03", "source": "ai-generated"}
+{"id": "temx03-3", "text": "Brazil wind fleet size, year 2020", "label": "temporal", "group": "temx03", "source": "ai-generated"}
+{"id": "temx04-1", "text": "How did Poland's coal share in electricity change over the last decade?", "label": "temporal", "group": "temx04", "source": "ai-generated"}
+{"id": "temx04-2", "text": "Trend in Polish coal-fired generation share since 2014", "label": "temporal", "group": "temx04", "source": "ai-generated"}
+{"id": "temx05-1", "text": "When did the Viking Link interconnector start operating?", "label": "temporal", "group": "temx05", "source": "ai-generated"}
+{"id": "temx05-2", "text": "Viking Link first commercial operation date", "label": "temporal", "group": "temx05", "source": "ai-generated"}
+{"id": "temx05-3", "text": "In which year did Viking Link come online?", "label": "temporal", "group": "temx05", "source": "ai-generated"}
+{"id": "temx06-1", "text": "How much geothermal capacity did Kenya have in 2022?", "label": "temporal", "group": "temx06", "source": "ai-generated"}
+{"id": "temx06-2", "text": "Kenya geothermal installed capacity for 2022", "label": "temporal", "group": "temx06", "source": "ai-generated"}
+{"id": "rel01-1", "text": "Who operates Hornsea 1?", "label": "relational", "group": "rel01", "source": "ai-generated"}
+{"id": "rel01-2", "text": "Which company runs the Hornsea One wind farm?", "label": "relational", "group": "rel01", "source": "ai-generated"}
+{"id": "rel01-3", "text": "Operator of Hornsea Project One", "label": "relational", "group": "rel01", "source": "ai-generated"}
+{"id": "rel02-1", "text": "Which projects does Orsted develop in the United States?", "label": "relational", "group": "rel02", "source": "ai-generated"}
+{"id": "rel02-2", "text": "List Orsted's US offshore wind developments", "label": "relational", "group": "rel02", "source": "ai-generated"}
+{"id": "rel02-3", "text": "What US offshore wind farms is Orsted developing?", "label": "relational", "group": "rel02", "source": "ai-generated"}
+{"id": "rel04-1", "text": "Which transmission operator is Hornsea 2 connected to?", "label": "relational", "group": "rel04", "source": "ai-generated"}
+{"id": "rel04-2", "text": "Hornsea 2 is linked to which grid operator's network?", "label": "relational", "group": "rel04", "source": "ai-generated"}
+{"id": "rel04-3", "text": "To whose network does Hornsea Two connect?", "label": "relational", "group": "rel04", "source": "ai-generated"}
+{"id": "rel06-1", "text": "Which wind farms does Equinor operate?", "label": "relational", "group": "rel06", "source": "ai-generated"}
+{"id": "rel06-2", "text": "List the wind farms operated by Equinor", "label": "relational", "group": "rel06", "source": "ai-generated"}
+{"id": "rel06-3", "text": "What offshore wind assets are run by Equinor?", "label": "relational", "group": "rel06", "source": "ai-generated"}
+{"id": "rel08-1", "text": "Which utility buys power from Block Island Wind Farm?", "label": "relational", "group": "rel08", "source": "ai-generated"}
+{"id": "rel08-2", "text": "Who is the offtaker for Block Island Wind Farm's electricity?", "label": "relational", "group": "rel08", "source": "ai-generated"}
+{"id": "rel08-3", "text": "Block Island Wind Farm sells its power to which utility?", "label": "relational", "group": "rel08", "source": "ai-generated"}
+{"id": "rel09-1", "text": "Who regulates offshore transmission assets in Great Britain?", "label": "relational", "group": "rel09", "source": "ai-generated"}
+{"id": "rel09-2", "text": "Which body oversees offshore transmission in GB?", "label": "relational", "group": "rel09", "source": "ai-generated"}
+{"id": "rel09-3", "text": "Regulator responsible for British offshore transmission owners", "label": "relational", "group": "rel09", "source": "ai-generated"}
+{"id": "rel10-1", "text": "What projects is Dominion Energy developing?", "label": "relational", "group": "rel10", "source": "ai-generated"}
+{"id": "rel10-2", "text": "List projects developed by Dominion Energy", "label": "relational", "group": "rel10", "source": "ai-generated"}
+{"id": "rel10-3", "text": "Dominion Energy's offshore wind developments", "label": "relational", "group": "rel10", "source": "ai-generated"}
+{"id": "rel11-1", "text": "Which companies are partners in Revolution Wind?", "label": "relational", "group": "rel11", "source": "ai-generated"}
+{"id": "rel11-2", "text": "Who are the joint venture partners behind Revolution Wind?", "label": "relational", "group": "rel11", "source": "ai-generated"}
+{"id": "rel11-3", "text": "Revolution Wind is owned by which firms?", "label": "relational", "group": "rel11", "source": "ai-generated"}
+{"id": "rel12-1", "text": "Who operates the transmission grid that Sunrise Wind connects to?", "label": "relational", "group": "rel12", "source": "ai-generated"}
+{"id": "rel12-2", "text": "Sunrise Wind connects to which system operator's grid?", "label": "relational", "group": "rel12", "source": "ai-generated"}
+{"id": "rel12-3", "text": "Grid operator for the Sunrise Wind interconnection", "label": "relational", "group": "rel12", "source": "ai-generated"}
+{"id": "rel13-1", "text": "Which organisation publishes the offshore network development plans?", "label": "relational", "group": "rel13", "source": "ai-generated"}
+{"id": "rel13-2", "text": "Who is responsible for producing the ONDPs?", "label": "relational", "group": "rel13", "source": "ai-generated"}
+{"id": "rel13-3", "text": "The ONDPs are issued by which organisation?", "label": "relational", "group": "rel13", "source": "ai-generated"}
+{"id": "rel14-1", "text": "Which offshore wind farms are owned by RWE?", "label": "relational", "group": "rel14", "source": "ai-generated"}
+{"id": "rel14-2", "text": "List RWE-owned offshore wind farms", "label": "relational", "group": "rel14", "source": "ai-generated"}
+{"id": "rel14-3", "text": "What offshore wind projects does RWE own?", "label": "relational", "group": "rel14", "source": "ai-generated"}
+{"id": "rel15-1", "text": "Who manages the lease for Atlantic Shores?", "label": "relational", "group": "rel15", "source": "ai-generated"}
+{"id": "rel15-2", "text": "Which companies hold the Atlantic Shores lease?", "label": "relational", "group": "rel15", "source": "ai-generated"}
+{"id": "rel15-3", "text": "Atlantic Shores lease holder", "label": "relational", "group": "rel15", "source": "ai-generated"}
+{"id": "rel16-1", "text": "Which interconnector links Britain and Norway?", "label": "relational", "group": "rel16", "source": "ai-generated"}
+{"id": "rel16-2", "text": "Name the cable connecting the UK grid to Norway", "label": "relational", "group": "rel16", "source": "ai-generated"}
+{"id": "rel16-3", "text": "What interconnector connects Great Britain with Norway?", "label": "relational", "group": "rel16", "source": "ai-generated"}
+{"id": "rel18-1", "text": "Which turbine manufacturer supplied Hornsea 2?", "label": "relational", "group": "rel18", "source": "ai-generated"}
+{"id": "rel18-2", "text": "Who made the turbines for Hornsea Two?", "label": "relational", "group": "rel18", "source": "ai-generated"}
+{"id": "rel18-3", "text": "Hornsea 2 turbine supplier", "label": "relational", "group": "rel18", "source": "ai-generated"}
+{"id": "rel19-1", "text": "Which projects are connected to the Dutch offshore grid of TenneT?", "label": "relational", "group": "rel19", "source": "ai-generated"}
+{"id": "rel19-2", "text": "Wind farms connected to TenneT's offshore platforms in the Netherlands", "label": "relational", "group": "rel19", "source": "ai-generated"}
+{"id": "rel19-3", "text": "What does TenneT connect offshore in the Dutch North Sea?", "label": "relational", "group": "rel19", "source": "ai-generated"}
+{"id": "rel20-1", "text": "Who owns Ocean Wind 2?", "label": "relational", "group": "rel20", "source": "ai-generated"}
+{"id": "rel20-2", "text": "Ocean Wind 2 owner", "label": "relational", "group": "rel20", "source": "ai-generated"}
+{"id": "rel20-3", "text": "Which company holds Ocean Wind 2?", "label": "relational", "group": "rel20", "source": "ai-generated"}
+{"id": "rel21-1", "text": "Which agency leases federal waters for offshore wind in the US?", "label": "relational", "group": "rel21", "source": "ai-generated"}
+{"id": "rel21-2", "text": "Who grants offshore wind leases on the US outer continental shelf?", "label": "relational", "group": "rel21", "source": "ai-generated"}
+{"id": "rel21-3", "text": "US body responsible for offshore wind lease areas", "label": "relational", "group": "rel21", "source": "ai-generated"}
+{"id": "rel22-1", "text": "Who operates London Array?", "label": "relational", "group": "rel22", "source": "ai-generated"}
+{"id": "rel22-2", "text": "Which firm runs the London Array wind farm?", "label": "relational", "group": "rel22", "source": "ai-generated"}
+{"id": "rel22-3", "text": "London Array operator", "label": "relational", "group": "rel22", "source": "ai-generated"}
+{"id": "rel23-1", "text": "Is Hornsea 3 developed by the same company that operates Hornsea 2?", "label": "relational", "group": "rel23", "source": "ai-generated"}
+{"id": "rel23-2", "text": "Do Hornsea 2 and Hornsea 3 share a developer?", "label": "relational", "group": "rel23", "source": "ai-generated"}
+{"id": "rel24-1", "text": "Which wind farms has Iberdrola built in the UK?", "label": "relational", "group": "rel24", "source": "ai-generated"}
+{"id": "rel24-2", "text": "Iberdrola's UK offshore wind projects", "label": "relational", "group": "rel24", "source": "ai-generated"}
+{"id": "rel24-3", "text": "List UK wind farms developed by Iberdrola", "label": "relational", "group": "rel24", "source": "ai-generated"}
+{"id": "rel25-1", "text": "Who is the developer of Beacon Wind?", "label": "relational", "group": "rel25", "source": "ai-generated"}
+{"id": "rel25-2", "text": "Beacon Wind is being developed by which company?", "label": "relational", "group": "rel25", "source": "ai-generated"}
+{"id": "rel25-3", "text": "Developer behind the Beacon Wind project", "label": "relational", "group": "rel25", "source": "ai-generated"}
+{"id": "rel26-1", "text": "Who ran the offshore wind lease auction for California?", "label": "relational", "group": "rel26", "source": "ai-generated"}
+{"id": "rel26-2", "text": "Which agency held the California offshore wind lease sale?", "label": "relational", "group": "rel26", "source": "ai-generated"}
+{"id": "rel27-1", "text": "What projects is Equinor developing with BP?", "label": "relational", "group": "rel27", "source": "ai-generated"}
+{"id": "rel27-2", "text": "Joint projects of Equinor and BP in offshore wind", "label": "relational", "group": "rel27", "source": "ai-generated"}
+{"id": "rel27-3", "text": "Which wind farms do Equinor and BP develop together?", "label": "relational", "group": "rel27", "source": "ai-generated"}
+{"id": "relx01-1", "text": "Which company makes the turbines installed at Seagreen?", "label": "relational", "group": "relx01", "source": "ai-generated"}
+{"id": "relx01-2", "text": "Seagreen wind farm turbine supplier", "label": "relational", "group": "relx01", "source": "ai-generated"}
+{"id": "relx01-3", "text": "Who supplied the turbines for Seagreen?", "label": "relational", "group": "relx01", "source": "ai-generated"}
+{"id": "relx02-1", "text": "Who operates Walney Extension?", "label": "relational", "group": "relx02", "source": "ai-generated"}
+{"id": "relx02-2", "text": "Operator of the Walney Extension wind farm", "label": "relational", "group": "relx02", "source": "ai-generated"}
+{"id": "relx02-3", "text": "Which firm runs Walney Extension?", "label": "relational", "group": "relx02", "source": "ai-generated"}
+{"id": "relx03-1", "text": "Which TSO owns the BorWin platforms?", "label": "relational", "group": "relx03", "source": "ai-generated"}
+{"id": "relx03-2", "text": "Owner of the BorWin offshore converter platforms", "label": "relational", "group": "relx03", "source": "ai-generated"}
+{"id": "relx03-3", "text": "The BorWin grid connections belong to which transmission operator?", "label": "relational", "group": "relx03", "source": "ai-generated"}
+{"id": "relx04-1", "text": "Which developers hold seabed leases in the ScotWind round?", "label": "relational", "group": "relx04", "source": "ai-generated"}
+{"id": "relx04-2", "text": "ScotWind lease winners", "label": "relational", "group": "relx04", "source": "ai-generated"}
+{"id": "relx04-3", "text": "Who won seabed rights in ScotWind?", "label": "relational", "group": "relx04", "source": "ai-generated"}
+{"id": "mul01-1", "text": "Which is larger, Hornsea 2 or Vineyard Wind 1?", "label": "multihop", "group": "mul01", "source": "ai-generated"}
+{"id": "mul01-2", "text": "Compare the capacities of Hornsea 2 and Vineyard Wind 1", "label": "multihop", "group": "mul01", "source": "ai-generated"}
+{"id": "mul01-3", "text": "Is Vineyard Wind 1 bigger or smaller than Hornsea Two?", "label": "multihop", "group": "mul01", "source": "ai-generated"}
+{"id": "mul02-1", "text": "What is the capacity of the largest wind farm operated by Orsted?", "label": "multihop", "group": "mul02", "source": "ai-generated"}
+{"id": "mul02-2", "text": "How big is the biggest offshore wind farm that Orsted runs?", "label": "multihop", "group": "mul02", "source": "ai-generated"}
+{"id": "mul02-3", "text": "Find Orsted's largest operating wind farm and give its capacity", "label": "multihop", "group": "mul02", "source": "ai-generated"}
+{"id": "mul03-1", "text": "Did Germany or the UK install more offshore wind in 2022?", "label": "multihop", "group": "mul03", "source": "ai-generated"}
+{"id": "mul03-2", "text": "Compare 2022 offshore wind additions in Germany and the United Kingdom", "label": "multihop", "group": "mul03", "source": "ai-generated"}
+{"id": "mul03-3", "text": "Which country added more offshore wind capacity in 2022, the UK or Germany?", "label": "multihop", "group": "mul03", "source": "ai-generated"}
+{"id": "mul04-1", "text": "Where is the company that developed South Fork Wind headquartered?", "label": "multihop", "group": "mul04", "source": "ai-generated"}
+{"id": "mul04-2", "text": "Which country is the developer of South Fork Wind based in?", "label": "multihop", "group": "mul04", "source": "ai-generated"}
+{"id": "mul04-3", "text": "South Fork Wind's developer: where is its head office?", "label": "multihop", "group": "mul04", "source": "ai-generated"}
+{"id": "mul05-1", "text": "How much offshore wind does the UK have now, and how far is that from its 2030 target?", "label": "multihop", "group": "mul05", "source": "ai-generated"}
+{"id": "mul05-2", "text": "What is the gap between current UK offshore wind capacity and the 2030 goal?", "label": "multihop", "group": "mul05", "source": "ai-generated"}
+{"id": "mul05-3", "text": "How many more GW does the UK need to reach its 2030 offshore wind target?", "label": "multihop", "group": "mul05", "source": "ai-generated"}
+{"id": "mul06-1", "text": "What share of global wind capacity is in China compared with the EU?", "label": "multihop", "group": "mul06", "source": "ai-generated"}
+{"id": "mul06-2", "text": "Compare China's and the EU's shares of global wind capacity", "label": "multihop", "group": "mul06", "source": "ai-generated"}
+{"id": "mul06-3", "text": "Does China or the EU hold more of the world's wind capacity, and by how much?", "label": "multihop", "group": "mul06", "source": "ai-generated"}
+{"id": "mul07-1", "text": "Which projects connected to the ENTSO-E offshore grid plans are owned by Orsted?", "label": "multihop", "group": "mul07", "source": "ai-generated"}
+{"id": "mul07-2", "text": "Find Orsted-owned projects that appear in ENTSO-E's offshore network plans", "label": "multihop", "group": "mul07", "source": "ai-generated"}
+{"id": "mul08-1", "text": "How did offshore wind costs change between 2015 and 2023 and what explains the trend?", "label": "multihop", "group": "mul08", "source": "ai-generated"}
+{"id": "mul08-2", "text": "What was the change in offshore wind LCOE from 2015 to 2023, and why did it change?", "label": "multihop", "group": "mul08", "source": "ai-generated"}
+{"id": "mul08-3", "text": "Give the offshore wind cost decline since 2015 and the reasons IRENA gives", "label": "multihop", "group": "mul08", "source": "ai-generated"}
+{"id": "mul09-1", "text": "What turbine model is used at Hornsea 2, and who else uses that model?", "label": "multihop", "group": "mul09", "source": "ai-generated"}
+{"id": "mul09-2", "text": "Which other wind farms use the same turbines as Hornsea Two?", "label": "multihop", "group": "mul09", "source": "ai-generated"}
+{"id": "mul10-1", "text": "Who operates Hornsea 1 and what is the capacity of all the wind farms they operate?", "label": "multihop", "group": "mul10", "source": "ai-generated"}
+{"id": "mul10-2", "text": "Total capacity of wind farms run by the operator of Hornsea One", "label": "multihop", "group": "mul10", "source": "ai-generated"}
+{"id": "mul10-3", "text": "Sum the capacities of all farms operated by Hornsea 1's operator", "label": "multihop", "group": "mul10", "source": "ai-generated"}
+{"id": "mul11-1", "text": "Is the 2030 EU offshore target achievable given current installation rates?", "label": "multihop", "group": "mul11", "source": "ai-generated"}
+{"id": "mul11-2", "text": "Compare current EU offshore build rates with what is needed for 2030", "label": "multihop", "group": "mul11", "source": "ai-generated"}
+{"id": "mul11-3", "text": "At today's pace, will the EU reach its 2030 offshore wind goal?", "label": "multihop", "group": "mul11", "source": "ai-generated"}
+{"id": "mul12-1", "text": "Did US offshore wind cancellations in 2023 affect the DOE pipeline estimate, and by how much?", "label": "multihop", "group": "mul12", "source": "ai-generated"}
+{"id": "mul12-2", "text": "How did 2023 contract cancellations change the size of the US offshore wind pipeline?", "label": "multihop", "group": "mul12", "source": "ai-generated"}
+{"id": "mul13-1", "text": "Which state has more offshore wind under contract, New York or New Jersey?", "label": "multihop", "group": "mul13", "source": "ai-generated"}
+{"id": "mul13-2", "text": "Compare contracted offshore wind capacity in New York and New Jersey", "label": "multihop", "group": "mul13", "source": "ai-generated"}
+{"id": "mul13-3", "text": "New York versus New Jersey: who has contracted more offshore wind?", "label": "multihop", "group": "mul13", "source": "ai-generated"}
+{"id": "mul14-1", "text": "What did Ofgem conclude about Hornsea 2 transmission costs, and how does that compare with Hornsea 1?", "label": "multihop", "group": "mul14", "source": "ai-generated"}
+{"id": "mul14-2", "text": "Compare Ofgem's cost assessments for the Hornsea 1 and Hornsea 2 transmission assets", "label": "multihop", "group": "mul14", "source": "ai-generated"}
+{"id": "mul16-1", "text": "Which is cheaper per MWh, onshore wind or solar PV, according to IRENA's latest figures?", "label": "multihop", "group": "mul16", "source": "ai-generated"}
+{"id": "mul16-2", "text": "Compare IRENA's LCOE for onshore wind and utility-scale solar", "label": "multihop", "group": "mul16", "source": "ai-generated"}
+{"id": "mul16-3", "text": "Onshore wind vs solar PV: which has the lower cost in IRENA's data?", "label": "multihop", "group": "mul16", "source": "ai-generated"}
+{"id": "mul17-1", "text": "What is the combined capacity of Revolution Wind and Sunrise Wind?", "label": "multihop", "group": "mul17", "source": "ai-generated"}
+{"id": "mul17-2", "text": "Add up the capacities of Revolution Wind and Sunrise Wind", "label": "multihop", "group": "mul17", "source": "ai-generated"}
+{"id": "mul17-3", "text": "Revolution Wind plus Sunrise Wind: total MW", "label": "multihop", "group": "mul17", "source": "ai-generated"}
+{"id": "mul18-1", "text": "Which countries border the North Sea offshore grid region and how much offshore wind does each plan?", "label": "multihop", "group": "mul18", "source": "ai-generated"}
+{"id": "mul18-2", "text": "List the North Sea region countries in the ONDP and their offshore wind targets", "label": "multihop", "group": "mul18", "source": "ai-generated"}
+{"id": "mul19-1", "text": "Did renewable capacity grow faster in Asia or in Europe last year?", "label": "multihop", "group": "mul19", "source": "ai-generated"}
+{"id": "mul19-2", "text": "Compare last year's renewable capacity growth rates in Asia and Europe", "label": "multihop", "group": "mul19", "source": "ai-generated"}
+{"id": "mul19-3", "text": "Which region expanded renewables more quickly last year, Asia or Europe?", "label": "multihop", "group": "mul19", "source": "ai-generated"}
+{"id": "mul20-1", "text": "Who owns Block Island Wind Farm, and what other projects does that owner have?", "label": "multihop", "group": "mul20", "source": "ai-generated"}
+{"id": "mul20-2", "text": "List the other offshore wind projects of Block Island Wind Farm's owner", "label": "multihop", "group": "mul20", "source": "ai-generated"}
+{"id": "mul21-1", "text": "How much did turbine sizes increase between the first UK offshore farms and Hornsea 2?", "label": "multihop", "group": "mul21", "source": "ai-generated"}
+{"id": "mul21-2", "text": "Compare turbine ratings of early UK offshore wind farms with those at Hornsea Two", "label": "multihop", "group": "mul21", "source": "ai-generated"}
+{"id": "mul22-1", "text": "What fraction of Rhode Island's capacity does Block Island Wind Farm represent?", "label": "multihop", "group": "mul22", "source": "ai-generated"}
+{"id": "mul22-2", "text": "Block Island Wind Farm as a share of Rhode Island's generating capacity", "label": "multihop", "group": "mul22", "source": "ai-generated"}
+{"id": "mul22-3", "text": "How significant is Block Island Wind Farm relative to the state's total capacity?", "label": "multihop", "group": "mul22", "source": "ai-generated"}
+{"id": "mul23-1", "text": "Which developer has more projects in the DOE pipeline, Orsted or Equinor?", "label": "multihop", "group": "mul23", "source": "ai-generated"}
+{"id": "mul23-2", "text": "Compare the number of US pipeline projects held by Orsted and Equinor", "label": "multihop", "group": "mul23", "source": "ai-generated"}
+{"id": "mul24-1", "text": "Does the regulator's view on transmission costs contradict the developer's estimate for Hornsea 2?", "label": "multihop", "group": "mul24", "source": "ai-generated"}
+{"id": "mul24-2", "text": "Compare the developer's and Ofgem's figures for Hornsea 2 transmission costs", "label": "multihop", "group": "mul24", "source": "ai-generated"}
+{"id": "mul25-1", "text": "How does offshore wind capacity per person in Denmark compare with the UK?", "label": "multihop", "group": "mul25", "source": "ai-generated"}
+{"id": "mul25-2", "text": "Compare Denmark and the UK on offshore wind capacity per capita", "label": "multihop", "group": "mul25", "source": "ai-generated"}
+{"id": "mul26-1", "text": "What is the difference between France's onshore and offshore wind capacity?", "label": "multihop", "group": "mul26", "source": "ai-generated"}
+{"id": "mul26-2", "text": "France: onshore wind capacity minus offshore wind capacity", "label": "multihop", "group": "mul26", "source": "ai-generated"}
+{"id": "mul26-3", "text": "How much more onshore than offshore wind does France have?", "label": "multihop", "group": "mul26", "source": "ai-generated"}
+{"id": "mul27-1", "text": "Which of the projects developed by Dominion Energy is the largest, and when will it be finished?", "label": "multihop", "group": "mul27", "source": "ai-generated"}
+{"id": "mul27-2", "text": "Find Dominion Energy's biggest project and its completion date", "label": "multihop", "group": "mul27", "source": "ai-generated"}

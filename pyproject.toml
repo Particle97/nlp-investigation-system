@@ -6,7 +6,7 @@ dependencies = [
   "numpy", "pandas", "pyyaml", "pypdf", "beautifulsoup4", "lxml",
   "spacy", "datasketch",
   "sentence-transformers", "faiss-cpu", "transformers", "datasets", "accelerate", "peft",
-  "scikit-learn", "streamlit", "pytest",
+  "scikit-learn", "sentencepiece", "streamlit", "pytest",
 ]
 
 [build-system]
