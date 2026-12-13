@@ -268,11 +268,16 @@ class Pipeline:
     def _set(self, item: dict, v, x, chunk_texts: list[str]) -> None:
         f = v.features
         inf = v.label == "unsupported" and self.verifier.is_inference(f)
-        sent = inference_sentence(x[0], chunk_texts, self.cfg) if inf else None
+        has_numbers = bool(f["numbers"]["items"])
+        sent = inference_sentence(x[0], chunk_texts, self.cfg) if inf and has_numbers else None
+        reason = None
+        if inf and not has_numbers and self.cfg["verification"]["policy"].get("inferences_need_numbers", True):
+            reason = "no number: a claim without figures is supported (NLI) or dropped, never an inference"
+        elif inf and sent is None:
+            reason = "no prose evidence sentence holds every figure"
         item.update(label=v.label, entail=round(f["entail_norm"], 4), contra=round(f["contra_norm"], 4), numbers=f["numbers"],
                     grounding=f["grounding"], premise=" ".join(dict.fromkeys(x[1])),
-                    inference=inf and sent is not None, inference_sentence=sent,
-                    inference_rejected="no prose evidence sentence holds every figure" if inf and sent is None else None)
+                    inference=inf and reason is None and sent is not None, inference_sentence=sent, inference_rejected=reason)
 
     def answer(self, question: str, threshold: float | None = None, force_retry: bool = False) -> Answer:
         cfg, vc = self.cfg, self.cfg["verification"]

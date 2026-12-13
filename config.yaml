@@ -273,6 +273,8 @@ verification:                 # T10 (exam §4F). Thresholds are TUNED on dev dat
   bootstrap: {n: 2000, seed: 13}   # 95% percentile intervals over claims (test report) / queries
   policy:
     inferences: true          # unsupported but fully grounded claims go to Answer.inferences (flagged), not dropped
+    inferences_need_numbers: true  # FIXED policy from dev evidence: 0 of 4 number-less inference moves were correct (dev
+                              # run 4, author-confirmed labels). A claim without numbers is supported or dropped.
     repair_citations: true    # a claim failing against its cited chunk is re-checked against the other chunks shown to the
                               # model; the citation is corrected if one supports it (the small LLMs often cite the wrong [n])
   coverage:                   # does the answer cover the question? -> missing_information, retry, abstain

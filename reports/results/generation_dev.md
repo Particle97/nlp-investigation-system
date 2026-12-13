@@ -13,8 +13,8 @@ Brackets: bootstrap 95% intervals over queries (2,000 resamples).
 
 | model | answered / answerable | gold-figure recall (answered) | fact cites a gold doc | claims: supported / unsupported / contradicted / uncited | inferences | citations repaired | median ms: retrieve / gen r1 / verify r1 / total | tokens/s | GPU peak MB |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.5B | 16 / 24 | 0.75 (of 24) | 11 | 47 / 28 / 7 / 2 | 4 | 15 | 84 / 1786 / 202 / 4287 | 16.7 | 4976 |
-| 0.5B | 10 / 24 | 0.9286 (of 14) | 8 | 24 / 22 / 9 / 16 | 0 | 11 | 80 / 1134 / 343 / 3544 | 22.9 | 2982 |
+| 1.5B | 16 / 24 | 0.75 (of 24) | 11 | 47 / 28 / 7 / 2 | 0 | 15 | 77 / 1659 / 198 / 4226 | 18.2 | 4976 |
+| 0.5B | 10 / 24 | 0.9286 (of 14) | 8 | 24 / 22 / 9 / 16 | 0 | 11 | 74 / 1073 / 360 / 3266 | 24.2 | 2982 |
 
 Total latency includes the retry round, which this evaluation always computes (force_retry) to simulate every tau; with the configured tau only queries below it pay for it.
 

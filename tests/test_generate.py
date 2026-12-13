@@ -69,6 +69,7 @@ def pipeline(first, retry_order, outputs):
 def test_sections_stay_separate():
     p = pipeline(["A#0", "D#0"], [], ["- South Fork Wind has 12 turbines. [1]\n"
                                       "- South Fork Wind has 12 turbines in total. [1]\n"
+                                      "- South Fork Wind was completed by a great team. [1]\n"
                                       "- South Fork Wind has 20 turbines. [1]\n"
                                       "- Seagreen has 114 turbines. [2]"])
     a = p.answer("How many turbines does South Fork Wind have?", threshold=0.5)
@@ -77,7 +78,7 @@ def test_sections_stay_separate():
     assert [c.text for c in a.inferences] == ["South Fork Wind has 12 turbines in total."]
     assert a.inferences[0].status == "inferred"
     labels = a.trace["verification"]["labels"]
-    assert labels["contradicted"] == 1 and labels["unsupported"] == 2
+    assert labels["contradicted"] == 1 and labels["unsupported"] == 3
     assert a.conflicting_evidence == [] and not a.abstained
     assert "dropped" in a.uncertainty and "inferences" in a.uncertainty
 
@@ -170,3 +171,12 @@ def test_pipeline_drops_an_inference_without_a_supporting_sentence():
         assert a.inferences == [] and c["inference_rejected"]
     finally:
         del TEXTS["E#0"]
+
+
+def test_claim_without_numbers_is_never_an_inference():
+    # dev d006: 0 of 4 number-less inference moves were correct -> such claims are supported or dropped
+    p = pipeline(["A#0"], [], ["- South Fork Wind was completed by a great team. [1]"])
+    a = p.answer("Who completed South Fork Wind?", threshold=0.0)
+    c = a.trace["generation"]["rounds"][0]["claims"][0]
+    assert c["label"] == "unsupported" and not c["inference"] and a.inferences == []
+    assert c["inference_rejected"].startswith("no number")

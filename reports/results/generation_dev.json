@@ -376,20 +376,20 @@
      "unsupported": 28,
      "uncited": 2
     },
-    "inferences": 4,
+    "inferences": 0,
     "citations_repaired": 15,
     "claims_with_invalid_cite": 0,
     "latency_ms_median": {
-     "retrieve_ms": 83.5,
-     "r1_generate_ms": 1786.3,
-     "r1_verify_ms": 202.05,
-     "retry_retrieve_ms": 41.55,
-     "r2_generate_ms": 1679.6,
-     "r2_verify_ms": 214.8,
-     "contradictions_ms": 40.6,
-     "total_ms": 4287.3
+     "retrieve_ms": 76.69999999999999,
+     "r1_generate_ms": 1659.3,
+     "r1_verify_ms": 198.10000000000002,
+     "retry_retrieve_ms": 39.099999999999994,
+     "r2_generate_ms": 1576.45,
+     "r2_verify_ms": 208.5,
+     "contradictions_ms": 40.400000000000006,
+     "total_ms": 4225.75
     },
-    "tokens_per_second_median": 16.704631738800305,
+    "tokens_per_second_median": 18.23486506199854,
     "prompt_tokens_median": 2194,
     "gpu_peak_mb_max": 4975.6
    },
@@ -780,16 +780,16 @@
     "citations_repaired": 11,
     "claims_with_invalid_cite": 1,
     "latency_ms_median": {
-     "retrieve_ms": 79.5,
-     "r1_generate_ms": 1133.95,
-     "r1_verify_ms": 343.35,
-     "retry_retrieve_ms": 41.349999999999994,
-     "r2_generate_ms": 1332.7,
-     "r2_verify_ms": 380.8,
-     "contradictions_ms": 39.75,
-     "total_ms": 3544.0
+     "retrieve_ms": 74.05000000000001,
+     "r1_generate_ms": 1073.1999999999998,
+     "r1_verify_ms": 359.79999999999995,
+     "retry_retrieve_ms": 40.2,
+     "r2_generate_ms": 1195.0,
+     "r2_verify_ms": 390.8,
+     "contradictions_ms": 39.8,
+     "total_ms": 3265.8500000000004
     },
-    "tokens_per_second_median": 22.86530603509555,
+    "tokens_per_second_median": 24.170973298880277,
     "prompt_tokens_median": 2199.0,
     "gpu_peak_mb_max": 2982.2
    },
