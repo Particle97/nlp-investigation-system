@@ -276,9 +276,10 @@ verification:                 # T10 (exam §4F). Thresholds are TUNED on dev dat
     repair_citations: true    # a claim failing against its cited chunk is re-checked against the other chunks shown to the
                               # model; the citation is corrected if one supports it (the small LLMs often cite the wrong [n])
   coverage:                   # does the answer cover the question? -> missing_information, retry, abstain
-    threshold: 0.85           # abstain below this aspect coverage after one retry. TUNED on eval/dev.jsonl (42 queries, 18
-                              # unanswerable) by balanced accuracy of abstention with the 1.5B LLM: 0.77, false-abstention
-                              # 0.46 (reports/results/generation_dev.md). The curve is flat (0.73-0.77 for 0.1-1.0)
+    threshold: 0.7            # abstain below this aspect coverage after one retry. TUNED on eval/dev.jsonl (42 queries, 18
+                              # unanswerable): the author's pre-set rule, max balanced accuracy of abstention on the 1.5B runs,
+                              # applied to the final configuration's curve (premise_context 1): 0.81 at 0.7. Was 0.85 when
+                              # picked on the earlier configuration. Curve is flat (T10 notes, generation_dev_tau_curve.csv)
     grid: [0.0, 1.0, 0.05]
     rare_term_max_df: 0.02    # FIXED prior: a question word in at most 2% of the text chunks is a key term the answer must contain
     term_pos: [NOUN, ADJ]     # FIXED: only nouns/adjectives can be key terms (spaCy POS of the question); verbs never

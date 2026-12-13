@@ -138,3 +138,35 @@ def test_adjacent_name_words_are_one_aspect():
     assert merge_names("lease areas in the Gulf of Mexico drove", ["Gulf", "Mexico"]) == ["Gulf of Mexico"]
     asp = aspects("What was the average retail electricity price in Rhode Island in 2024?", CFG, None)
     assert ("entity", "Rhode Island") in {(a["type"], a["value"]) for a in asp}
+
+
+# ---- regression: inference moves need one prose evidence sentence holding every figure (dev d022, d014) ----------------
+def test_inference_rejects_a_chunk_boundary_fragment():
+    # d022: the chunk starts mid-sentence; 4.6 GW is bioenergy's (subject in the previous chunk), 2024 is in another sentence
+    from nlpinv.reasoning.verify import inference_sentence
+    chunk = ("by 4.6 GW (+3.2%), and geothermal energy by 0.4 GW (+2.5%). Solar and wind energy continued to dominate "
+             "renewable capacity expansion, jointly accounting for 96.6% of all net renewable additions in 2024.")
+    assert inference_sentence("Global renewable power capacity grew by 4.6 GW in 2024.", [chunk], CFG) is None
+
+
+def test_inference_rejects_chart_numbers_and_figures_split_across_sentences():
+    # d014: chart numbers glued to prose; 344 MW belongs to a Danish sentence without a year
+    from nlpinv.reasoning.verify import inference_sentence
+    chunk = ("543 525 54 397 331 275 262 203 730 Germany 21% NL 13% UK 8% Wind Power in 2023 Italy installed 525 MW of "
+             "onshore wind power capacity in 2023. In Denmark, Vesterhav Nord and Vesterhav Syd were commissioned adding "
+             "344 MW of new offshore wind capacity. With 54 MW of onshore wind, total capacity additions amounted to 396 MW.")
+    assert inference_sentence("The UK installed 344 MW of new offshore wind capacity in 2023.", [chunk], CFG) is None
+    assert inference_sentence("The UK had 54 MW of onshore wind capacity in 2023.", [chunk], CFG) is None
+    ok = inference_sentence("Denmark added 344 MW of new offshore wind capacity.", [chunk], CFG)
+    assert ok and ok.startswith("In Denmark")
+
+
+def test_pipeline_drops_an_inference_without_a_supporting_sentence():
+    TEXTS["E#0"] = "by 4.6 GW (+3.2%), and geothermal energy by 0.4 GW. Renewable additions were a record in 2024."
+    try:
+        p = pipeline(["E#0"], [], ["- Global renewable power capacity grew by 4.6 GW in 2024. [1]"])
+        a = p.answer("How much did global renewable capacity grow in 2024?", threshold=0.0)
+        c = a.trace["generation"]["rounds"][0]["claims"][0]
+        assert a.inferences == [] and c["inference_rejected"]
+    finally:
+        del TEXTS["E#0"]

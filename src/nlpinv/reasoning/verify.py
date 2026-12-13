@@ -266,6 +266,29 @@ def with_context(allsents: list[str], i: int, cfg: dict) -> str:
     return " ".join(prev + [allsents[i]])
 
 
+_NUMTOK = re.compile(r"[\d.,%()+\-–]+")
+
+
+def inference_sentence(claim: str, chunk_texts: list[str], cfg: dict) -> str | None:
+    """The one evidence sentence an inference relies on, or None (then the claim is dropped, not inferred).
+    The sentence must be prose by the premise rule (no table row, chart, reference: is_prose), must not be a chunk-boundary
+    fragment (starts lowercase, e.g. "by 4.6 GW (+3.2%) ..." whose subject is in the previous chunk), must not open with a
+    run of chart numbers glued to prose ("543 525 54 397 ... Italy installed ..."), and must hold EVERY number of the claim,
+    dates included, with the same kind and unit (strict: no bare-number equivalence)."""
+    for t in chunk_texts:
+        for sent in sentences(t):
+            head = sent.lstrip(" “\"'(•-")
+            if not head or head[0].islower() or not is_prose(sent, cfg):
+                continue
+            toks = sent.split()
+            if len(toks) >= 4 and all(_NUMTOK.fullmatch(x) for x in toks[:4]):
+                continue
+            m = match_numbers(claim, sent, cfg, strict=True)
+            if all(i["status"] == "matched" for i in m["items"]):
+                return sent
+    return None
+
+
 def chunk_item(claim: str, chunk_texts: list[str], cfg: dict) -> tuple[str, list[str], str]:
     """(claim, NLI premises, context) for a claim checked against whole chunks: the pipeline (cited chunks) and the
     chunk setting of the verifier evaluation."""

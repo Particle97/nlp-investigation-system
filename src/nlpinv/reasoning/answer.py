@@ -27,7 +27,7 @@ from dataclasses import asdict
 
 from ..schema import Answer, Claim
 from . import generate as G
-from .verify import Verifier, chunk_item, names_of, numbers_of
+from .verify import Verifier, chunk_item, inference_sentence, names_of, numbers_of
 
 WH = re.compile(r"[a-z]+")
 
@@ -242,7 +242,7 @@ class Pipeline:
                 todo.append((len(items) - 1, item_of(c.text, c.sources)))
         verdicts = self.verifier.verify_batch([x for _, x in todo]) if todo else []
         for (i, x), v in zip(todo, verdicts):
-            self._set(items[i], v, x)
+            self._set(items[i], v, x, [shown_by[c] for c in items[i]["sources"]])
         # citation repair: a claim that fails against the chunk(s) it cites is checked against each other chunk shown to
         # the model; if exactly that chunk supports it, the citation is corrected (logged). Never invents a source.
         if self.cfg["verification"]["policy"].get("repair_citations", False):
@@ -257,7 +257,7 @@ class Pipeline:
             for i, (cid, _, v) in best.items():
                 items[i]["repaired_from"] = items[i]["sources"] or items[i]["invalid_cites"]
                 items[i]["sources"] = [cid]
-                self._set(items[i], v, item_of(items[i]["text"], [cid]))
+                self._set(items[i], v, item_of(items[i]["text"], [cid]), [shown_by[cid]])
         for it in items:
             if "label" not in it:
                 it.update(label="uncited", entail=0.0, contra=0.0, numbers=None, grounding=None, inference=False, premise="")
@@ -265,11 +265,14 @@ class Pipeline:
         return {"evidence_ids": ids, "llm": {k: out[k] for k in out if k != "text"}, "raw_output": out["text"],
                 "insufficient": insufficient, "claims": items}
 
-    def _set(self, item: dict, v, x) -> None:
+    def _set(self, item: dict, v, x, chunk_texts: list[str]) -> None:
         f = v.features
+        inf = v.label == "unsupported" and self.verifier.is_inference(f)
+        sent = inference_sentence(x[0], chunk_texts, self.cfg) if inf else None
         item.update(label=v.label, entail=round(f["entail_norm"], 4), contra=round(f["contra_norm"], 4), numbers=f["numbers"],
-                    grounding=f["grounding"], premise=" ".join(x[1]),
-                    inference=v.label == "unsupported" and self.verifier.is_inference(f))
+                    grounding=f["grounding"], premise=" ".join(dict.fromkeys(x[1])),
+                    inference=inf and sent is not None, inference_sentence=sent,
+                    inference_rejected="no prose evidence sentence holds every figure" if inf and sent is None else None)
 
     def answer(self, question: str, threshold: float | None = None, force_retry: bool = False) -> Answer:
         cfg, vc = self.cfg, self.cfg["verification"]

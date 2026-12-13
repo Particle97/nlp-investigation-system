@@ -1,11 +1,11 @@
 # T10 answer pipeline on eval/dev.jsonl (DEV: tuning data, a fit, not a held-out result)
 
-42 queries, 18 unanswerable. Coverage threshold **tau = 0.85** (config; chosen by balanced accuracy of abstention on the 1.5B runs). Balanced-accuracy optimum of this run: 0.7. Premise context: 1.
+42 queries, 18 unanswerable. Coverage threshold **tau = 0.7** (config; chosen by balanced accuracy of abstention on the 1.5B runs). Balanced-accuracy optimum of this run: 0.7. Premise context: 1.
 
 | model | balanced acc. | abstain precision | abstain recall | false-abstention rate | tp/fp/fn/tn | own best tau (BA) | BA without retry |
 |---|---|---|---|---|---|---|---|
-| 1.5B | 0.79 [0.69, 0.89] | 0.64 [0.46, 0.83] | 1.00 [1.00, 1.00] | 0.42 [0.21, 0.62] | 18/10/0/14 | 0.7 (0.81) | 0.77 |
-| 0.5B | 0.61 [0.48, 0.73] | 0.50 [0.32, 0.69] | 0.89 [0.73, 1.00] | 0.67 [0.47, 0.85] | 16/16/2/8 | 0.7 (0.62) | 0.62 |
+| 1.5B | 0.81 [0.69, 0.91] | 0.68 [0.50, 0.86] | 0.94 [0.82, 1.00] | 0.33 [0.15, 0.52] | 17/8/1/16 | 0.7 (0.81) | 0.76 |
+| 0.5B | 0.62 [0.49, 0.75] | 0.52 [0.33, 0.71] | 0.83 [0.65, 1.00] | 0.58 [0.38, 0.78] | 15/14/3/10 | 0.7 (0.62) | 0.60 |
 
 Brackets: bootstrap 95% intervals over queries (2,000 resamples).
 
@@ -13,8 +13,8 @@ Brackets: bootstrap 95% intervals over queries (2,000 resamples).
 
 | model | answered / answerable | gold-figure recall (answered) | fact cites a gold doc | claims: supported / unsupported / contradicted / uncited | inferences | citations repaired | median ms: retrieve / gen r1 / verify r1 / total | tokens/s | GPU peak MB |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.5B | 14 / 24 | 0.8947 (of 19) | 11 | 48 / 28 / 8 / 2 | 8 | 16 | 91 / 2088 / 216 / 4696 | 14.9 | 4976 |
-| 0.5B | 8 / 24 | 1.0 (of 13) | 6 | 26 / 22 / 9 / 18 | 1 | 12 | 88 / 1215 / 357 / 3581 | 20.6 | 2982 |
+| 1.5B | 16 / 24 | 0.75 (of 24) | 11 | 47 / 28 / 7 / 2 | 4 | 15 | 84 / 1786 / 202 / 4287 | 16.7 | 4976 |
+| 0.5B | 10 / 24 | 0.9286 (of 14) | 8 | 24 / 22 / 9 / 16 | 0 | 11 | 80 / 1134 / 343 / 3544 | 22.9 | 2982 |
 
 Total latency includes the retry round, which this evaluation always computes (force_retry) to simulate every tau; with the configured tau only queries below it pay for it.
 
@@ -22,17 +22,17 @@ Total latency includes the retry round, which this evaluation always computes (f
 
 | model | tau | balanced acc. | false-abstention rate | abstain recall | answered / 24 | gold figures found / in answered |
 |---|---|---|---|---|---|---|
-| 1.5B | 0.0 | 0.72 | 0.29 | 0.72 | 17 | 19 / 27 |
-| 1.5B | 0.05 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.1 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.15 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.2 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.25 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.3 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.35 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.4 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.45 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
-| 1.5B | 0.5 | 0.73 | 0.21 | 0.67 | 19 | 20 / 28 |
+| 1.5B | 0.0 | 0.72 | 0.29 | 0.72 | 17 | 18 / 27 |
+| 1.5B | 0.05 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.1 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.15 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.2 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.25 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.3 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.35 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.4 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.45 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
+| 1.5B | 0.5 | 0.73 | 0.21 | 0.67 | 19 | 19 / 28 |
 | 1.5B | 0.55 | 0.78 | 0.21 | 0.78 | 19 | 20 / 28 |
 | 1.5B | 0.6 | 0.78 | 0.21 | 0.78 | 19 | 20 / 28 |
 | 1.5B | 0.65 | 0.74 | 0.29 | 0.78 | 17 | 18 / 24 |
