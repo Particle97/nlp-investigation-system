@@ -66,6 +66,8 @@ retrieval:
                           # report gives 2023 capacity), so restrict's doc-date fallback would drop the right chunks
     table_row_cap: 2      # max CSV/JSON row chunks in the fused top-k (strategies with cap_tables: true)
     secondary_weight: 0.5 # each other intent whose cues fired adds this share of its strategy weights to the primary's
+    intent_source: rules  # rules | model. model = the T07 fine-tuned classifier (nlu.intent.intent_fn, label multihop -> default);
+                          # cues, secondaries and the year boost still come from the rules either way
     strategies:           # intent -> retriever weights (weighted RRF) + whether table rows are capped
       exact:      {bm25: 1.0, dense: 0.5, graph: 0.25, cap_tables: false}
       semantic:   {bm25: 0.5, dense: 1.0, graph: 0.25, cap_tables: true}
@@ -81,6 +83,46 @@ retrieval:
                               # are stated locally ("Orsted operates", "operated by Orsted"); same idea as enrich.relations.max_gap_words
       temporal_words: [since, latest, trend, trends, recent, recently, until, timeline, history, historical]
       temporal_lead_words: [when]  # temporal only as the first word ("When did ...", not "... sold for, and when?")
+nlu:                          # T07. Model selection uses the train/validation split of data/train/intent.jsonl only.
+  intent:
+    labels: [exact, semantic, temporal, relational, multihop]
+    to_router: {multihop: default}   # router strategy for a model label (T08 reads the raw label)
+    train: data/train/intent.jsonl
+    paraphrase_eval: data/train/intent_paraphrase_eval.jsonl   # 50 informal paraphrases (AI-drafted, author-reworded and
+                                     # label-reviewed): evaluation only, never used for training, selection or thresholds
+    model_dir: models/intent         # gitignored; the selected checkpoint is saved here
+    val_fraction: 0.2                # split by paraphrase family (`group`), stratified by label
+    split_seed: 13
+    seeds: [0, 1, 2]
+    max_length: 64
+    candidates: [microsoft/MiniLM-L12-H384-uncased, sentence-transformers/all-MiniLM-L12-v2]   # models.intent_base is the first
+    full:                            # full fine-tuning
+      epochs: 15
+      lr_grid: [5.0e-5, 1.0e-4]   # picked per base model on validation macro-F1 (mean over seeds)
+      batch_size: 16
+      weight_decay: 0.01
+      warmup_ratio: 0.1
+    lora:                            # LoRA on the base model that wins full fine-tuning on validation
+      epochs: 30
+      lr_grid: [5.0e-4, 1.0e-3]
+      batch_size: 16
+      weight_decay: 0.01
+      warmup_ratio: 0.1
+      r: 8
+      alpha: 16
+      dropout: 0.1
+      target_modules: [query, value]
+    tfidf:                           # baseline: TF-IDF + LogisticRegression, C picked on validation (sklearn 1.10: alpha = 1/C)
+      ngram_range: [1, 2]
+      min_df: 1
+      C_grid: [0.1, 1.0, 10.0, 100.0]
+  overlap:                     # train + paraphrase-eval queries vs dev/test questions, and paraphrase-eval vs train (test read only for this)
+    jaccard: 0.5                     # content-token Jaccard >= this -> fail
+    trigram_containment: 0.6         # share of the shorter query's word 3-grams found in the other -> fail
+    embed_cosine: 0.9                # MiniLM cosine >= this -> flagged for review (not a failure)
+  nli:
+    batch_size: 16
+    max_length: 512
 multihop:
   max_hops: 3
 verification:

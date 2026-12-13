@@ -1,0 +1,50 @@
+{"id": "h001", "label": "exact", "question": "hey do u happen to know the capacity of the south fork wind farm in mw?"}
+{"id": "h002", "label": "exact", "question": "how many turbines did they actually end up putting in at vineyard wind 1"}
+{"id": "h003", "label": "exact", "question": "whats the exact LCOE number irena gives for offshore wind, just the number pls"}
+{"id": "h004", "label": "exact", "question": "according to the DOE 2024 market report how big was the us offshore wind pipeline?"}
+{"id": "h005", "label": "exact", "question": "i keep seeing ONDP everywhere, what does that stand for exactly"}
+{"id": "h006", "label": "exact", "question": "in windeuropes 2023 stats what was total wind capacity in europe?"}
+{"id": "h007", "label": "exact", "question": "what value did ofgem put on the transmission assets for hornsea two"}
+{"id": "h008", "label": "exact", "question": "how many GW of offshore wind are actively under construction in the us right now"}
+{"id": "h009", "label": "exact", "question": "can u tell me the nameplate capacity for CVOW?"}
+{"id": "h010", "label": "exact", "question": "going by the DESNZ regional numbers which part of the uk has the most renewable capacity"}
+{"id": "h011", "label": "semantic", "question": "why does floating offshore wind cost so much more than normal fixed bottom turbines?"}
+{"id": "h012", "label": "semantic", "question": "whats causing all the bottlenecks and problems in the offshore wind supply chain lately"}
+{"id": "h013", "label": "semantic", "question": "can someone explain what a hybrid interconnector is without using a bunch of jargon"}
+{"id": "h014", "label": "semantic", "question": "why do grid connection delays hold up so many new wind projects?"}
+{"id": "h015", "label": "semantic", "question": "how do higher interest rates actually end up hurting offshore wind developers"}
+{"id": "h016", "label": "semantic", "question": "whats the whole point of european countries planning offshore grids together instead of doing it separately?"}
+{"id": "h017", "label": "semantic", "question": "what are the biggest risks of putting wind turbines out in really deep water"}
+{"id": "h018", "label": "semantic", "question": "how exactly does permitting slow down wind farm construction in europe?"}
+{"id": "h019", "label": "semantic", "question": "is it cheaper to build solar or wind nowadays and whats the main reason"}
+{"id": "h020", "label": "semantic", "question": "how important are specialized ports and those huge installation ships for getting offshore wind built?"}
+{"id": "h021", "label": "temporal", "question": "when did south fork wind farm officially start sending power to the grid"}
+{"id": "h022", "label": "temporal", "question": "how much new wind capacity did germany install in 2023?"}
+{"id": "h023", "label": "temporal", "question": "how much has global renewable capacity grown since 2015"}
+{"id": "h024", "label": "temporal", "question": "have offshore wind costs been going down over the past decade or so?"}
+{"id": "h025", "label": "temporal", "question": "when was hornsea 2 finally finished and running at full capacity"}
+{"id": "h026", "label": "temporal", "question": "what was chinas total hydropower capacity back in 2022?"}
+{"id": "h027", "label": "temporal", "question": "is us offshore wind picking up steam lately or is it slowing down?"}
+{"id": "h028", "label": "temporal", "question": "whats the most recent number for total global renewable capacity"}
+{"id": "h029", "label": "temporal", "question": "how much onshore wind did france add during 2022?"}
+{"id": "h030", "label": "temporal", "question": "when are the next european offshore network plans supposed to come out"}
+{"id": "h031", "label": "relational", "question": "who actually owns the vineyard wind project?"}
+{"id": "h032", "label": "relational", "question": "who is responsible for running the block island wind farm"}
+{"id": "h033", "label": "relational", "question": "does equinor have anything to do with the empire wind project?"}
+{"id": "h034", "label": "relational", "question": "which us offshore wind projects is orsted working on right now"}
+{"id": "h035", "label": "relational", "question": "who ended up taking over the grid connection assets for hornsea 2?"}
+{"id": "h036", "label": "relational", "question": "whos behind revolution wind and do they have any partners on it"}
+{"id": "h037", "label": "relational", "question": "off the coast of which state is ocean wind 1 located?"}
+{"id": "h038", "label": "relational", "question": "how is dominion energy connected to CVOW"}
+{"id": "h039", "label": "relational", "question": "which developers won lease areas in the new york bight auction?"}
+{"id": "h040", "label": "relational", "question": "who regulates offshore electricity transmission in great britain"}
+{"id": "h041", "label": "multihop", "question": "germany vs uk new wind in 2023, who added more and whats the difference?"}
+{"id": "h042", "label": "multihop", "question": "who developed hornsea 2 and what other projects do they have in the uk"}
+{"id": "h043", "label": "multihop", "question": "if u add whats already built plus whats under construction is the us anywhere close to 30 gw offshore?"}
+{"id": "h044", "label": "multihop", "question": "looking at irenas LCOE numbers for offshore wind vs solar which one dropped more"}
+{"id": "h045", "label": "multihop", "question": "out of all the new wind europe added in 2023 what fraction came from offshore?"}
+{"id": "h046", "label": "multihop", "question": "the company that built vineyard wind what else are they working on along the east coast"}
+{"id": "h047", "label": "multihop", "question": "how did chinas solar growth from 2022 to 2023 compare to the rest of asia?"}
+{"id": "h048", "label": "multihop", "question": "which us state has the biggest offshore wind pipeline and what target did they set for it"}
+{"id": "h049", "label": "multihop", "question": "between 2010 and 2023 did offshore wind get cheaper faster than onshore wind?"}
+{"id": "h050", "label": "multihop", "question": "which country installed the most offshore wind in europe in 2022 and who operates the farms there"}
