@@ -37,9 +37,9 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [ ] Output shows the 5 sections separately; each fact has doc_id#chunk citations that open to the right text
 
 ## F. Verification (T10)
-- [ ] Question with no answer in corpus → system abstains
-- [ ] Verifier metrics (precision/recall on `eval/verifier_claims.jsonl`) are in reports/
-- [ ] Verifier uses NLI/coverage, not just an LLM self-check
+- [x] Question with no answer in corpus → system abstains (dev, 1.5B, tau 0.7: 17/18 unanswerable queries abstained, abstain recall 0.94, balanced accuracy 0.81; the miss d037 is answered via the "how much" vs "revenue" cue precedence, recorded in T10.md; reports/results/generation_dev.md. Dev fit, test in T11)
+- [x] Verifier metrics (precision/recall on `eval/verifier_claims.jsonl`) are in reports/ (test split, one-time `--final-test` on freeze hash 6eea91199c83e21b: full verifier macro-F1 0.655 [95% CI 0.48, 0.82] in the primary full-chunk setting, 0.736 [0.56, 0.88] in the quote setting; per-label P/R/F1 for all systems in reports/results/verifier.csv and verifier.json; dev in reports/results/verifier_dev.md)
+- [x] Verifier uses NLI/coverage, not just an LLM self-check (numeric check + NLI on unit-normalised text + name/year grounding; coverage-based retry/abstain. Dev macro-F1, chunk setting: full verifier 0.758 vs LLM self-check 0.309 (1.5B) / 0.302 (0.5B); reports/results/verifier_dev.md)
 
 ## G. Optimisation (T11)
 - [ ] Tables/plots for: model size, chunk size, top-k, embedding model, flat vs HNSW, context length, latency
