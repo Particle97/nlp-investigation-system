@@ -162,6 +162,20 @@ multihop:                     # T08. Hop 0 = the whole question (single-shot rou
   table:                      # evidence table, built after merging, read-only
     chunks_per_hop: 2         # top chunks of each sub-question shown (covering chunks first)
     max_values: 6             # numbers listed per chunk
+contradictions:               # T09 (exam §4E)
+  pairs:                      # labelled claim pairs for the T09 accuracy report (eval.conflict_pairs). Dev documents only
+    file: data/labels/conflict_pairs_dev.jsonl
+    verifier_claims: eval/verifier_claims.jsonl   # source docs = the docs cited by `source_split` (that file is split by document)
+    source_split: dev
+    test_queries: eval/test.jsonl   # read in-process by the leakage check only: output is counts and pair ids, never text
+    mine:                     # classifier-free candidate pool: same quantity kind + a shared named entity + shared words
+      min_shared_words: 3     # content words both sentences share (bm25 tokenizer, stopwords removed, numbers dropped)
+      per_entity: 4           # best pairs kept per shared entity
+      same_measure_jaccard: 0.45  # second route: cross-document sentences this similar in wording, whatever their entities
+      per_measure: 60         # best pairs kept from that route
+      max_quantities: 8       # sentences with more values (chart/table residue) are skipped
+      max_number_ratio: 0.3   # ...and so are sentences whose tokens are more than 30% bare numbers
+      max_sentence_chars: 360 # longer sentences (table runs) are shown as a window around the value
 verification:
   support_threshold: 0.5  # tune on eval/dev.jsonl only
   abstain_below: 0.3
