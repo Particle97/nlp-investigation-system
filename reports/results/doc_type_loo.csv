@@ -11,7 +11,7 @@ C09,statistics,statistics,technical_report,statistics,statistics
 H01,news_page,news_page,market_report,market_report,summary
 H03,news_page,news_page,market_report,market_report,news_page
 H04,news_page,news_page,market_report,market_report,news_page
-H05,statistics,news_page,technical_report,technical_report,statistics
+H05,statistics,news_page,statistics,statistics,statistics
 H06,news_page,news_page,market_report,market_report,news_page
 H07,news_page,news_page,market_report,technical_report,news_page
 H10,news_page,news_page,market_report,technical_report,regulatory
@@ -27,7 +27,7 @@ P09,statistics,statistics,market_report,statistics,statistics
 P10,technical_report,statistics,technical_report,technical_report,statistics
 P11,technical_report,statistics,technical_report,regulatory,news_page
 P12,statistics,statistics,statistics,statistics,technical_report
-P13,technical_report,statistics,market_report,market_report,news_page
+P13,technical_report,statistics,market_report,market_report,statistics
 P14,regulatory,statistics,market_report,market_report,regulatory
 P15,summary,market_report,market_report,market_report,market_report
 P16,market_report,market_report,market_report,market_report,summary
