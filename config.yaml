@@ -238,15 +238,22 @@ contradictions:               # T09 (exam §4E)
   nli:
     threshold: 0.5            # contradiction probability, either direction. Fixed, never tuned
 verification:                 # T10 (exam §4F). Thresholds are TUNED on dev data only or FIXED as stated; never on test.
-  thresholds:                 # claim verdict (reasoning.verify): TUNED on the dev split of eval/verifier_claims.jsonl (61 claims)
-    support: 0.1              # NLI entailment (number-normalised) needed for "supported". TUNED (grid floor 0.1, see grid)
-    contradict: 0.6           # NLI contradiction alone that makes "contradicted". TUNED
+  thresholds:                 # claim verdict (reasoning.verify): TUNED on the dev split of eval/verifier_claims.jsonl (61 claims),
+                              # PRIMARY chunk setting (evidence = the chunk holding each quote, as in the pipeline)
+    support: 0.4              # NLI entailment (number-normalised) needed for "supported". TUNED (grid floor 0.1, see grid)
+    contradict: 0.95          # NLI contradiction alone that makes "contradicted". TUNED
     contradict_numeric: 0.0   # NLI contradiction needed when a number disagrees: 0 = a disagreeing number alone. TUNED
                               # dev macro-F1 0.758 (reports/results/verifier_dev.json); a fit, not a held-out result
-  ablation_thresholds:        # the same three re-tuned on the dev split for each comparison system (verifier_eval --tune)
-    nli_norm_tuned:       {support: 0.3, contradict: 0.25}                          # dev macro-F1 0.737
-    full_minus_numeric:   {support: 0.95, contradict: 0.25}                         # dev macro-F1 0.722
-    full_minus_grounding: {support: 0.1, contradict: 0.6, contradict_numeric: 0.0}  # dev macro-F1 0.776
+  setting_thresholds:         # the comparison systems, re-tuned on dev per evidence setting (verifier_eval --tune); dev macro-F1
+    chunk:
+      nli_norm_tuned:       {support: 0.55, contradict: 0.3}                         # 0.710
+      full_minus_numeric:   {support: 0.55, contradict: 0.3}                         # 0.681
+      full_minus_grounding: {support: 0.4, contradict: 0.95, contradict_numeric: 0.0} # 0.787
+    quote:
+      full:                 {support: 0.1, contradict: 0.6, contradict_numeric: 0.1}  # 0.773
+      nli_norm_tuned:       {support: 0.5, contradict: 0.05}                         # 0.770
+      full_minus_numeric:   {support: 0.5, contradict: 0.05}                         # 0.753
+      full_minus_grounding: {support: 0.1, contradict: 0.6, contradict_numeric: 0.1}  # 0.789
   tuning:                     # grid searched by `python -m nlpinv.eval.verifier_eval --tune` (dev split only)
     objective: macro_f1       # macro-F1 over supported / unsupported / contradicted; ties -> closest to the 0.5 prior
     grid: {support: [0.1, 0.95, 0.05], contradict: [0.05, 0.95, 0.05], contradict_numeric: [0.0, 0.95, 0.05]}   # [from, to, step]
@@ -254,6 +261,8 @@ verification:                 # T10 (exam §4F). Thresholds are TUNED on dev dat
                               # matching numbers passes, no inference is ever flagged). On dev 0.0 beat 0.1 by one claim
                               # (macro-F1 0.773 vs 0.758), because the short quotes leave out the subject and NLI says neutral
   premise_sentences: 3        # FIXED: sentences of a cited chunk used as the NLI premise (most related to the claim)
+  premise_context: 1          # previous prose sentence prepended to each premise sentence. ONE dev experiment (T10 notes):
+                              # kept because dev improved (chunk-setting macro-F1 0.744 -> 0.758; abstention BA 0.77 -> 0.79)
   premise_min_word_share: 0.25     # FIXED: a "sentence" with under 25% lowercase words is a table row, chart axis, reference
                                    # or contents line (20% of PDF/HTML sentences in a 300-chunk sample), never an NLI premise:
                                    # NLI reads "Empire Wind 2024 ... Edison Chouest Offshore, Equinor/BP" as "developed by

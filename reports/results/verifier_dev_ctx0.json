@@ -1,0 +1,5451 @@
+{
+ "split": "dev",
+ "primary_setting": "chunk",
+ "premise_context": 0,
+ "quotes_not_located": [],
+ "settings": {
+  "chunk": {
+   "split": "dev",
+   "setting": "chunk",
+   "n": 61,
+   "label_counts": {
+    "supported": 20,
+    "unsupported": 22,
+    "contradicted": 19
+   },
+   "systems": {
+    "nli_raw_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8571428571428571,
+       "recall": 0.6,
+       "f1": 0.7058823529411764
+      },
+      "unsupported": {
+       "precision": 0.6818181818181818,
+       "recall": 0.6818181818181818,
+       "f1": 0.6818181818181818
+      },
+      "contradicted": {
+       "precision": 0.56,
+       "recall": 0.7368421052631579,
+       "f1": 0.6363636363636364
+      },
+      "macro_f1": 0.6746880570409982,
+      "accuracy": 0.6721311475409836,
+      "supported_vs_not": {
+       "precision": 0.8571428571428571,
+       "recall": 0.6,
+       "f1": 0.7058823529411764
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 12,
+       "unsupported": 3,
+       "contradicted": 5
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 15,
+       "contradicted": 6
+      },
+      "contradicted": {
+       "supported": 1,
+       "unsupported": 4,
+       "contradicted": 14
+      }
+     }
+    },
+    "nli_norm_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8333333333333334,
+       "recall": 0.75,
+       "f1": 0.7894736842105262
+      },
+      "unsupported": {
+       "precision": 0.7272727272727273,
+       "recall": 0.7272727272727273,
+       "f1": 0.7272727272727273
+      },
+      "contradicted": {
+       "precision": 0.6666666666666666,
+       "recall": 0.7368421052631579,
+       "f1": 0.7
+      },
+      "macro_f1": 0.7389154704944177,
+      "accuracy": 0.7377049180327869,
+      "supported_vs_not": {
+       "precision": 0.8333333333333334,
+       "recall": 0.75,
+       "f1": 0.7894736842105262
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 15,
+       "unsupported": 2,
+       "contradicted": 3
+      },
+      "unsupported": {
+       "supported": 2,
+       "unsupported": 16,
+       "contradicted": 4
+      },
+      "contradicted": {
+       "supported": 1,
+       "unsupported": 4,
+       "contradicted": 14
+      }
+     }
+    },
+    "nli_norm_tuned": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8333333333333334,
+       "recall": 0.75,
+       "f1": 0.7894736842105262
+      },
+      "unsupported": {
+       "precision": 0.7727272727272727,
+       "recall": 0.7727272727272727,
+       "f1": 0.7727272727272727
+      },
+      "contradicted": {
+       "precision": 0.6666666666666666,
+       "recall": 0.7368421052631579,
+       "f1": 0.7
+      },
+      "macro_f1": 0.7540669856459331,
+      "accuracy": 0.7540983606557377,
+      "supported_vs_not": {
+       "precision": 0.8333333333333334,
+       "recall": 0.75,
+       "f1": 0.7894736842105262
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 15,
+       "unsupported": 2,
+       "contradicted": 3
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 17,
+       "contradicted": 4
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 3,
+       "contradicted": 14
+      }
+     }
+    },
+    "full": {
+     "metrics": {
+      "supported": {
+       "precision": 0.9375,
+       "recall": 0.75,
+       "f1": 0.8333333333333334
+      },
+      "unsupported": {
+       "precision": 0.6,
+       "recall": 0.8181818181818182,
+       "f1": 0.6923076923076923
+      },
+      "contradicted": {
+       "precision": 0.8,
+       "recall": 0.631578947368421,
+       "f1": 0.7058823529411765
+      },
+      "macro_f1": 0.7438411261940674,
+      "accuracy": 0.7377049180327869,
+      "supported_vs_not": {
+       "precision": 0.9375,
+       "recall": 0.75,
+       "f1": 0.8333333333333334
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 15,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 18,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 7,
+       "contradicted": 12
+      }
+     }
+    },
+    "full_minus_numeric": {
+     "metrics": {
+      "supported": {
+       "precision": 0.7777777777777778,
+       "recall": 0.7,
+       "f1": 0.7368421052631577
+      },
+      "unsupported": {
+       "precision": 0.7272727272727273,
+       "recall": 0.7272727272727273,
+       "f1": 0.7272727272727273
+      },
+      "contradicted": {
+       "precision": 0.6666666666666666,
+       "recall": 0.7368421052631579,
+       "f1": 0.7
+      },
+      "macro_f1": 0.7213716108452951,
+      "accuracy": 0.7213114754098361,
+      "supported_vs_not": {
+       "precision": 0.7777777777777778,
+       "recall": 0.7,
+       "f1": 0.7368421052631577
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 14,
+       "unsupported": 3,
+       "contradicted": 3
+      },
+      "unsupported": {
+       "supported": 2,
+       "unsupported": 16,
+       "contradicted": 4
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 3,
+       "contradicted": 14
+      }
+     }
+    },
+    "full_minus_grounding": {
+     "metrics": {
+      "supported": {
+       "precision": 0.9411764705882353,
+       "recall": 0.8,
+       "f1": 0.8648648648648648
+      },
+      "unsupported": {
+       "precision": 0.6666666666666666,
+       "recall": 0.8181818181818182,
+       "f1": 0.7346938775510203
+      },
+      "contradicted": {
+       "precision": 0.7647058823529411,
+       "recall": 0.6842105263157895,
+       "f1": 0.7222222222222222
+      },
+      "macro_f1": 0.7739269882127026,
+      "accuracy": 0.7704918032786885,
+      "supported_vs_not": {
+       "precision": 0.9411764705882353,
+       "recall": 0.8,
+       "f1": 0.8648648648648648
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 16,
+       "unsupported": 3,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 18,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 6,
+       "contradicted": 13
+      }
+     }
+    },
+    "llm_selfcheck_1.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.425531914893617,
+       "recall": 1.0,
+       "f1": 0.5970149253731344
+      },
+      "unsupported": {
+       "precision": 0.3076923076923077,
+       "recall": 0.18181818181818182,
+       "f1": 0.2285714285714286
+      },
+      "contradicted": {
+       "precision": 1.0,
+       "recall": 0.05263157894736842,
+       "f1": 0.1
+      },
+      "macro_f1": 0.3085287846481876,
+      "accuracy": 0.4098360655737705,
+      "supported_vs_not": {
+       "precision": 0.425531914893617,
+       "recall": 1.0,
+       "f1": 0.5970149253731344
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 20,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 18,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 9,
+       "unsupported": 9,
+       "contradicted": 1
+      }
+     }
+    },
+    "llm_selfcheck_0.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.4,
+       "recall": 1.0,
+       "f1": 0.5714285714285715
+      },
+      "unsupported": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "contradicted": {
+       "precision": 0.45454545454545453,
+       "recall": 0.2631578947368421,
+       "f1": 0.3333333333333333
+      },
+      "macro_f1": 0.3015873015873016,
+      "accuracy": 0.4098360655737705,
+      "supported_vs_not": {
+       "precision": 0.4,
+       "recall": 1.0,
+       "f1": 0.5714285714285715
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 20,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 16,
+       "unsupported": 0,
+       "contradicted": 6
+      },
+      "contradicted": {
+       "supported": 14,
+       "unsupported": 0,
+       "contradicted": 5
+      }
+     }
+    }
+   },
+   "per_claim": [
+    {
+     "id": "c001",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays.",
+      "The 130-MW South Fork Wind project is awaiting commercial operation.",
+      "It consists of 12 turbines located off the coast of Long Island, New York."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9516,
+     "contra_norm": 0.0294,
+     "entail_raw": 0.7893,
+     "contra_raw": 0.1832,
+     "numbers": [
+      {
+       "text": "12 turbines",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c002",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#0"
+     ],
+     "premises": [
+      "Energy Information Administration, Form EIA-860M, Monthly Update to the Annual Electric Generator Report The amount of offshore wind generating capacity that is under construction or planned in the United States is in flux after two projects in New Jersey were canceled last year.",
+      "Of the 7,200 megawatts (MW) of capacity reported in May in EIA’s latest Preliminary Monthly Electric Generator Inventory , projects totaling about 2,400 MW have been canceled since last December while others totaling 4,800 MW remain active in various stages of development.",
+      "Canceled In late 2023, developer Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9955,
+     "contra_norm": 0.0159,
+     "entail_raw": 0.9959,
+     "contra_raw": 0.0066,
+     "numbers": [
+      {
+       "text": "2 projects",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c003",
+     "gold": "supported",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "2024-30 total wind power capacity in Europe and the EU - WindEurope’s Outlook Source: WindEurope OffshoreOnshore 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) EU Europe 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "Onshore wind made up 79% of new installations for a total of 14.5 GW. • A record 16.2 GW of new capacity was installed in the EU-27.",
+      "82% of this was onshore (13.3 GW). • New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9863,
+     "contra_norm": 0.0051,
+     "entail_raw": 0.9923,
+     "contra_raw": 0.0023,
+     "numbers": [
+      {
+       "text": "3.8 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c004",
+     "gold": "supported",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "wind energy targets of 30 GW by 2030 and 15 GW of floating offshore wind by 2035 (The White House 2021, 2022a).",
+      "Global Offshore Wind Energy Market Global offshore wind energy in 2022 had its second-best year, commissioning 8,385 MW of new projects.",
+      "By the end of 2022, the total global capacity reached 59,009 MW from 292 operating projects and over 11,900 operating wind turbines."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9971,
+     "contra_norm": 0.0004,
+     "entail_raw": 0.9971,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "59,009 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c009",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "Matters Affecting Growth and Work to Remove Barriers In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35 £/ MWh.",
+      "However, in December, RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion.",
+      "For the first time, CfD Allocation Round 5 failed to attract any bids for eligible offshore wind projects, including floating projects."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9983,
+     "contra_norm": 0.0465,
+     "entail_raw": 0.9984,
+     "contra_raw": 0.1822,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c014",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "2024-30 annual onshore and offshore wind power installations in the EU - WindEurope’s Outlook FIGURE C.",
+      "2024-30 total wind power capacity in Europe and the EU - WindEurope’s Outlook Source: WindEurope OffshoreOnshore 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) EU Europe 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "82% of this was onshore (13.3 GW). • New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0032,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0073,
+     "numbers": [
+      {
+       "text": "12",
+       "kind": "number",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c015",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "research and innovation funding programme.",
+      "R&D in the wind sector is focused on accelerating deployment, reducing capacity constraints and growing the U.K. supply chain.",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0085,
+     "contra_norm": 0.0048,
+     "entail_raw": 0.004,
+     "contra_raw": 0.1594,
+     "numbers": [
+      {
+       "text": "£39.65/MWh",
+       "kind": "price",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c016",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "This past spring, developers Orsted and Eversource started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project located offshore of Rhode Island.",
+      "Although these projects have started foundational work, Revolution Wind and CVOW Commercial Project still show as pending regulatory approvals and not yet in construction because generators have latitude to decide when to label a project as in construction.",
+      "Revolution Wind is expected on line in the fall of 2025, while Dominion Energy plans to start CVOW in early 2027."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.6333,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.8239,
+     "numbers": [],
+     "grounding_missing": [
+      "Massachusetts"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c018",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "Tackling the challenge of grid integration will be vital as the U.K. aims to reach 50 GW of offshore wind by 2030 [1] [2].",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October.",
+      "Progress and Operational Details The U.K. has a target of 50 GW of offshore wind to be installed by 2030, while currently, there is no target for onshore wind."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0881,
+     "contra_norm": 0.006,
+     "entail_raw": 0.0011,
+     "contra_raw": 0.9671,
+     "numbers": [
+      {
+       "text": "10 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c019",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#3"
+     ],
+     "premises": [
+      "Equinor has yet to report to EIA the second active project, the 810-MW Empire Wind 1 , as a planned project.",
+      "In January, Orsted withdrew from commitments to the Maryland Public Service Commission to build the Skipjack 1 and 2 projects, totaling 966 MW, but is still continuing with advanced development and permitting.",
+      "Late last year, the developer of the 20-MW Icebreaker Wind project on the Ohio coast of Lake Erie halted the project amid rising costs and loss of funding."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.999,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9992,
+     "numbers": [],
+     "grounding_missing": [
+      "Long",
+      "Island"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c021",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "research and innovation funding programme.",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October.",
+      "The wind farm will be fitted with 277 Haliade-X 13 MW turbines and, once complete, will be the largest wind farm in the world. • Total installed wind surpassed 30 GW."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0034,
+     "contra_norm": 0.9934,
+     "entail_raw": 0.0045,
+     "contra_raw": 0.9914,
+     "numbers": [
+      {
+       "text": "114 turbines",
+       "kind": "count",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c022",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays.",
+      "The 130-MW South Fork Wind project is awaiting commercial operation.",
+      "It consists of 12 turbines located off the coast of Long Island, New York."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0009,
+     "contra_norm": 0.9939,
+     "entail_raw": 0.001,
+     "contra_raw": 0.9937,
+     "numbers": [
+      {
+       "text": "20 turbines",
+       "kind": "count",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c023",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#0"
+     ],
+     "premises": [
+      "Energy Information Administration, Form EIA-860M, Monthly Update to the Annual Electric Generator Report The amount of offshore wind generating capacity that is under construction or planned in the United States is in flux after two projects in New Jersey were canceled last year.",
+      "Of the 7,200 megawatts (MW) of capacity reported in May in EIA’s latest Preliminary Monthly Electric Generator Inventory , projects totaling about 2,400 MW have been canceled since last December while others totaling 4,800 MW remain active in various stages of development.",
+      "Canceled In late 2023, developer Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0028,
+     "contra_norm": 0.9517,
+     "entail_raw": 0.0028,
+     "contra_raw": 0.9728,
+     "numbers": [
+      {
+       "text": "2 projects",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Maryland"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c024",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "2024-30 total wind power capacity in Europe and the EU - WindEurope’s Outlook Source: WindEurope OffshoreOnshore 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) EU Europe 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "Onshore wind made up 79% of new installations for a total of 14.5 GW. • A record 16.2 GW of new capacity was installed in the EU-27.",
+      "82% of this was onshore (13.3 GW). • New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0011,
+     "contra_norm": 0.9951,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.9987,
+     "numbers": [
+      {
+       "text": "2.1 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c025",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "wind energy targets of 30 GW by 2030 and 15 GW of floating offshore wind by 2035 (The White House 2021, 2022a).",
+      "Global Offshore Wind Energy Market Global offshore wind energy in 2022 had its second-best year, commissioning 8,385 MW of new projects.",
+      "By the end of 2022, the total global capacity reached 59,009 MW from 292 operating projects and over 11,900 operating wind turbines."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.2692,
+     "contra_norm": 0.6761,
+     "entail_raw": 0.0014,
+     "contra_raw": 0.9936,
+     "numbers": [
+      {
+       "text": "79,009 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c031",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "Matters Affecting Growth and Work to Remove Barriers In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35 £/ MWh.",
+      "However, in December, RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion.",
+      "All three projects have been awarded consent and, at 4.2 GW, once complete, will form one of the largest developments worldwide [6][7]."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0011,
+     "contra_norm": 0.9973,
+     "entail_raw": 0.0018,
+     "contra_raw": 0.9953,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c033",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "key to reducing our dependence on imported fossil fuels and transitioning to climate neutrality” Sven Utermöhlen CEO, RWE Offshore Wind WindEurope Chairman Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Wind power in Europe: The full picture 2.1 Europe’s total wind power capacity A total of 255 GW of wind power capacity is now installed in Europe.",
+      "In the EU-27 the total installed wind power capacity has reached 204 GW with 188 GW (92%) onshore and 16 GW (8%) offshore.",
+      "Wind power in Europe: The full picture FIGURE 11."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0043,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0043,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "North",
+      "Sea"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c034",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P05#7"
+     ],
+     "premises": [
+      "This covered 17% of the electricity demand in the EU-27+UK. • Investment in new wind farms fell in 2022.",
+      "Total installed capacity • Europe now has 255 GW of installed wind power capacity: 225 GW onshore and 30 GW offshore.",
+      "The EU-27 has 204 GW installed."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0106,
+     "contra_norm": 0.0387,
+     "entail_raw": 0.0044,
+     "contra_raw": 0.0109,
+     "numbers": [
+      {
+       "text": "27",
+       "kind": "number",
+       "status": "matched"
+      },
+      {
+       "text": "255 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c035",
+     "gold": "supported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "key to reducing our dependence on imported fossil fuels and transitioning to climate neutrality” Sven Utermöhlen CEO, RWE Offshore Wind WindEurope Chairman Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Wind power in Europe: The full picture 2.1 Europe’s total wind power capacity A total of 255 GW of wind power capacity is now installed in Europe.",
+      "88% of this (225 GW) is onshore and 12% (30 GW) is installed offshore.",
+      "In the EU-27 the total installed wind power capacity has reached 204 GW with 188 GW (92%) onshore and 16 GW (8%) offshore."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9202,
+     "contra_norm": 0.0064,
+     "entail_raw": 0.9751,
+     "contra_raw": 0.0042,
+     "numbers": [
+      {
+       "text": "12%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c036",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "key to reducing our dependence on imported fossil fuels and transitioning to climate neutrality” Sven Utermöhlen CEO, RWE Offshore Wind WindEurope Chairman Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Wind power in Europe: The full picture 2.1 Europe’s total wind power capacity A total of 255 GW of wind power capacity is now installed in Europe.",
+      "88% of this (225 GW) is onshore and 12% (30 GW) is installed offshore.",
+      "In the EU-27 the total installed wind power capacity has reached 204 GW with 188 GW (92%) onshore and 16 GW (8%) offshore."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0011,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0037,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "UK"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c037",
+     "gold": "supported",
+     "chunk_ids": [
+      "H06#1",
+      "H07#1"
+     ],
+     "premises": [
+      "Overview Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022.",
+      "87% of the new wind installations in Europe last year were onshore wind.",
+      "We expect Europe to install 129 GW of new wind farms over the period 2023-2027, and the EU-27 to install 98 GW of that.",
+      "Overview Europe installed 18.3 GW of new wind power capacity in 2023.",
+      "79% of the new wind capacity built in Europe last year was onshore.",
+      "We expect Europe to install 260 GW of new wind power capacity over 2024-2030."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0967,
+     "contra_norm": 0.8381,
+     "entail_raw": 0.1517,
+     "contra_raw": 0.788,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c038",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H06#1",
+      "H07#1"
+     ],
+     "premises": [
+      "Overview Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022.",
+      "87% of the new wind installations in Europe last year were onshore wind.",
+      "We expect Europe to install 129 GW of new wind farms over the period 2023-2027, and the EU-27 to install 98 GW of that.",
+      "Overview Europe installed 18.3 GW of new wind power capacity in 2023.",
+      "79% of the new wind capacity built in Europe last year was onshore.",
+      "We expect Europe to install 260 GW of new wind power capacity over 2024-2030."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.1489,
+     "contra_norm": 0.5605,
+     "entail_raw": 0.1409,
+     "contra_raw": 0.6919,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c039",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P09#8"
+     ],
+     "premises": [
+      "than two-thirds of the total capacity added (+79.9 GW), while the United States saw an increase of 5.1 GW.",
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity.",
+      "Bioenergy: Bioenergy capacity expansion picked up again in 2024, with 4.6 GW added compared to +3.0 GW in 2023."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0014,
+     "contra_norm": 0.0015,
+     "entail_raw": 0.0019,
+     "contra_raw": 0.0023,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c040",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#8",
+      "P19#5"
+     ],
+     "premises": [
+      "than two-thirds of the total capacity added (+79.9 GW), while the United States saw an increase of 5.1 GW.",
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity.",
+      "Bioenergy: Bioenergy capacity expansion picked up again in 2024, with 4.6 GW added compared to +3.0 GW in 2023.",
+      "Wind energy: With an increase of 116.0 GW in 2023, growth in wind power has seen its biggest increase in the past decade.",
+      "China accounted for almost two-third of this expansion (+75.9 GW) and capacity in the United States increased by 6.3 GW.",
+      "Offshore wind accounted for about 1.9% of total renewable power capacity and 7.1% of total wind capacity."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0053,
+     "contra_norm": 0.0054,
+     "entail_raw": 0.0189,
+     "contra_raw": 0.0178,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "1.8%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "1.9%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c041",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P09#8"
+     ],
+     "premises": [
+      "than two-thirds of the total capacity added (+79.9 GW), while the United States saw an increase of 5.1 GW.",
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity.",
+      "Bioenergy: Bioenergy capacity expansion picked up again in 2024, with 4.6 GW added compared to +3.0 GW in 2023."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0009,
+     "contra_norm": 0.0165,
+     "entail_raw": 0.0012,
+     "contra_raw": 0.0083,
+     "numbers": [
+      {
+       "text": "1.9%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c042",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "Offshore wind energy has been applied since 1991, when the first offshore wind park of approximately 5 MW was installed in Danish waters.",
+      "Since then, the installed capacity has ramped up to roughly 32 GW by mid-2023 in Europe, of which 14 GW are located in the UK waters.",
+      "The capacity in European waters is expected to increase~6-fold to ~182 GW by 2030 (incl.3 GW in NO and 71 GW in GB)."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.0006,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "182 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E",
+      "German"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c043",
+     "gold": "supported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "Offshore wind energy has been applied since 1991, when the first offshore wind park of approximately 5 MW was installed in Danish waters.",
+      "Since then, the installed capacity has ramped up to roughly 32 GW by mid-2023 in Europe, of which 14 GW are located in the UK waters.",
+      "The capacity in European waters is expected to increase~6-fold to ~182 GW by 2030 (incl.3 GW in NO and 71 GW in GB)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9937,
+     "contra_norm": 0.0001,
+     "entail_raw": 0.9944,
+     "contra_raw": 0.0002,
+     "numbers": [
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c044",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "A growing share of wind power connections will have additional functions, such as the connection of different countries or regions.",
+      "Offshore wind energy has been applied since 1991, when the first offshore wind park of approximately 5 MW was installed in Danish waters.",
+      "Since then, the installed capacity has ramped up to roughly 32 GW by mid-2023 in Europe, of which 14 GW are located in the UK waters."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.5871,
+     "contra_norm": 0.0028,
+     "entail_raw": 0.1511,
+     "contra_raw": 0.022,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c045",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "R&D in the wind sector is focused on accelerating deployment, reducing capacity constraints and growing the U.K. supply chain.",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October.",
+      "The wind farm will be fitted with 277 Haliade-X 13 MW turbines and, once complete, will be the largest wind farm in the world. • Total installed wind surpassed 30 GW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0009,
+     "contra_norm": 0.0192,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0125,
+     "numbers": [
+      {
+       "text": "£9 billion",
+       "kind": "currency",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c046",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "wind energy targets of 30 GW by 2030 and 15 GW of floating offshore wind by 2035 (The White House 2021, 2022a).",
+      "Global Offshore Wind Energy Market Global offshore wind energy in 2022 had its second-best year, commissioning 8,385 MW of new projects.",
+      "By the end of 2022, the total global capacity reached 59,009 MW from 292 operating projects and over 11,900 operating wind turbines."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9475,
+     "contra_norm": 0.0375,
+     "entail_raw": 0.0661,
+     "contra_raw": 0.0686,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "6,326 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c061",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "R&D in the wind sector is focused on accelerating deployment, reducing capacity constraints and growing the U.K. supply chain.",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October.",
+      "The wind farm will be fitted with 277 Haliade-X 13 MW turbines and, once complete, will be the largest wind farm in the world. • Total installed wind surpassed 30 GW."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.998,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0036,
+     "contra_raw": 0.9872,
+     "numbers": [
+      {
+       "text": "1,100 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Scotland"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c062",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#0"
+     ],
+     "premises": [
+      "Overall, both U.K. energy production and demand fell in 2023, which has continued to keep prices at a high rate.",
+      "The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy.",
+      "Wind energy contributed significantly to the increase of the U.K.’s renewable energy generation, despite a tumultuous year amid continued economic pressure from rising supply chain Renewable energy’s share of total energy generation hit new highs in 2023."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9961,
+     "contra_norm": 0.0004,
+     "entail_raw": 0.009,
+     "contra_raw": 0.9299,
+     "numbers": [
+      {
+       "text": "2,700 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c063",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "Matters Affecting Growth and Work to Remove Barriers In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35 £/ MWh.",
+      "However, in December, RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion.",
+      "For the first time, CfD Allocation Round 5 failed to attract any bids for eligible offshore wind projects, including floating projects."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9988,
+     "contra_norm": 0.1693,
+     "entail_raw": 0.9985,
+     "contra_raw": 0.0414,
+     "numbers": [
+      {
+       "text": "£1 billion",
+       "kind": "currency",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c064",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#0"
+     ],
+     "premises": [
+      "Renewable Capacity Highlights 26 March 2025 Renewable power capacity by energy source At the end of 2024, global renewable power capacity amounted to 4 448 GW.",
+      "Renewable power capacity growth (GW) Renewable power capacity increased by 585 GW (+15.1%) in 2024.",
+      "Renewable hydropower capacity increased by 15.0 GW (+1.2%), bioenergy by 4.6 GW (+3.2%), and geothermal energy by 0.4 GW (+2.5%)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9982,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.9981,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "4,448 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c065",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#7"
+     ],
+     "premises": [
+      "Outside Asia, the United States added 38.3 GW of solar capacity in 2024 - a 54.0% increase to that of its 2023 value - followed by Brazil (+ 15.2 GW) and Germany (+15.1 GW).",
+      "Wind energy: Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024.",
+      "China led the expansion, contributing to more than two-thirds of the total capacity added (+79.9 GW), while the United States saw an increase of 5.1 GW."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.8455,
+     "contra_norm": 0.0966,
+     "entail_raw": 0.9725,
+     "contra_raw": 0.0095,
+     "numbers": [
+      {
+       "text": "113.2 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "79.9 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c066",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "This past spring, developers Orsted and Eversource started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project located offshore of Rhode Island.",
+      "In May, Dominion Energy built the first monopile at the 1,265-MW Coastal Virginia Offshore Wind (CVOW) Commercial Project.",
+      "Although these projects have started foundational work, Revolution Wind and CVOW Commercial Project still show as pending regulatory approvals and not yet in construction because generators have latitude to decide when to label a project as in construction."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "supported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9938,
+     "contra_norm": 0.611,
+     "entail_raw": 0.9937,
+     "contra_raw": 0.8757,
+     "numbers": [
+      {
+       "text": "704-MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c067",
+     "gold": "supported",
+     "chunk_ids": [
+      "H07#3"
+     ],
+     "premises": [
+      "Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively.",
+      "Wind met at least 20% of electricity demand in another eight countries: Germany (31%), the UK (29%), the Netherlands (27%), Spain (27%), Sweden (26%), Portugal (26%), Lithuania (21%) and Greece (20%).",
+      "Annual build-out of offshore wind should ramp-up significantly towards the end of the decade."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9855,
+     "contra_norm": 0.0221,
+     "entail_raw": 0.9855,
+     "contra_raw": 0.0078,
+     "numbers": [
+      {
+       "text": "56%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c068",
+     "gold": "supported",
+     "chunk_ids": [
+      "H10#3"
+     ],
+     "premises": [
+      "About ENTSO-E ENTSO-E, the European Network of Transmission System Operators for Electricity, is the association for the cooperation of the European transmission system operators (TSOs).",
+      "The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe’s electricity system, the largest interconnected electrical grid in the world.",
+      "In addition to its core, historical role in technical cooperation, ENTSO-E is also the common voice of TSOs."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.4945,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.4945,
+     "contra_raw": 0.0002,
+     "numbers": [
+      {
+       "text": "40 member",
+       "kind": "count",
+       "status": "matched"
+      },
+      {
+       "text": "36 countries",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c069",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#14"
+     ],
+     "premises": [
+      "The current offshore wind energy workforce is 32,257, up 4% from 2022.",
+      "This is made up of 17,394 direct jobs and 14,863 indirect jobs.",
+      "The Offshore Wind Industry Council (OWIC) estimates a future workforce of 104,401 will be required by 2030 to facilitate the desired buildout of offshore wind."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9943,
+     "contra_norm": 0.0028,
+     "entail_raw": 0.9943,
+     "contra_raw": 0.0028,
+     "numbers": [
+      {
+       "text": "32,257",
+       "kind": "number",
+       "status": "matched"
+      },
+      {
+       "text": "17,394",
+       "kind": "number",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c070",
+     "gold": "supported",
+     "chunk_ids": [
+      "H06#2",
+      "P06#9"
+     ],
+     "premises": [
+      "Findings In 2022 new wind installations in Europe amounted to 19.1 GW (16.7 GW onshore and 2.5 GW offshore).",
+      "We expect Europe to install 129 GW of new wind farms over the period 2023-2027, and the EU-27 to install 98 GW of that.",
+      "We expect the EU to build 20 GW of new wind farms a year on average over 2023-2027.",
+      "2024-30 annual onshore and offshore wind power installations in the EU - WindEurope’s Outlook FIGURE C.",
+      "2024-30 total wind power capacity in Europe and the EU - WindEurope’s Outlook Source: WindEurope OffshoreOnshore 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) EU Europe 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 Capacity (GW) Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "82% of this was onshore (13.3 GW). • New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.8047,
+     "contra_norm": 0.0776,
+     "entail_raw": 0.8712,
+     "contra_raw": 0.0677,
+     "numbers": [
+      {
+       "text": "2.5 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "3.8 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c071",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "This past spring, developers Orsted and Eversource started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project located offshore of Rhode Island.",
+      "In May, Dominion Energy built the first monopile at the 1,265-MW Coastal Virginia Offshore Wind (CVOW) Commercial Project.",
+      "Although these projects have started foundational work, Revolution Wind and CVOW Commercial Project still show as pending regulatory approvals and not yet in construction because generators have latitude to decide when to label a project as in construction."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "supported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9658,
+     "contra_norm": 0.9472,
+     "entail_raw": 0.0097,
+     "contra_raw": 0.9696,
+     "numbers": [
+      {
+       "text": "1.3 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c072",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#5"
+     ],
+     "premises": [
+      "Q4 at 20.9% of total electricity generation.",
+      "This was driven by new offshore wind capacity, as Seagreen Offshore Wind Farm was fully commissioned.",
+      "The average rating of new offshore turbines installed was 10.1 MW with the completion of Seagreen, in addition to some turbines installed at Neart na Gaoithe (8 MW turbines) and Dogger Bank A (13 MW turbines)."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9922,
+     "contra_norm": 0.0037,
+     "entail_raw": 0.9922,
+     "contra_raw": 0.0047,
+     "numbers": [
+      {
+       "text": "10.1 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c073",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "Matters Affecting Growth and Work to Remove Barriers In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35 £/ MWh.",
+      "However, in December, RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion.",
+      "For the first time, CfD Allocation Round 5 failed to attract any bids for eligible offshore wind projects, including floating projects."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0005,
+     "contra_norm": 0.0044,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0048,
+     "numbers": [
+      {
+       "text": "2027",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c074",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "Under construction One offshore wind project is currently under construction, and another is awaiting commercial operation.",
+      "The 130-MW South Fork Wind project is awaiting commercial operation.",
+      "The project under construction is the 800-MW Vineyard Wind 1 project located offshore of Martha’s Vineyard, Massachusetts, and it is partially built."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.2858,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.6821,
+     "numbers": [],
+     "grounding_missing": [
+      "Siemens",
+      "Gamesa"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c075",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P09#7"
+     ],
+     "premises": [
+      "South Korea followed, delivering a significant increase compared to previous years with 3.1 GW of added solar capacity.",
+      "Outside Asia, the United States added 38.3 GW of solar capacity in 2024 - a 54.0% increase to that of its 2023 value - followed by Brazil (+ 15.2 GW) and Germany (+15.1 GW).",
+      "Wind energy: Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0074,
+     "contra_norm": 0.0231,
+     "entail_raw": 0.0195,
+     "contra_raw": 0.0424,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c076",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H10#0"
+     ],
+     "premises": [
+      "news ENTSO-E publishes the first Offshore Network Development Plans paving the way towards the implementation of European Offshore renewable energy targets 23 January 2024 Today ENTSO-E is releasing the first Offshore Network Development Plans (ONDPs), as part of its Ten-Year Network Development Plan (TYNDP) for 2024, delivering on the important deployment of the offshore infrastructure throughout all the European sea basins ensuring seamless integration of offshore wind farms.",
+      "The European Union has set ambitious goals for the development of a decarbonised energy system and offshore renewable energy sources are a key element on the path to carbon neutrality.",
+      "ENTSO-E’s Offshore Network Development Plans highlight the financial and technical needs for grids to be developed and upgraded to accommodate additional new generation capacity from European offshore territories."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0007,
+     "numbers": [
+      {
+       "text": "EUR 400 billion",
+       "kind": "currency",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c077",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays.",
+      "The 130-MW South Fork Wind project is awaiting commercial operation.",
+      "The project under construction is the 800-MW Vineyard Wind 1 project located offshore of Martha’s Vineyard, Massachusetts, and it is partially built."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0004,
+     "contra_norm": 0.9753,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.9778,
+     "numbers": [
+      {
+       "text": "13 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c078",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H07#2"
+     ],
+     "premises": [
+      "Findings Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "A record 16.2 GW of new capacity was installed in the EU-27.",
+      "Sweden was third with 1.9 GW of new capacity installed, all onshore."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0005,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "1.9 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c079",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#10"
+     ],
+     "premises": [
+      "The report outlines where dependencies and vulnerabilities exist across U.K. industry sectors, and recommendations for how to support U.K. industry 4 IEA WIND TCP UNITED KINGDOM 2023 to promote resilience and diversity in its critical mineral supply chains [15].",
+      "Test Facilities and Demonstration Projects • Pentland Floating Offshore Wind Farm has successfully completed all offshore survey campaigns.",
+      "This marks a significant milestone in the development of this 100 MW project, which will be located off the coast of Caithness in Scotland."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0009,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c080",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H05#1"
+     ],
+     "premises": [],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0,
+     "contra_norm": 0.0,
+     "entail_raw": 0.0,
+     "contra_raw": 0.0,
+     "numbers": [
+      {
+       "text": "2,322 MW",
+       "kind": "power",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c081",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#3"
+     ],
+     "premises": [
+      "Tim Pick, the U.K.’s first offshore wind champion, published the “Independent Report of the Offshore Wind Champion” in March 2023.",
+      "This report outlined six key areas of opportunity for the U.K. offshore wind industry: site selection and seabed leasing; consenting; grid connections; CfD; ports and supply chain; innovation and skills, and provided recommendations in each area to U.K.",
+      "Government, policymakers and other stakeholders to support the future growth of offshore wind in the UK [3]."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0011,
+     "numbers": [
+      {
+       "text": "10 new ports",
+       "kind": "count",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c082",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "research and innovation funding programme.",
+      "R&D in the wind sector is focused on accelerating deployment, reducing capacity constraints and growing the U.K. supply chain.",
+      "Highlight(s) • Seagreen was commissioned in October 2023, which is now Scotland’s largest offshore wind farm at 1.1 GW, and the world’s deepest fixed-bottom site. • The first turbine was installed at the 3.6 GW Dogger Bank site in October."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.9967,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9985,
+     "numbers": [
+      {
+       "text": "October 2022",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c083",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#0"
+     ],
+     "premises": [
+      "Overall, both U.K. energy production and demand fell in 2023, which has continued to keep prices at a high rate.",
+      "The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy.",
+      "Wind energy contributed significantly to the increase of the U.K.’s renewable energy generation, despite a tumultuous year amid continued economic pressure from rising supply chain Renewable energy’s share of total energy generation hit new highs in 2023."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.1862,
+     "contra_norm": 0.4584,
+     "entail_raw": 0.0011,
+     "contra_raw": 0.9907,
+     "numbers": [
+      {
+       "text": "3.7 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c084",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#5"
+     ],
+     "premises": [
+      "Average load factors for offshore wind were 39.7% and 24.5% for onshore wind, both down from 2022 due to lower wind speeds [1][2].",
+      "The U.K.’s wind index estimates that 3IEA WIND TCP UNITED KINGDOM 2023 2023 was approximately 1% less windy at 99.3% of the long-term 1996-2022 average.",
+      "Despite wind speeds increasing in the latter months of 2023, the overall annual U.K. index remained below the average."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.1394,
+     "contra_norm": 0.7374,
+     "entail_raw": 0.1842,
+     "contra_raw": 0.6904,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "39.7%",
+       "kind": "percent",
+       "status": "mismatched",
+       "note": "figure dated differently in the evidence"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c085",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P09#0"
+     ],
+     "premises": [
+      "Renewable Capacity Highlights 26 March 2025 Renewable power capacity by energy source At the end of 2024, global renewable power capacity amounted to 4 448 GW.",
+      "Solar, in line with the previous year, accounted for the largest share of the global total, with a capacity of 1 865 GW.",
+      "Renewable power capacity growth (GW) Renewable power capacity increased by 585 GW (+15.1%) in 2024."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9526,
+     "contra_norm": 0.0416,
+     "entail_raw": 0.9986,
+     "contra_raw": 0.0004,
+     "numbers": [
+      {
+       "text": "4,448 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c086",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#3"
+     ],
+     "premises": [
+      "Revolution Wind is expected on line in the fall of 2025, while Dominion Energy plans to start CVOW in early 2027.",
+      "The 924-MW Sunrise Wind project is one of two active projects that New York State awarded in February, and developers Orsted and Eversource expect to bring it on line in 2026.",
+      "Equinor has yet to report to EIA the second active project, the 810-MW Empire Wind 1 , as a planned project."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0084,
+     "contra_norm": 0.9777,
+     "entail_raw": 0.0164,
+     "contra_raw": 0.9646,
+     "numbers": [
+      {
+       "text": "924-MW",
+       "kind": "power",
+       "status": "mismatched",
+       "note": "figure dated differently in the evidence"
+      },
+      {
+       "text": "2025",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c087",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H10#3"
+     ],
+     "premises": [
+      "About ENTSO-E ENTSO-E, the European Network of Transmission System Operators for Electricity, is the association for the cooperation of the European transmission system operators (TSOs).",
+      "The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe’s electricity system, the largest interconnected electrical grid in the world.",
+      "In addition to its core, historical role in technical cooperation, ENTSO-E is also the common voice of TSOs."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0037,
+     "contra_norm": 0.9575,
+     "entail_raw": 0.0037,
+     "contra_raw": 0.9575,
+     "numbers": [
+      {
+       "text": "40 member",
+       "kind": "count",
+       "status": "matched"
+      },
+      {
+       "text": "40 countries",
+       "kind": "count",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c088",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H07#3"
+     ],
+     "premises": [
+      "Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively.",
+      "Wind met at least 20% of electricity demand in another eight countries: Germany (31%), the UK (29%), the Netherlands (27%), Spain (27%), Sweden (26%), Portugal (26%), Lithuania (21%) and Greece (20%).",
+      "Annual build-out of offshore wind should ramp-up significantly towards the end of the decade."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.9968,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9971,
+     "numbers": [],
+     "grounding_missing": [
+      "European"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c089",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#14"
+     ],
+     "premises": [
+      "The current offshore wind energy workforce is 32,257, up 4% from 2022.",
+      "Women make up 20.6% of the current workforce, up 1.3% since 2022, and signifies an average growth in the number of women in the sector of 1.25% per year.",
+      "The Offshore Wind Industry Council (OWIC) estimates a future workforce of 104,401 will be required by 2030 to facilitate the desired buildout of offshore wind."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0007,
+     "contra_norm": 0.9823,
+     "entail_raw": 0.0007,
+     "contra_raw": 0.9911,
+     "numbers": [
+      {
+       "text": "4%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c090",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H07#2"
+     ],
+     "premises": [
+      "Findings Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+      "Onshore wind made up 79% of new installations for a total of 14.5 GW.",
+      "A record 16.2 GW of new capacity was installed in the EU-27."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "unsupported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0139,
+     "contra_norm": 0.9459,
+     "entail_raw": 0.048,
+     "contra_raw": 0.9214,
+     "numbers": [
+      {
+       "text": "18.3 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "79%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c091",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H05#1"
+     ],
+     "premises": [],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0,
+     "contra_norm": 0.0,
+     "entail_raw": 0.0,
+     "contra_raw": 0.0,
+     "numbers": [
+      {
+       "text": "2,322 MW",
+       "kind": "power",
+       "status": "absent"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "US"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    }
+   ],
+   "self_check_seconds_per_claim": {
+    "1.5B": 0.246,
+    "0.5B": 0.163
+   },
+   "tuned_thresholds": {
+    "nli_norm_tuned": {
+     "support": 0.6,
+     "contradict": 0.45,
+     "contradict_numeric": 1.01,
+     "dev_macro_f1": 0.7541
+    },
+    "full": {
+     "support": 0.6,
+     "contradict": 0.95,
+     "contradict_numeric": 0.45,
+     "dev_macro_f1": 0.7438
+    },
+    "full_minus_numeric": {
+     "support": 0.45,
+     "contradict": 0.45,
+     "contradict_numeric": 1.01,
+     "dev_macro_f1": 0.7214
+    },
+    "full_minus_grounding": {
+     "support": 0.6,
+     "contradict": 0.85,
+     "contradict_numeric": 0.45,
+     "dev_macro_f1": 0.7739
+    }
+   }
+  },
+  "quote": {
+   "split": "dev",
+   "setting": "quote",
+   "n": 61,
+   "label_counts": {
+    "supported": 20,
+    "unsupported": 22,
+    "contradicted": 19
+   },
+   "systems": {
+    "nli_raw_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8,
+       "recall": 0.4,
+       "f1": 0.5333333333333333
+      },
+      "unsupported": {
+       "precision": 0.6129032258064516,
+       "recall": 0.8636363636363636,
+       "f1": 0.7169811320754716
+      },
+      "contradicted": {
+       "precision": 0.7,
+       "recall": 0.7368421052631579,
+       "f1": 0.717948717948718
+      },
+      "macro_f1": 0.6560877277858409,
+      "accuracy": 0.6721311475409836,
+      "supported_vs_not": {
+       "precision": 0.8,
+       "recall": 0.4,
+       "f1": 0.5333333333333333
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 8,
+       "unsupported": 8,
+       "contradicted": 4
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 19,
+       "contradicted": 2
+      },
+      "contradicted": {
+       "supported": 1,
+       "unsupported": 4,
+       "contradicted": 14
+      }
+     }
+    },
+    "nli_norm_argmax": {
+     "metrics": {
+      "supported": {
+       "precision": 0.7857142857142857,
+       "recall": 0.55,
+       "f1": 0.6470588235294117
+      },
+      "unsupported": {
+       "precision": 0.5882352941176471,
+       "recall": 0.9090909090909091,
+       "f1": 0.7142857142857143
+      },
+      "contradicted": {
+       "precision": 0.8461538461538461,
+       "recall": 0.5789473684210527,
+       "f1": 0.6875
+      },
+      "macro_f1": 0.6829481792717087,
+      "accuracy": 0.6885245901639344,
+      "supported_vs_not": {
+       "precision": 0.7857142857142857,
+       "recall": 0.55,
+       "f1": 0.6470588235294117
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 11,
+       "unsupported": 8,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 20,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 2,
+       "unsupported": 6,
+       "contradicted": 11
+      }
+     }
+    },
+    "nli_norm_tuned": {
+     "metrics": {
+      "supported": {
+       "precision": 0.8571428571428571,
+       "recall": 0.6,
+       "f1": 0.7058823529411764
+      },
+      "unsupported": {
+       "precision": 0.625,
+       "recall": 0.9090909090909091,
+       "f1": 0.7407407407407406
+      },
+      "contradicted": {
+       "precision": 0.8666666666666667,
+       "recall": 0.6842105263157895,
+       "f1": 0.7647058823529413
+      },
+      "macro_f1": 0.737109658678286,
+      "accuracy": 0.7377049180327869,
+      "supported_vs_not": {
+       "precision": 0.8571428571428571,
+       "recall": 0.6,
+       "f1": 0.7058823529411764
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 12,
+       "unsupported": 7,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 20,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 1,
+       "unsupported": 5,
+       "contradicted": 13
+      }
+     }
+    },
+    "full": {
+     "metrics": {
+      "supported": {
+       "precision": 0.9230769230769231,
+       "recall": 0.6,
+       "f1": 0.7272727272727274
+      },
+      "unsupported": {
+       "precision": 0.6206896551724138,
+       "recall": 0.8181818181818182,
+       "f1": 0.7058823529411765
+      },
+      "contradicted": {
+       "precision": 0.8421052631578947,
+       "recall": 0.8421052631578947,
+       "f1": 0.8421052631578947
+      },
+      "macro_f1": 0.7584201144572663,
+      "accuracy": 0.7540983606557377,
+      "supported_vs_not": {
+       "precision": 0.9230769230769231,
+       "recall": 0.6,
+       "f1": 0.7272727272727274
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 12,
+       "unsupported": 8,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 18,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 16
+      }
+     }
+    },
+    "full_minus_numeric": {
+     "metrics": {
+      "supported": {
+       "precision": 0.9166666666666666,
+       "recall": 0.55,
+       "f1": 0.6874999999999999
+      },
+      "unsupported": {
+       "precision": 0.5882352941176471,
+       "recall": 0.9090909090909091,
+       "f1": 0.7142857142857143
+      },
+      "contradicted": {
+       "precision": 0.8666666666666667,
+       "recall": 0.6842105263157895,
+       "f1": 0.7647058823529413
+      },
+      "macro_f1": 0.7221638655462185,
+      "accuracy": 0.7213114754098361,
+      "supported_vs_not": {
+       "precision": 0.9166666666666666,
+       "recall": 0.55,
+       "f1": 0.6874999999999999
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 11,
+       "unsupported": 8,
+       "contradicted": 1
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 20,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 6,
+       "contradicted": 13
+      }
+     }
+    },
+    "full_minus_grounding": {
+     "metrics": {
+      "supported": {
+       "precision": 0.9285714285714286,
+       "recall": 0.65,
+       "f1": 0.7647058823529412
+      },
+      "unsupported": {
+       "precision": 0.6428571428571429,
+       "recall": 0.8181818181818182,
+       "f1": 0.7200000000000001
+      },
+      "contradicted": {
+       "precision": 0.8421052631578947,
+       "recall": 0.8421052631578947,
+       "f1": 0.8421052631578947
+      },
+      "macro_f1": 0.7756037151702787,
+      "accuracy": 0.7704918032786885,
+      "supported_vs_not": {
+       "precision": 0.9285714285714286,
+       "recall": 0.65,
+       "f1": 0.7647058823529412
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 13,
+       "unsupported": 7,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 1,
+       "unsupported": 18,
+       "contradicted": 3
+      },
+      "contradicted": {
+       "supported": 0,
+       "unsupported": 3,
+       "contradicted": 16
+      }
+     }
+    },
+    "llm_selfcheck_1.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.47619047619047616,
+       "recall": 1.0,
+       "f1": 0.6451612903225806
+      },
+      "unsupported": {
+       "precision": 0.5384615384615384,
+       "recall": 0.3181818181818182,
+       "f1": 0.39999999999999997
+      },
+      "contradicted": {
+       "precision": 1.0,
+       "recall": 0.3157894736842105,
+       "f1": 0.4799999999999999
+      },
+      "macro_f1": 0.5083870967741936,
+      "accuracy": 0.5409836065573771,
+      "supported_vs_not": {
+       "precision": 0.47619047619047616,
+       "recall": 1.0,
+       "f1": 0.6451612903225806
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 20,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 15,
+       "unsupported": 7,
+       "contradicted": 0
+      },
+      "contradicted": {
+       "supported": 7,
+       "unsupported": 6,
+       "contradicted": 6
+      }
+     }
+    },
+    "llm_selfcheck_0.5B": {
+     "metrics": {
+      "supported": {
+       "precision": 0.35714285714285715,
+       "recall": 1.0,
+       "f1": 0.5263157894736842
+      },
+      "unsupported": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "contradicted": {
+       "precision": 0.8,
+       "recall": 0.21052631578947367,
+       "f1": 0.3333333333333333
+      },
+      "macro_f1": 0.28654970760233917,
+      "accuracy": 0.39344262295081966,
+      "supported_vs_not": {
+       "precision": 0.35714285714285715,
+       "recall": 1.0,
+       "f1": 0.5263157894736842
+      }
+     },
+     "confusion": {
+      "supported": {
+       "supported": 20,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "unsupported": {
+       "supported": 21,
+       "unsupported": 0,
+       "contradicted": 1
+      },
+      "contradicted": {
+       "supported": 15,
+       "unsupported": 0,
+       "contradicted": 4
+      }
+     }
+    }
+   },
+   "per_claim": [
+    {
+     "id": "c001",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "It consists of 12 turbines located off the coast of Long Island, New York."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0015,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0015,
+     "contra_raw": 0.001,
+     "numbers": [
+      {
+       "text": "12 turbines",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "South Fork Wind"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c002",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#0"
+     ],
+     "premises": [
+      "developer Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.995,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.9954,
+     "contra_raw": 0.0005,
+     "numbers": [
+      {
+       "text": "2 projects",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c003",
+     "gold": "supported",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0004,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.0005,
+     "contra_raw": 0.0001,
+     "numbers": [
+      {
+       "text": "3.8 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c004",
+     "gold": "supported",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "By the end of 2022, the total global capacity reached 59,009 MW from 292 operating projects"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "59,009 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c009",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9986,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.9985,
+     "contra_raw": 0.0002,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c014",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0062,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0037,
+     "numbers": [
+      {
+       "text": "12",
+       "kind": "number",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c015",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "The first turbine was installed at the 3.6 GW Dogger Bank site in October."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0016,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.004,
+     "numbers": [
+      {
+       "text": "£39.65/MWh",
+       "kind": "price",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c016",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "developers Orsted and Eversource started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0015,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0018,
+     "numbers": [],
+     "grounding_missing": [
+      "Massachusetts"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c018",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "the U.K. aims to reach 50 GW of offshore wind by 2030"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0231,
+     "contra_norm": 0.0057,
+     "entail_raw": 0.0005,
+     "contra_raw": 0.9953,
+     "numbers": [
+      {
+       "text": "10 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c019",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#3"
+     ],
+     "premises": [
+      "Equinor has yet to report to EIA the second active project, the 810-MW Empire Wind 1"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0033,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0041,
+     "numbers": [],
+     "grounding_missing": [
+      "Long",
+      "Island"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c021",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "Seagreen was commissioned in October 2023, which is now Scotland's largest offshore wind farm at 1.1 GW"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.001,
+     "numbers": [
+      {
+       "text": "114 turbines",
+       "kind": "count",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c022",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "It consists of 12 turbines located off the coast of Long Island, New York."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.9954,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.9954,
+     "numbers": [
+      {
+       "text": "20 turbines",
+       "kind": "count",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [
+      "South Fork Wind"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c023",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#0"
+     ],
+     "premises": [
+      "developer Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.967,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.9636,
+     "numbers": [
+      {
+       "text": "2 projects",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Maryland"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c024",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P06#9"
+     ],
+     "premises": [
+      "New offshore wind installations in Europe were a record 3.8 GW."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.9969,
+     "entail_raw": 0.0,
+     "contra_raw": 0.9991,
+     "numbers": [
+      {
+       "text": "2.1 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c025",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "By the end of 2022, the total global capacity reached 59,009 MW from 292 operating projects"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.9598,
+     "numbers": [
+      {
+       "text": "79,009 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c031",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.9988,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.9986,
+     "numbers": [],
+     "grounding_missing": [
+      "Norfolk",
+      "Boreas"
+     ],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c033",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "A total of 255 GW of wind power capacity is now installed in Europe. 88% of this (225 GW) is onshore and 12% (30 GW) is installed offshore"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0019,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0021,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "North",
+      "Sea"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c034",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P05#7"
+     ],
+     "premises": [
+      "The EU-27 has 204 GW installed."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0006,
+     "contra_norm": 0.2903,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.887,
+     "numbers": [
+      {
+       "text": "27",
+       "kind": "number",
+       "status": "matched"
+      },
+      {
+       "text": "255 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c035",
+     "gold": "supported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "A total of 255 GW of wind power capacity is now installed in Europe. 88% of this (225 GW) is onshore and 12% (30 GW) is installed offshore"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0004,
+     "contra_norm": 0.0004,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0006,
+     "numbers": [
+      {
+       "text": "12%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c036",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P05#54"
+     ],
+     "premises": [
+      "A total of 255 GW of wind power capacity is now installed in Europe. 88% of this (225 GW) is onshore and 12% (30 GW) is installed offshore"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0011,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0029,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "UK"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c037",
+     "gold": "supported",
+     "chunk_ids": [
+      "H06#1",
+      "H07#1"
+     ],
+     "premises": [
+      "Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022",
+      "Europe installed 18.3 GW of new wind power capacity in 2023"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "supported",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.1403,
+     "contra_norm": 0.5585,
+     "entail_raw": 0.141,
+     "contra_raw": 0.7843,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c038",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H06#1",
+      "H07#1"
+     ],
+     "premises": [
+      "Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022",
+      "Europe installed 18.3 GW of new wind power capacity in 2023"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0007,
+     "contra_norm": 0.0018,
+     "entail_raw": 0.0021,
+     "contra_raw": 0.0081,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c039",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P09#8"
+     ],
+     "premises": [
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0014,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c040",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#8",
+      "P19#5"
+     ],
+     "premises": [
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity",
+      "Offshore wind accounted for about 1.9% of total renewable power capacity and 7.1% of total wind capacity"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.001,
+     "contra_norm": 0.0031,
+     "entail_raw": 0.0014,
+     "contra_raw": 0.0066,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "unchecked"
+      },
+      {
+       "text": "1.8%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      },
+      {
+       "text": "1.9%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c041",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P09#8"
+     ],
+     "premises": [
+      "Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0072,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0055,
+     "numbers": [
+      {
+       "text": "1.9%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "IRENA"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c042",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "The capacity in European waters is expected to increase~6-fold to ~182 GW by 2030 (incl.3 GW in NO and 71 GW in GB)"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0001,
+     "numbers": [
+      {
+       "text": "182 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E",
+      "German"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c043",
+     "gold": "supported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "The capacity in European waters is expected to increase~6-fold to ~182 GW by 2030"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0099,
+     "contra_norm": 0.0001,
+     "entail_raw": 0.0077,
+     "contra_raw": 0.0001,
+     "numbers": [
+      {
+       "text": "2030",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c044",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P11#38"
+     ],
+     "premises": [
+      "roughly 32 GW by mid-2023 in Europe, of which 14 GW are located in the UK waters"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0005,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.0006,
+     "contra_raw": 0.0006,
+     "numbers": [],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c045",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "The wind farm will be fitted with 277 Haliade-X 13 MW turbines and, once complete, will be the largest wind farm in the world"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.013,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0062,
+     "numbers": [
+      {
+       "text": "£9 billion",
+       "kind": "currency",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [
+      "Dogger",
+      "Bank"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c046",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P17#20"
+     ],
+     "premises": [
+      "Global offshore wind energy in 2022 had its second-best year, commissioning 8,385 MW of new projects"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9237,
+     "contra_norm": 0.0482,
+     "entail_raw": 0.0224,
+     "contra_raw": 0.885,
+     "numbers": [
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "6,326 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c061",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "Seagreen was commissioned in October 2023, which is now Scotland's largest offshore wind farm at 1.1 GW"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9978,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.9986,
+     "numbers": [
+      {
+       "text": "1,100 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c062",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#0"
+     ],
+     "premises": [
+      "The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9961,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.0041,
+     "contra_raw": 0.9919,
+     "numbers": [
+      {
+       "text": "2,700 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c063",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9988,
+     "contra_norm": 0.0003,
+     "entail_raw": 0.9986,
+     "contra_raw": 0.0005,
+     "numbers": [
+      {
+       "text": "£1 billion",
+       "kind": "currency",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c064",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#0"
+     ],
+     "premises": [
+      "At the end of 2024, global renewable power capacity amounted to 4 448 GW."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9983,
+     "contra_norm": 0.0002,
+     "entail_raw": 0.9983,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "4,448 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c065",
+     "gold": "supported",
+     "chunk_ids": [
+      "P09#7"
+     ],
+     "premises": [
+      "Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024.",
+      "China led the expansion, contributing to more than two-thirds of the total capacity added (+79.9 GW)"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9544,
+     "contra_norm": 0.0061,
+     "entail_raw": 0.991,
+     "contra_raw": 0.001,
+     "numbers": [
+      {
+       "text": "113.2 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "79.9 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c066",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "started building the vertical cylinders known as monopiles to support wind turbines at the 704-MW Revolution Wind project located offshore of Rhode Island"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9936,
+     "contra_norm": 0.0007,
+     "entail_raw": 0.9935,
+     "contra_raw": 0.0008,
+     "numbers": [
+      {
+       "text": "704-MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c067",
+     "gold": "supported",
+     "chunk_ids": [
+      "H07#3"
+     ],
+     "premises": [
+      "Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9855,
+     "contra_norm": 0.0065,
+     "entail_raw": 0.9855,
+     "contra_raw": 0.0065,
+     "numbers": [
+      {
+       "text": "56%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c068",
+     "gold": "supported",
+     "chunk_ids": [
+      "H10#3"
+     ],
+     "premises": [
+      "The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe's electricity system"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "supported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.3031,
+     "contra_norm": 0.0005,
+     "entail_raw": 0.3031,
+     "contra_raw": 0.0005,
+     "numbers": [
+      {
+       "text": "40 member",
+       "kind": "count",
+       "status": "matched"
+      },
+      {
+       "text": "36 countries",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c069",
+     "gold": "supported",
+     "chunk_ids": [
+      "P13#14"
+     ],
+     "premises": [
+      "The current offshore wind energy workforce is 32,257, up 4% from 2022.",
+      "This is made up of 17,394 direct jobs and 14,863 indirect jobs."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9974,
+     "contra_norm": 0.0009,
+     "entail_raw": 0.9974,
+     "contra_raw": 0.0009,
+     "numbers": [
+      {
+       "text": "32,257",
+       "kind": "number",
+       "status": "matched"
+      },
+      {
+       "text": "17,394",
+       "kind": "number",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c070",
+     "gold": "supported",
+     "chunk_ids": [
+      "H06#2",
+      "P06#9"
+     ],
+     "premises": [
+      "In 2022 new wind installations in Europe amounted to 19.1 GW (16.7 GW onshore and 2.5 GW offshore)",
+      "New offshore wind installations in Europe were a record 3.8 GW"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.001,
+     "contra_norm": 0.0047,
+     "entail_raw": 0.0028,
+     "contra_raw": 0.0089,
+     "numbers": [
+      {
+       "text": "2.5 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "3.8 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c071",
+     "gold": "supported",
+     "chunk_ids": [
+      "H03#2"
+     ],
+     "premises": [
+      "Dominion Energy built the first monopile at the 1,265-MW Coastal Virginia Offshore Wind (CVOW) Commercial Project"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9637,
+     "contra_norm": 0.0152,
+     "entail_raw": 0.01,
+     "contra_raw": 0.9849,
+     "numbers": [
+      {
+       "text": "1.3 GW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c072",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#5"
+     ],
+     "premises": [
+      "The average rating of new offshore turbines installed was 10.1 MW with the completion of Seagreen"
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "supported",
+     "full": "supported",
+     "full_minus_numeric": "supported",
+     "full_minus_grounding": "supported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.9951,
+     "contra_norm": 0.0012,
+     "entail_raw": 0.9951,
+     "contra_raw": 0.0012,
+     "numbers": [
+      {
+       "text": "10.1 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c073",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#6"
+     ],
+     "premises": [
+      "All three projects have been awarded consent and, at 4.2 GW, once complete, will form one of the largest developments worldwide"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.002,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0035,
+     "numbers": [
+      {
+       "text": "2027",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "RWE",
+      "Norfolk",
+      "Offshore",
+      "Wind",
+      "Zone"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c074",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "It consists of 12 turbines located off the coast of Long Island, New York."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0008,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0008,
+     "numbers": [],
+     "grounding_missing": [
+      "South Fork Wind",
+      "Siemens",
+      "Gamesa"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c075",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P09#7"
+     ],
+     "premises": [
+      "Wind energy saw a slight decline from the record numbers seen in 2023, with 113.2 GW added in 2024."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0012,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.002,
+     "numbers": [
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c076",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H10#0"
+     ],
+     "premises": [
+      "Offshore Network Development Plans highlight the financial and technical needs for grids to be developed and upgraded"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0007,
+     "numbers": [
+      {
+       "text": "EUR 400 billion",
+       "kind": "currency",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c077",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H03#1"
+     ],
+     "premises": [
+      "The project under construction is the 800-MW Vineyard Wind 1 project located offshore of Martha's Vineyard, Massachusetts"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.9946,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9931,
+     "numbers": [
+      {
+       "text": "13 MW",
+       "kind": "power",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c078",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H07#2"
+     ],
+     "premises": [
+      "Sweden was third with 1.9 GW of new capacity installed, all onshore."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0006,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "1.9 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c079",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#10"
+     ],
+     "premises": [
+      "This marks a significant milestone in the development of this 100 MW project, which will be located off the coast of Caithness in Scotland."
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.0029,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0035,
+     "numbers": [],
+     "grounding_missing": [
+      "Pentland",
+      "Floating",
+      "Offshore",
+      "Wind",
+      "Farm"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c080",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "H05#1"
+     ],
+     "premises": [
+      "Net summer capacity (megawatts) 2,322"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0004,
+     "contra_norm": 0.0054,
+     "entail_raw": 0.0004,
+     "contra_raw": 0.0005,
+     "numbers": [
+      {
+       "text": "2,322 MW",
+       "kind": "power",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "Rhode",
+      "Island"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c081",
+     "gold": "unsupported",
+     "chunk_ids": [
+      "P13#3"
+     ],
+     "premises": [
+      "Tim Pick, the U.K.'s first offshore wind champion, published the",
+      "This report outlined six key areas of opportunity for the U.K. offshore wind industry"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0001,
+     "contra_norm": 0.001,
+     "entail_raw": 0.0001,
+     "contra_raw": 0.0014,
+     "numbers": [
+      {
+       "text": "10 new ports",
+       "kind": "count",
+       "status": "absent"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c082",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#2"
+     ],
+     "premises": [
+      "Seagreen was commissioned in October 2023"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.001,
+     "contra_norm": 0.9932,
+     "entail_raw": 0.001,
+     "contra_raw": 0.9932,
+     "numbers": [
+      {
+       "text": "October 2022",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c083",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#0"
+     ],
+     "premises": [
+      "The renewable energy capacity grew by 2.7 GW in 2023, of which 1.4 GW was wind energy."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0366,
+     "contra_norm": 0.9544,
+     "entail_raw": 0.0005,
+     "contra_raw": 0.9976,
+     "numbers": [
+      {
+       "text": "3.7 GW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c084",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#5"
+     ],
+     "premises": [
+      "Average load factors for offshore wind were 39.7% and 24.5% for onshore wind, both down from 2022 due to lower wind speeds"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "contradicted",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0002,
+     "contra_norm": 0.003,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.003,
+     "numbers": [
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "mismatched"
+      },
+      {
+       "text": "39.7%",
+       "kind": "percent",
+       "status": "mismatched",
+       "note": "figure dated differently in the evidence"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c085",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P09#0"
+     ],
+     "premises": [
+      "At the end of 2024, global renewable power capacity amounted to 4 448 GW."
+     ],
+     "nli_raw_argmax": "supported",
+     "nli_norm_argmax": "supported",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.6322,
+     "contra_norm": 0.3601,
+     "entail_raw": 0.9988,
+     "contra_raw": 0.0003,
+     "numbers": [
+      {
+       "text": "4,448 MW",
+       "kind": "power",
+       "status": "mismatched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c086",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H03#3"
+     ],
+     "premises": [
+      "The 924-MW Sunrise Wind project is one of two active projects that New York State awarded in February, and developers Orsted and Eversource expect to bring it on line in 2026."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "contradicted",
+     "entail_norm": 0.0048,
+     "contra_norm": 0.9896,
+     "entail_raw": 0.0059,
+     "contra_raw": 0.988,
+     "numbers": [
+      {
+       "text": "924-MW",
+       "kind": "power",
+       "status": "mismatched",
+       "note": "figure dated differently in the evidence"
+      },
+      {
+       "text": "2025",
+       "kind": "date",
+       "status": "mismatched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "contradicted"
+     }
+    },
+    {
+     "id": "c087",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H10#3"
+     ],
+     "premises": [
+      "The 40 member TSOs, representing 36 countries, are responsible for the secure and coordinated operation of Europe's electricity system"
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0042,
+     "contra_norm": 0.9769,
+     "entail_raw": 0.0042,
+     "contra_raw": 0.9769,
+     "numbers": [
+      {
+       "text": "40 member",
+       "kind": "count",
+       "status": "matched"
+      },
+      {
+       "text": "40 countries",
+       "kind": "count",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "ENTSO-E"
+     ],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c088",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H07#3"
+     ],
+     "premises": [
+      "Denmark and Ireland had the highest share of wind in their electricity mix with 56% and 36% respectively."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.9949,
+     "entail_raw": 0.0003,
+     "contra_raw": 0.9949,
+     "numbers": [],
+     "grounding_missing": [
+      "European"
+     ],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c089",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "P13#14"
+     ],
+     "premises": [
+      "The current offshore wind energy workforce is 32,257, up 4% from 2022."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "contradicted",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0007,
+     "contra_norm": 0.9395,
+     "entail_raw": 0.0007,
+     "contra_raw": 0.98,
+     "numbers": [
+      {
+       "text": "4%",
+       "kind": "percent",
+       "status": "matched"
+      },
+      {
+       "text": "2022",
+       "kind": "date",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [
+      "UK"
+     ],
+     "self_check_raw": {
+      "1.5B": "Contradicted",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c090",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H07#2"
+     ],
+     "premises": [
+      "Europe installed 18.3 GW of new wind capacity in 2023 (gross installations). Onshore wind made up 79% of new installations for a total of 14.5 GW."
+     ],
+     "nli_raw_argmax": "contradicted",
+     "nli_norm_argmax": "contradicted",
+     "nli_norm_tuned": "contradicted",
+     "full": "contradicted",
+     "full_minus_numeric": "contradicted",
+     "full_minus_grounding": "contradicted",
+     "llm_selfcheck_1.5B": "supported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0075,
+     "contra_norm": 0.9847,
+     "entail_raw": 0.0462,
+     "contra_raw": 0.9434,
+     "numbers": [
+      {
+       "text": "18.3 GW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2023",
+       "kind": "date",
+       "status": "matched"
+      },
+      {
+       "text": "79%",
+       "kind": "percent",
+       "status": "matched"
+      }
+     ],
+     "grounding_missing": [],
+     "self_check_raw": {
+      "1.5B": "supported",
+      "0.5B": "supported"
+     }
+    },
+    {
+     "id": "c091",
+     "gold": "contradicted",
+     "chunk_ids": [
+      "H05#1"
+     ],
+     "premises": [
+      "Net summer capacity (megawatts) 2,322 49"
+     ],
+     "nli_raw_argmax": "unsupported",
+     "nli_norm_argmax": "unsupported",
+     "nli_norm_tuned": "unsupported",
+     "full": "unsupported",
+     "full_minus_numeric": "unsupported",
+     "full_minus_grounding": "unsupported",
+     "llm_selfcheck_1.5B": "unsupported",
+     "llm_selfcheck_0.5B": "supported",
+     "entail_norm": 0.0003,
+     "contra_norm": 0.017,
+     "entail_raw": 0.0002,
+     "contra_raw": 0.0007,
+     "numbers": [
+      {
+       "text": "2,322 MW",
+       "kind": "power",
+       "status": "matched"
+      },
+      {
+       "text": "2024",
+       "kind": "date",
+       "status": "unchecked"
+      }
+     ],
+     "grounding_missing": [
+      "Rhode",
+      "Island",
+      "US"
+     ],
+     "self_check_raw": {
+      "1.5B": "Unsupported",
+      "0.5B": "supported"
+     }
+    }
+   ],
+   "self_check_seconds_per_claim": {
+    "1.5B": 0.242,
+    "0.5B": 0.132
+   },
+   "tuned_thresholds": {
+    "nli_norm_tuned": {
+     "support": 0.3,
+     "contradict": 0.25,
+     "contradict_numeric": 1.01,
+     "dev_macro_f1": 0.7371
+    },
+    "full": {
+     "support": 0.1,
+     "contradict": 0.6,
+     "contradict_numeric": 0.0,
+     "dev_macro_f1": 0.7584
+    },
+    "full_minus_numeric": {
+     "support": 0.95,
+     "contradict": 0.25,
+     "contradict_numeric": 1.01,
+     "dev_macro_f1": 0.7222
+    },
+    "full_minus_grounding": {
+     "support": 0.1,
+     "contradict": 0.6,
+     "contradict_numeric": 0.0,
+     "dev_macro_f1": 0.7756
+    }
+   }
+  }
+ }
+}

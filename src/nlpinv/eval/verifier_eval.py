@@ -1,7 +1,12 @@
 """Independent evaluation of the T10 claim verifier on eval/verifier_claims.jsonl (exam §4F "evaluate independently").
 
-The verifier sees exactly the claim and its labelled evidence quotes ("DOC :: quote", doc id stripped): no retrieval, no
-generation. Labels are relative to that evidence (eval/README.md).
+No retrieval, no generation: each claim is checked against the evidence of its row ("DOC :: verbatim quote"), in two
+settings (labels are relative to the quotes, eval/README.md; they are not changed):
+  chunk  (PRIMARY, chosen before any test result) the chunk(s) of the index that contain each quote, handled exactly as the
+         answer pipeline handles a cited chunk (verify.chunk_item: most related prose sentences as NLI premises, the whole
+         chunk for name grounding). The LLM self-check reads the whole chunk(s).
+  quote  the quotes alone (verify.quote_item), as the labeller saw them.
+Thresholds are tuned per setting on the dev split; config verification.thresholds holds the chunk-setting "full" system.
 
   python -m nlpinv.eval.verifier_eval --tune         DEV split: tune each system's thresholds, write
                                                      reports/results/verifier_dev.json/.md and the freeze file
@@ -42,14 +47,50 @@ SELF_CHECK = ("You check claims against evidence. Answer with exactly one word: 
               "unsupported (the evidence does not state it), or contradicted (the evidence says something incompatible).")
 
 
-def load_claims(path: str, split: str) -> list[dict]:
+def chunk_texts(cfg: dict) -> dict[str, list[tuple[str, str]]]:
+    """doc_id -> [(chunk_id, text)] from the built store (whitespace collapsed, as the pipeline shows chunks)."""
+    out: dict = {}
+    with open(Path(cfg["paths"]["index"]) / "store.jsonl", encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r.get("type") == "chunk":
+                out.setdefault(r["doc_id"], []).append((r["chunk_id"], re.sub(r"\s+", " ", r["text"]).strip()))
+    return out
+
+
+def locate(doc: str, quote: str, chunks: dict) -> tuple[list[str], list[str]]:
+    """Chunk(s) containing the quote (apostrophes and punctuation ignored): the first chunk that holds it whole, else the
+    first two adjacent chunks whose join holds it. -> (chunk ids, texts); ([], []) if not found."""
+    from ..reasoning.verify import _key
+    k = _key(quote)
+    cs = chunks.get(doc, [])
+    for cid, t in cs:
+        if k in _key(t):
+            return [cid], [t]
+    for (c1, t1), (c2, t2) in zip(cs, cs[1:]):
+        if k in _key(t1 + " " + t2):
+            return [c1, c2], [t1, t2]
+    return [], []
+
+
+def load_claims(path: str, split: str, chunks: dict | None = None) -> list[dict]:
     rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
     out = []
     for r in rows:
         if r["split"] != split:
             continue
+        docs = [e.split("::", 1)[0].strip() if "::" in e else "" for e in r["evidence_chunk_ids"]]
         ev = [e.split("::", 1)[1].strip() if "::" in e else e for e in r["evidence_chunk_ids"]]
-        out.append({"id": r["id"], "claim": r["claim"], "evidence": ev, "label": r["label"]})
+        rec = {"id": r["id"], "claim": r["claim"], "evidence": ev, "label": r["label"], "chunk_ids": [], "chunks": [],
+               "quote_chunk": []}
+        if chunks is not None:
+            for d, q in zip(docs, ev):
+                ids, texts = locate(d, q, chunks)
+                rec["quote_chunk"].append(" ".join(texts) or None)
+                for i, t in zip(ids, texts):
+                    if i not in rec["chunk_ids"]:
+                        rec["chunk_ids"].append(i); rec["chunks"].append(t)
+        out.append(rec)
     return out
 
 
@@ -106,13 +147,13 @@ def parse_self_check(text: str) -> str:
     return "unsupported"
 
 
-def self_check(claims: list[dict], llm_name: str, max_new_tokens: int) -> tuple[list[str], list[str], float]:
+def self_check(claims: list[dict], llm_name: str, max_new_tokens: int, setting: str = "quote") -> tuple[list[str], list[str], float]:
     import time
     from .. import models
     preds, raws = [], []
     t0 = time.perf_counter()
     for c in claims:
-        ev = "\n".join(f"- {e}" for e in c["evidence"])
+        ev = "\n".join(f"- {e}" for e in (c["chunks"] if setting == "chunk" else c["evidence"]))
         out = models.chat(llm_name, SELF_CHECK, f"Evidence:\n{ev}\n\nClaim: {c['claim']}\n\nAnswer (one word):", max_new_tokens)
         raws.append(out); preds.append(parse_self_check(out))
     return preds, raws, (time.perf_counter() - t0) / max(1, len(claims))
@@ -125,22 +166,46 @@ def state_hash(cfg: dict) -> str:
             "nli": cfg["nlu"]["nli"]}
     code = "".join(Path(p).read_text(encoding="utf-8") for p in
                    ("src/nlpinv/reasoning/verify.py", "src/nlpinv/numbers.py", "src/nlpinv/eval/verifier_eval.py"))
-    return hashlib.sha256((json.dumps(keys, sort_keys=True, default=str) + code).encode()).hexdigest()[:16]
+    store = Path(cfg["paths"]["index"]) / "store.jsonl"          # chunk setting + corpus casing read the built store
+    data = hashlib.sha256(store.read_bytes()).hexdigest() if store.exists() else "no-store"
+    return hashlib.sha256((json.dumps(keys, sort_keys=True, default=str) + code + data).encode()).hexdigest()[:16]
 
 
-def thresholds_for(cfg: dict, system: str) -> Thresholds:
-    if system == "full":
+SETTINGS = ("chunk", "quote")
+PRIMARY = "chunk"
+
+
+def thresholds_for(cfg: dict, system: str, setting: str = PRIMARY) -> Thresholds:
+    if system == "full" and setting == PRIMARY:
         return Thresholds.from_cfg(cfg)
-    t = cfg["verification"]["ablation_thresholds"][system]
+    t = cfg["verification"]["setting_thresholds"][setting][system]
     return Thresholds(float(t["support"]), float(t["contradict"]), float(t.get("contradict_numeric", 1.01)))
 
 
-def run_split(cfg: dict, split: str, tune_now: bool) -> dict:
-    claims = load_claims(cfg["contradictions"]["pairs"]["verifier_claims"], split)
+def items_for(claims: list[dict], setting: str, cfg: dict) -> list[tuple]:
+    from ..reasoning.verify import chunk_item, quote_item
+    if setting == "chunk":
+        return [chunk_item(c["claim"], c["chunks"], cfg) for c in claims]
+    return [quote_item(c["claim"], c["evidence"], c["quote_chunk"] or [None] * len(c["evidence"]), cfg) for c in claims]
+
+
+def run_all(cfg: dict, split: str, tune_now: bool) -> dict:
+    claims = load_claims(cfg["contradictions"]["pairs"]["verifier_claims"], split, chunk_texts(cfg))
+    missing = [c["id"] for c in claims if not c["chunks"] or None in c["quote_chunk"]]
+    out = {"split": split, "primary_setting": PRIMARY, "premise_context": int(cfg["verification"].get("premise_context", 0)),
+           "quotes_not_located": missing, "settings": {}}
+    for st in SETTINGS:
+        out["settings"][st] = run_split(cfg, split, tune_now, st, claims)
+    return out
+
+
+def run_split(cfg: dict, split: str, tune_now: bool, setting: str, claims: list[dict]) -> dict:
     gold = [c["label"] for c in claims]
     v = Verifier(cfg)
-    feats = v.features_batch([(c["claim"], c["evidence"]) for c in claims])
-    res = {"split": split, "n": len(claims), "label_counts": {l: gold.count(l) for l in LABELS}, "systems": {}, "per_claim": []}
+    items = items_for(claims, setting, cfg)
+    feats = v.features_batch(items)
+    res = {"split": split, "setting": setting, "n": len(claims), "label_counts": {l: gold.count(l) for l in LABELS},
+           "systems": {}, "per_claim": []}
     preds = {"nli_raw_argmax": [_argmax(f, "raw") for f in feats], "nli_norm_argmax": [_argmax(f, "norm") for f in feats]}
     tuned = {}
     for name, var in SYSTEM_VARIANTS.items():
@@ -149,12 +214,12 @@ def run_split(cfg: dict, split: str, tune_now: bool) -> dict:
             tuned[name] = {"support": th.support, "contradict": th.contradict, "contradict_numeric": th.contradict_numeric,
                            "dev_macro_f1": round(score, 4)}
         else:
-            th = thresholds_for(cfg, name)
+            th = thresholds_for(cfg, name, setting)
         preds[name] = [v.decide(f, th, var) for f in feats]
     sc = cfg["verification"]["self_check"]
     selfraw = {}
     for size, key in (("1.5B", "llm"), ("0.5B", "llm_small")):
-        p, raw, sec = self_check(claims, cfg["models"][key], int(sc["max_new_tokens"]))
+        p, raw, sec = self_check(claims, cfg["models"][key], int(sc["max_new_tokens"]), setting)
         preds[f"llm_selfcheck_{size}"] = p
         selfraw[size] = raw
         res.setdefault("self_check_seconds_per_claim", {})[size] = round(sec, 3)
@@ -165,7 +230,8 @@ def run_split(cfg: dict, split: str, tune_now: bool) -> dict:
                                 "confusion": {g: {q: sum(1 for a, b in zip(gold, p) if a == g and b == q) for q in LABELS} for g in LABELS}}
     for i, c in enumerate(claims):
         f = feats[i]
-        res["per_claim"].append({"id": c["id"], "gold": c["label"], **{k: preds[k][i] for k in preds},
+        res["per_claim"].append({"id": c["id"], "gold": c["label"], "chunk_ids": c["chunk_ids"], "premises": items[i][1],
+                                 **{k: preds[k][i] for k in preds},
                                  "entail_norm": round(f["entail_norm"], 4), "contra_norm": round(f["contra_norm"], 4),
                                  "entail_raw": round(f["entail_raw"], 4), "contra_raw": round(f["contra_raw"], 4),
                                  "numbers": f["numbers"]["items"], "grounding_missing": f["grounding"]["missing"],
@@ -177,6 +243,18 @@ def run_split(cfg: dict, split: str, tune_now: bool) -> dict:
 
 def _argmax(f: dict, mode: str) -> str:
     return {"entailment": "supported", "neutral": "unsupported", "contradiction": "contradicted"}[f[f"argmax_{mode}"]]
+
+
+def write_md_all(out: dict, path: Path, title: str, cis: dict | None = None) -> None:
+    parts = [f"# {title}", "", f"Primary setting: **{out['primary_setting']}** (evidence = the chunk(s) holding each quote); "
+             f"the quote setting is reported too. Premise context (previous sentences): {out['premise_context']}. "
+             f"Quotes not located in a chunk: {out['quotes_not_located'] or 'none'}.", ""]
+    for st, res in out["settings"].items():
+        tmp = path.with_suffix(f".{st}.tmp")
+        write_md(res, tmp, f"Setting: {st}" + (" (primary)" if st == out["primary_setting"] else ""), (cis or {}).get(st))
+        parts.append(tmp.read_text(encoding="utf-8").replace("# Setting", "## Setting"))
+        tmp.unlink()
+    path.write_text("\n".join(parts), encoding="utf-8")
 
 
 def write_md(res: dict, path: Path, title: str, ci: dict | None = None) -> None:
@@ -198,26 +276,41 @@ def write_md(res: dict, path: Path, title: str, ci: dict | None = None) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def yaml_snippet(out: dict) -> str:
+    """The tuned thresholds as config lines (copied into config.yaml by hand, with the dev scores as comments)."""
+    t = {st: out["settings"][st]["tuned_thresholds"] for st in out["settings"]}
+    f = lambda d: "{" + ", ".join(f"{k}: {d[k]}" for k in ("support", "contradict", "contradict_numeric")) + "}"
+    lines = [f"thresholds (chunk/full): {f(t['chunk']['full'])}   # dev macro-F1 {t['chunk']['full']['dev_macro_f1']}"]
+    for st in t:
+        for name, d in t[st].items():
+            if not (st == "chunk" and name == "full"):
+                lines.append(f"{st}.{name}: {f(d)}   # dev macro-F1 {d['dev_macro_f1']}")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     from ..ingest.build import load_config
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--tune", action="store_true", help="dev split: tune, report, write the freeze file")
-    g.add_argument("--dev", action="store_true", help="dev split with the thresholds in config (no tuning)")
+    g.add_argument("--tune", action="store_true", help="dev split: tune both settings, report")
+    g.add_argument("--dev", action="store_true", help="dev split with the thresholds in config (no tuning); writes the freeze file")
     g.add_argument("--final-test", action="store_true", help="test split, once, frozen config only")
     ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--tag", default="", help="dev runs only: suffix for the output files (experiments)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     R.mkdir(parents=True, exist_ok=True)
     if a.tune or a.dev:
-        res = run_split(cfg, "dev", tune_now=a.tune)
-        (R / "verifier_dev.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
-        write_md(res, R / "verifier_dev.md", "Verifier on the DEV split of eval/verifier_claims.jsonl (tuning data: a fit, not a held-out result)")
-        if a.dev:
+        out = run_all(cfg, "dev", tune_now=a.tune)
+        name = "verifier_dev" + (f"_{a.tag}" if a.tag else "")
+        (R / f"{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+        write_md_all(out, R / f"{name}.md", "Verifier on the DEV split of eval/verifier_claims.jsonl (tuning data: a fit, not a held-out result)")
+        if a.dev and not a.tag:
             FREEZE.write_text(json.dumps({"state_hash": state_hash(cfg), "note": "config + code the test run must match"}, indent=1), encoding="utf-8")
-        print(json.dumps({k: round(v["metrics"]["macro_f1"], 3) for k, v in res["systems"].items()}, indent=1))
+        for st, res in out["settings"].items():
+            print(st, json.dumps({k: round(v["metrics"]["macro_f1"], 3) for k, v in res["systems"].items()}))
         if a.tune:
-            print(json.dumps(res["tuned_thresholds"], indent=1))
+            print(yaml_snippet(out))
         return
     # --final-test
     if not FREEZE.exists():
@@ -227,21 +320,25 @@ def main(argv=None):
         raise SystemExit(f"config/code changed since the freeze ({state_hash(cfg)} != {frozen}): refusing to run the test split")
     if (R / "verifier.json").exists():
         raise SystemExit("reports/results/verifier.json exists: the test split is run once")
-    res = run_split(cfg, "test", tune_now=False)
+    out = run_all(cfg, "test", tune_now=False)
     bc = cfg["verification"]["bootstrap"]
-    gold = [c["gold"] for c in res["per_claim"]]
-    ci = {name: bootstrap(gold, [c[name] for c in res["per_claim"]], int(bc["n"]), int(bc["seed"])) for name in res["systems"]}
-    res["bootstrap95"] = ci
-    res["state_hash"] = frozen
-    (R / "verifier.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    cis = {}
+    for st, res in out["settings"].items():
+        gold = [c["gold"] for c in res["per_claim"]]
+        cis[st] = {name: bootstrap(gold, [c[name] for c in res["per_claim"]], int(bc["n"]), int(bc["seed"])) for name in res["systems"]}
+        res["bootstrap95"] = cis[st]
+    out["state_hash"] = frozen
+    (R / "verifier.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     with open(R / "verifier.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["system", "metric", "value", "ci95_low", "ci95_high"])
-        for name, s in res["systems"].items():
-            for k, v in flat(s["metrics"]).items():
-                w.writerow([name, k, round(v, 4), round(ci[name][k][0], 4), round(ci[name][k][1], 4)])
-    write_md(res, R / "verifier.md", "Verifier on the TEST split of eval/verifier_claims.jsonl (run once, frozen config)", ci)
-    print(json.dumps({k: round(v["metrics"]["macro_f1"], 3) for k, v in res["systems"].items()}, indent=1))
+        w.writerow(["setting", "system", "metric", "value", "ci95_low", "ci95_high"])
+        for st, res in out["settings"].items():
+            for name, sres in res["systems"].items():
+                for k, v in flat(sres["metrics"]).items():
+                    w.writerow([st, name, k, round(v, 4), round(cis[st][name][k][0], 4), round(cis[st][name][k][1], 4)])
+    write_md_all(out, R / "verifier.md", "Verifier on the TEST split of eval/verifier_claims.jsonl (run once, frozen config)", cis)
+    for st, res in out["settings"].items():
+        print(st, json.dumps({k: round(v["metrics"]["macro_f1"], 3) for k, v in res["systems"].items()}))
 
 
 if __name__ == "__main__":

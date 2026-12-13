@@ -21,7 +21,6 @@ from pathlib import Path
 import numpy as np
 
 R = Path("reports/results")
-RUNS = R / "generation_dev_runs.jsonl"
 DEV = "eval/dev.jsonl"
 
 
@@ -144,50 +143,89 @@ def summarise(cfg: dict, rs: list[dict], tau: float, queries: dict) -> dict:
     }
 
 
-def report(cfg: dict) -> dict:
+LABELS = Path("data/labels/t10_inference_labels.jsonl")      # manual labels of inference moves (author-verified)
+
+
+def figure_recall(cfg: dict, rs: list[dict], tau: float, queries: dict) -> tuple[int, int, int]:
+    """(answered answerable queries, gold figures found in their facts + inferences, gold figures) at threshold tau."""
+    n = got = tot = 0
+    for r in rs:
+        if not r["answerable"] or abstains(r, tau):
+            continue
+        n += 1
+        facts = r["facts1"] if r["cov1"] >= tau else r["facts2"]
+        g, k = gold_number_recall(queries[r["id"]]["answer"], [t for t, _ in facts] + [t for t, _, _ in r["inferences2"]], cfg)
+        got += g; tot += k
+    return n, got, tot
+
+
+def report(cfg: dict, tag: str = "") -> dict:
+    """Abstention and answer metrics at the CONFIG threshold (verification.coverage.threshold, fixed by the author's rule);
+    the balanced-accuracy optimum is reported for information. The full tau curve is saved (json + csv)."""
     queries = {q["id"]: q for q in load_dev()}
-    rs = [json.loads(l) for l in RUNS.read_text(encoding="utf-8").splitlines() if l.strip()]
+    runs = R / f"generation_dev_runs{'_' + tag if tag else ''}.jsonl"
+    rs = [json.loads(l) for l in runs.read_text(encoding="utf-8").splitlines() if l.strip()]
     lo, hi, step = cfg["verification"]["coverage"]["grid"]
     grid = [round(x, 4) for x in np.arange(lo, hi + 1e-9, step)]
     bc = cfg["verification"]["bootstrap"]
-    res = {"n_queries": len(queries), "unanswerable": sum(not q["answerable"] for q in queries.values()), "models": {}}
+    tau = float(cfg["verification"]["coverage"]["threshold"])
+    res = {"n_queries": len(queries), "unanswerable": sum(not q["answerable"] for q in queries.values()), "tag": tag,
+           "premise_context": int(cfg["verification"].get("premise_context", 0)), "tau": tau, "models": {}}
     by = {m: [r for r in rs if r["model"] == m] for m in ("1.5B", "0.5B")}
-    best = tune_tau(by["1.5B"], grid)
-    res["tau_tuned_on_1.5B"] = best["tau"]
-    res["tau_config"] = float(cfg["verification"]["coverage"]["threshold"])
+    res["tau_best_balanced_accuracy_1.5B"] = tune_tau(by["1.5B"], grid)["tau"] if by["1.5B"] else None
+    rows = []
     for m, r in by.items():
         if not r:
             continue
-        at = abst_metrics(r, best["tau"])
-        own = tune_tau(r, grid)
-        res["models"][m] = {"at_tuned_tau": at, "bootstrap95_at_tuned_tau": bootstrap_abst(r, best["tau"], int(bc["n"]), int(bc["seed"])),
-                            "own_best": own, "curve": [abst_metrics(r, t) for t in grid],
-                            "summary": summarise(cfg, r, best["tau"], queries),
-                            "no_retry_at_tuned_tau": abst_metrics([dict(x, cov2=x["cov1"], n_sup2=x["n_sup1"]) for x in r], best["tau"])}
-    (R / "generation_dev.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
-    write_md(res)
-    # claims moved to inferences, for manual labelling (1.5B): is "inference" the right section?
-    with open(R / "inference_moves_dev.jsonl", "w", encoding="utf-8") as f:
-        for r in by["1.5B"]:
-            for t, srcs, prem in r["inferences2"]:
-                f.write(json.dumps({"query": r["id"], "claim": t, "sources": srcs, "premise": prem,
-                                    "label": "", "label_options": "inference_ok | should_be_supported | should_be_dropped"},
-                                   ensure_ascii=False) + "\n")
+        curve = []
+        for t in grid:
+            c = abst_metrics(r, t)
+            c["answered_answerable"], c["gold_figures_found"], c["gold_figures"] = figure_recall(cfg, r, t, queries)
+            c["gold_figure_recall_answered"] = c["gold_figures_found"] / c["gold_figures"] if c["gold_figures"] else None
+            curve.append(c)
+            rows.append([m] + [c[k] for k in ("tau", "balanced_accuracy", "abstain_precision", "abstain_recall",
+                                              "false_abstention_rate", "answered_answerable", "gold_figures_found",
+                                              "gold_figures", "gold_figure_recall_answered")])
+        res["models"][m] = {"at_tau": abst_metrics(r, tau), "bootstrap95_at_tau": bootstrap_abst(r, tau, int(bc["n"]), int(bc["seed"])),
+                            "own_best": tune_tau(r, grid), "curve": curve, "summary": summarise(cfg, r, tau, queries),
+                            "no_retry_at_tau": abst_metrics([dict(x, cov2=x["cov1"], n_sup2=x["n_sup1"]) for x in r], tau)}
+    name = f"generation_dev{'_' + tag if tag else ''}"
+    (R / f"{name}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+    with open(R / f"{name}_tau_curve.csv", "w", newline="", encoding="utf-8") as f:
+        import csv
+        w = csv.writer(f)
+        w.writerow(["model", "tau", "balanced_accuracy", "abstain_precision", "abstain_recall", "false_abstention_rate",
+                    "answered_answerable", "gold_figures_found", "gold_figures", "gold_figure_recall_answered"])
+        w.writerows([[x if not isinstance(x, float) else round(x, 4) for x in row] for row in rows])
+    write_md(res, R / f"{name}.md")
+    # claims moved to inferences (both models), with the manual labels where they exist
+    labels = {}
+    if LABELS.exists():
+        for l in LABELS.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                x = json.loads(l); labels[(x["model"], x["query"], x["claim"])] = x["label"]
+    with open(R / f"inference_moves_dev{'_' + tag if tag else ''}.jsonl", "w", encoding="utf-8") as f:
+        for m, r in by.items():
+            for x in r:
+                for t, srcs, prem in x["inferences2"]:
+                    f.write(json.dumps({"model": m, "query": x["id"], "claim": t, "sources": srcs, "premise": prem,
+                                        "label": labels.get((m, x["id"], t), "")}, ensure_ascii=False) + "\n")
     return res
 
 
-def write_md(res: dict) -> None:
+def write_md(res: dict, path: Path) -> None:
     L = ["# T10 answer pipeline on eval/dev.jsonl (DEV: tuning data, a fit, not a held-out result)", "",
-         f"{res['n_queries']} queries, {res['unanswerable']} unanswerable. Coverage threshold tau tuned on the 1.5B runs by "
-         f"balanced accuracy of abstention: **tau = {res['tau_tuned_on_1.5B']}** (config: {res['tau_config']}).", "",
+         f"{res['n_queries']} queries, {res['unanswerable']} unanswerable. Coverage threshold **tau = {res['tau']}** (config; "
+         f"chosen by balanced accuracy of abstention on the 1.5B runs). Balanced-accuracy optimum of this run: "
+         f"{res['tau_best_balanced_accuracy_1.5B']}. Premise context: {res['premise_context']}.", "",
          "| model | balanced acc. | abstain precision | abstain recall | false-abstention rate | tp/fp/fn/tn | own best tau (BA) | BA without retry |",
          "|---|---|---|---|---|---|---|---|"]
     for m, d in res["models"].items():
-        a, ci = d["at_tuned_tau"], d["bootstrap95_at_tuned_tau"]
+        a, ci = d["at_tau"], d["bootstrap95_at_tau"]
         c = lambda k: f"{a[k]:.2f} [{ci[k][0]:.2f}, {ci[k][1]:.2f}]"
         L.append(f"| {m} | {c('balanced_accuracy')} | {c('abstain_precision')} | {c('abstain_recall')} | "
                  f"{c('false_abstention_rate')} | {a['tp']}/{a['fp']}/{a['fn']}/{a['tn']} | {d['own_best']['tau']} "
-                 f"({d['own_best']['balanced_accuracy']:.2f}) | {d['no_retry_at_tuned_tau']['balanced_accuracy']:.2f} |")
+                 f"({d['own_best']['balanced_accuracy']:.2f}) | {d['no_retry_at_tau']['balanced_accuracy']:.2f} |")
     L += ["", "Brackets: bootstrap 95% intervals over queries (2,000 resamples).", "", "## Answers and verification", "",
           "| model | answered / answerable | gold-figure recall (answered) | fact cites a gold doc | claims: supported / unsupported / contradicted / uncited | inferences | citations repaired | median ms: retrieve / gen r1 / verify r1 / total | tokens/s | GPU peak MB |",
           "|---|---|---|---|---|---|---|---|---|---|"]
@@ -199,32 +237,40 @@ def write_md(res: dict) -> None:
                  f"{lt.get('retrieve_ms', 0):.0f} / {lt.get('r1_generate_ms', 0):.0f} / {lt.get('r1_verify_ms', 0):.0f} / "
                  f"{lt.get('total_ms', 0):.0f} | {s['tokens_per_second_median']:.1f} | {s['gpu_peak_mb_max']:.0f} |")
     L += ["", "Total latency includes the retry round, which this evaluation always computes (force_retry) to simulate every tau; "
-          "with the tuned tau only queries below it pay for it."]
-    (R / "generation_dev.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+          "with the configured tau only queries below it pay for it.", "", "## Tau curve", "",
+          "| model | tau | balanced acc. | false-abstention rate | abstain recall | answered / 24 | gold figures found / in answered |",
+          "|---|---|---|---|---|---|---|"]
+    for m, d in res["models"].items():
+        for c in d["curve"]:
+            L.append(f"| {m} | {c['tau']} | {c['balanced_accuracy']:.2f} | {c['false_abstention_rate']:.2f} | "
+                     f"{c['abstain_recall']:.2f} | {c['answered_answerable']} | {c['gold_figures_found']} / {c['gold_figures']} |")
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
     from ..ingest.build import load_config
-    ap = argparse.ArgumentParser(description="T10 dev evaluation (abstention tuning, both LLM sizes)")
+    ap = argparse.ArgumentParser(description="T10 dev evaluation (abstention, both LLM sizes)")
     ap.add_argument("--report", action="store_true", help="only recompute the report from saved runs")
     ap.add_argument("--models", default="1.5B,0.5B")
     ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--tag", default="", help="suffix for runs and report files (experiments)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    runs = R / f"generation_dev_runs{'_' + a.tag if a.tag else ''}.jsonl"
     if not a.report:
         queries = load_dev()
         done = set()
-        if RUNS.exists():
-            done = {(json.loads(l)["model"], json.loads(l)["id"]) for l in RUNS.read_text(encoding="utf-8").splitlines() if l.strip()}
-        with open(RUNS, "a", encoding="utf-8") as out:
+        if runs.exists():
+            done = {(json.loads(l)["model"], json.loads(l)["id"]) for l in runs.read_text(encoding="utf-8").splitlines() if l.strip()}
+        with open(runs, "a", encoding="utf-8") as out:
             for size, key in (("1.5B", "llm"), ("0.5B", "llm_small")):
                 if size in a.models.split(","):
                     todo = [q for q in queries if (size, q["id"]) not in done]
                     if todo:
                         run(cfg, size, key, todo, out)
-    res = report(cfg)
-    print(json.dumps({m: {"tau": res["tau_tuned_on_1.5B"], **{k: round(v, 3) for k, v in d["at_tuned_tau"].items()
-                                                                   if isinstance(v, float)}} for m, d in res["models"].items()}, indent=1))
+    res = report(cfg, a.tag)
+    print(json.dumps({m: {"tau": res["tau"], **{k: round(v, 3) for k, v in d["at_tau"].items() if isinstance(v, float)}}
+                      for m, d in res["models"].items()}, indent=1))
 
 
 if __name__ == "__main__":

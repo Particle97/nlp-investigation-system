@@ -99,8 +99,13 @@ def test_premise_skips_tables_and_references_and_keeps_order():
     chunk = ("Empire Wind 2024 The Waterways Journal (2020); Ulstein (2020, 2021) SOV Edison Chouest Offshore, Equinor/BP. "
              "“Empire Wind selects Edison Chouest Offshore to provide a vessel.” https://example.org/x. "
              "The Empire Wind project is developed by Equinor and BP. It has a capacity of 2,076 MW.")
-    ps = V.premise_sentences("Empire Wind is developed by Equinor.", chunk, CFG, 3)
+    no_ctx = {**CFG, "verification": {**CFG["verification"], "premise_context": 0}}
+    ps = V.premise_sentences("Empire Wind is developed by Equinor.", chunk, no_ctx, 3)
     assert ps == ["The Empire Wind project is developed by Equinor and BP.", "It has a capacity of 2,076 MW."]
+    ctx = {**CFG, "verification": {**CFG["verification"], "premise_context": 1}}
+    ps = V.premise_sentences("Empire Wind is developed by Equinor.", chunk, ctx, 3)   # previous prose sentence prepended,
+    assert ps == ["The Empire Wind project is developed by Equinor and BP.",          # never a reference or table row
+                  "The Empire Wind project is developed by Equinor and BP. It has a capacity of 2,076 MW."]
     assert V.premise_sentences("anything", "2019 2020 2021 2022 2023 Capacity (GW) 10 20 30", CFG, 3) == []
 
 

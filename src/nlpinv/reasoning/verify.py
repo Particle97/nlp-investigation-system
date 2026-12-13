@@ -242,15 +242,57 @@ def premise_sentences(claim: str, chunk_text: str, cfg: dict, n: int) -> list[st
     stop = {w.lower() for w in cfg["retrieval"]["bm25"]["stopword_list"]}
     cw = set(tokenize(claim, stop))
     cn = {round(q["norm_value"], 6) for q in N.parse(claim, cfg)}
-    share = float(cfg["verification"].get("premise_min_word_share", 0.0))
-    sents = [x for x in sentences(chunk_text) if _word_share(x) >= share and not _REF.search(x)]   # may be empty (a table)
+    allsents = sentences(chunk_text)
+    prose = [i for i, x in enumerate(allsents) if is_prose(x, cfg)]          # may be empty (a table)
     scored = []
-    for i, s in enumerate(sents):
-        sw = set(tokenize(s, stop))
-        sc = len(cw & sw) / (len(cw) or 1) + 0.5 * bool(cn & {round(q["norm_value"], 6) for q in N.parse(s, cfg)})
-        scored.append((sc, i))
-    keep = sorted(i for _, i in sorted(scored, reverse=True)[:n])
-    return [sents[i] for i in keep]
+    for i in prose:
+        sw = set(tokenize(allsents[i], stop))
+        sc = len(cw & sw) / (len(cw) or 1) + 0.5 * bool(cn & {round(q["norm_value"], 6) for q in N.parse(allsents[i], cfg)})
+        scored.append((sc, -i, i))
+    keep = sorted(i for _, _, i in sorted(scored, reverse=True)[:n])
+    return [with_context(allsents, i, cfg) for i in keep]
+
+
+def is_prose(sentence: str, cfg: dict) -> bool:
+    share = float(cfg["verification"].get("premise_min_word_share", 0.0))
+    return _word_share(sentence) >= share and not _REF.search(sentence)
+
+
+def with_context(allsents: list[str], i: int, cfg: dict) -> str:
+    """Sentence i, preceded by up to verification.premise_context earlier prose sentences of the same chunk (the subject of
+    "The wind farm will be fitted with 277 turbines" is named one sentence earlier)."""
+    k = int(cfg["verification"].get("premise_context", 0))
+    prev = [x for x in allsents[max(0, i - k):i] if is_prose(x, cfg)] if k else []
+    return " ".join(prev + [allsents[i]])
+
+
+def chunk_item(claim: str, chunk_texts: list[str], cfg: dict) -> tuple[str, list[str], str]:
+    """(claim, NLI premises, context) for a claim checked against whole chunks: the pipeline (cited chunks) and the
+    chunk setting of the verifier evaluation."""
+    n = int(cfg["verification"]["premise_sentences"])
+    return claim, [x for t in chunk_texts for x in premise_sentences(claim, t, cfg, n)], " ".join(chunk_texts)
+
+
+def quote_item(claim: str, quotes: list[str], chunk_texts: list[str | None], cfg: dict) -> tuple[str, list[str], str]:
+    """(claim, premises, context) for the quote setting: the quotes as given; with verification.premise_context > 0 each
+    quote is preceded by the prose sentence(s) before it in its chunk (when the chunk is known)."""
+    k = int(cfg["verification"].get("premise_context", 0))
+    prem = []
+    for q, t in zip(quotes, chunk_texts):
+        if not k or not t:
+            prem.append(q); continue
+        allsents = sentences(t)
+        head = _key(q)[:40]
+        idx = next((i for i, x in enumerate(allsents) if head and head in _key(x)), None)
+        if idx is None:                                    # quote starts inside a sentence that spans a split point
+            idx = next((i for i in range(1, len(allsents)) if head in _key(allsents[i - 1] + " " + allsents[i])), None)
+        prev = [x for x in allsents[max(0, idx - k):idx] if is_prose(x, cfg)] if idx else []
+        prem.append(" ".join(prev + [q]))
+    return claim, prem, " ".join(prem)
+
+
+def _key(text: str) -> str:
+    return fold(text.replace("'", "").replace("’", ""))
 
 
 # ---- the verifier ------------------------------------------------------------------------------------

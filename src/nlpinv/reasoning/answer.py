@@ -27,7 +27,7 @@ from dataclasses import asdict
 
 from ..schema import Answer, Claim
 from . import generate as G
-from .verify import Verifier, names_of, numbers_of, premise_sentences
+from .verify import Verifier, chunk_item, names_of, numbers_of
 
 WH = re.compile(r"[a-z]+")
 
@@ -233,11 +233,9 @@ class Pipeline:
         timings[f"{tag}_generate_ms"] = round(1000 * (time.perf_counter() - t0), 1)
         claims, insufficient = G.parse_output(out["text"], ids)
         t1 = time.perf_counter()
-        n = int(self.cfg["verification"]["premise_sentences"])
         shown_by = dict(zip(ids, shown))
         items, todo = [], []
-        item_of = lambda text, srcs: (text, [x for s in srcs for x in premise_sentences(text, shown_by[s], self.cfg, n)],
-                                      " ".join(shown_by[s] for s in srcs))
+        item_of = lambda text, srcs: chunk_item(text, [shown_by[s] for s in srcs], self.cfg)
         for c in claims:
             items.append({"text": c.text, "sources": c.sources, "cites": c.cites, "invalid_cites": c.invalid_cites})
             if c.sources:
