@@ -273,6 +273,9 @@ enrich:                       # T04. Rule/prompt changes here change the enrichm
     label_map: {PER: PER, ORG: ORG, LOC: GPE}   # MISC dropped (noisy)
     stop_entities: [Wind, Offshore, Onshore, Cost, Costs, LCOE, CAPEX, OPEX, "O & M", "O&M", ONDP, ONDPs, OREC, ORECs, WACC, CSP, IRA, OWDB, Total, Source, Figure, Table]  # generic words / acronyms of non-organisations the model tags as ORG (found by counting the top ORGs in the corpus)
     label_overrides: {"wood mackenzie": ORG}   # a consultancy the model calls a person (75 mentions)
+    quantity_kinds: [power, energy, currency, price, length, area, voltage, pp, count]   # T10: kinds of the shared number
+                               # parser (config `numbers`) stored as QUANTITY; PERCENT always. Bare numbers (kind number) are
+                               # never stored: only the T10 verifier reads them, straight from the text
   csv_entities:                # light entities derived from chunk metadata, not stored (see enrich.ner.csv_entities)
     gpe_keys: [Area]           # group key -> GPE
     entity_key: entity         # GPE if the doc has a 'code' column, else TECHNOLOGY
@@ -305,3 +308,20 @@ enrich:                       # T04. Rule/prompt changes here change the enrichm
     "European Union": ["eu", "e u", "european union"]
     "Orsted": ["orsted", "oersted"]
     "Ofgem": ["ofgem", "office of gas and electricity markets"]
+numbers:                      # T10 shared number parser (src/nlpinv/numbers.py), used by T04 NER and the T10 verifier.
+                              # Word lists only, no thresholds. Changing them changes the enrichment cache key (rebuild).
+  scales: {thousand: 1.0e3, million: 1.0e6, billion: 1.0e9, trillion: 1.0e12, bn: 1.0e9, mn: 1.0e6}   # "m" = million
+                              # only right after a currency ("£5m"); after any other number "m" is metres ("5 m")
+  currencies:                 # code -> how it is written (symbols before the number, codes and words before or after)
+    GBP: ["£", GBP, pounds, pound sterling]
+    USD: ["$", "US$", USD, dollars, US dollars]
+    EUR: ["€", EUR, euros, euro]
+  minor_units: {cents: [USD, 0.01]}   # "24.15 cents/kWh" -> 0.2415 USD/kWh (EIA pages are US)
+  count_nouns: [turbine, project, contract, home, household, job, country, TSO, member, wind farm, site, vessel, lease area,
+                bid, auction, round, operating project, employee, worker, people, company, developer, unit, foundation,
+                monopile, substation, interconnector, cable, port, state, region, offshore wind farm]
+                              # "12 turbines", "17,394 direct jobs" (one adjective allowed between number and noun)
+  count_max_gap_words: 1
+  label_words: [round, task, figure, fig, table, phase, article, section, chapter, annex, page, "no", number, tier, scope,
+                stage, item, step, version, edition, part, appendix, box, note, ref, footnote, reference]
+                              # a bare number right after these is a label, not a value ("Round 4", "Figure 31")

@@ -1,0 +1,52 @@
+{
+ "full": {
+  "accuracy_5way": 0.95,
+  "wrong": [
+   "cp08"
+  ]
+ },
+ "claim_year_rules_off (no mid-/by/since/price-base rules, no present-tense or 'last year' reading)": {
+  "accuracy_5way": 0.85,
+  "wrong": [
+   "cp03",
+   "cp04",
+   "cp08"
+  ]
+ },
+ "chunk.period instead of the claim's own sentence": {
+  "accuracy_5way": 0.65,
+  "wrong": [
+   "cp04",
+   "cp06",
+   "cp08",
+   "cp11",
+   "cp16",
+   "cp18",
+   "cp20"
+  ]
+ },
+ "no region nesting (EU stays a sibling of Europe)": {
+  "accuracy_5way": 0.9,
+  "wrong": [
+   "cp08",
+   "cp16"
+  ]
+ },
+ "no synonym map": {
+  "accuracy_5way": 0.95,
+  "wrong": [
+   "cp08"
+  ]
+ },
+ "no scope qualifier groups": {
+  "accuracy_5way": 0.7,
+  "wrong": [
+   "cp07",
+   "cp08",
+   "cp12",
+   "cp14",
+   "cp15",
+   "cp20"
+  ]
+ }
+}

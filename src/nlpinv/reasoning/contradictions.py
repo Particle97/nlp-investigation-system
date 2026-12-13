@@ -94,8 +94,8 @@ def classify(a: AtomicClaim, b: AtomicClaim, cfg: dict, regions: dict[str, set[s
     """{"kind": one of KINDS or None, "rule": ..., "reason": ..., "note": ...}. None = not a difference worth reporting
     (incomparable quantities, the same value written the same way, or equal values of different things)."""
     regions = region_map(cfg) if regions is None else regions
-    if a.kind != b.kind:
-        return {"kind": None, "rule": "incomparable", "reason": f"{a.kind} vs {b.kind}", "note": None}
+    if a.kind != b.kind or a.unit != b.unit:      # T10: same kind AND base unit (GBP vs USD, turbines vs projects)
+        return {"kind": None, "rule": "incomparable", "reason": f"{a.kind} {a.unit} vs {b.kind} {b.unit}", "note": None}
     per, ent = same_period(a.period, b.period), entity_relation(a, b, regions)
     exact = math.isclose(a.value, b.value, rel_tol=1e-9, abs_tol=1e-9)
     close = exact or intersects(a.interval, b.interval)       # equal, or equal at the precision written
@@ -217,7 +217,7 @@ class Contradictions:
         out = []
         for i, a in enumerate(keep):
             for b in keep[i + 1:]:
-                if a.chunk_id == b.chunk_id or a.kind != b.kind or self._copies(a, b, docs):
+                if a.chunk_id == b.chunk_id or a.kind != b.kind or a.unit != b.unit or self._copies(a, b, docs):
                     continue
                 s = similarity(a, b, idf)
                 joint = (bool(qw) and total > 0 and sum(idf[w] for w in qw & (a.words | b.words)) / total >= float(pc["joint_coverage"])

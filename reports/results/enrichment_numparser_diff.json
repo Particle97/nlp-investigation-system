@@ -1,0 +1,57 @@
+{
+ "before": {
+  "entities_by_label": {
+   "DATE": 10158,
+   "GPE": 10529,
+   "ORG": 7370,
+   "PERCENT": 2701,
+   "QUANTITY": 3201,
+   "PROJECT": 786,
+   "PER": 1612
+  },
+  "quantity_kinds": {
+   "power": 3100,
+   "energy": 101
+  },
+  "relations": {
+   "capacity": 87,
+   "develops": 6,
+   "located_in": 21,
+   "owns": 6
+  }
+ },
+ "after": {
+  "entities_by_label": {
+   "DATE": 10158,
+   "GPE": 10529,
+   "ORG": 7370,
+   "PERCENT": 2701,
+   "QUANTITY": 5044,
+   "PROJECT": 786,
+   "PER": 1612
+  },
+  "quantity_kinds": {
+   "power": 3100,
+   "currency": 576,
+   "count": 276,
+   "area": 30,
+   "energy": 101,
+   "length": 167,
+   "pp": 10,
+   "price": 653,
+   "voltage": 131
+  },
+  "relations": {
+   "capacity": 87,
+   "develops": 6,
+   "located_in": 21,
+   "owns": 6
+  }
+ },
+ "named_entities_lost": {},
+ "named_entities_gained": {},
+ "examples_lost": [],
+ "examples_gained": [],
+ "relations_lost": [],
+ "relations_gained": []
+}

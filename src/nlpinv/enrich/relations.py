@@ -23,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-REL_VERSION = 5  # bump when patterns change (part of the enrichment cache key)
+REL_VERSION = 6  # 6 (T10): only power/energy quantities block adjacency. Bump when patterns change (part of the enrichment cache key)
 
 VERBS = {"own": "owns", "operate": "operates", "run": "operates", "manage": "operates",
          "develop": "develops", "build": "develops", "construct": "develops"}
@@ -133,7 +133,9 @@ def regex_relations(text: str, ents: list[dict], max_gap: int, sents: list[tuple
                 gap = text[a["end"]:b["start"]]
                 if _n_words(gap) > max_gap or _BREAK.search(gap):
                     break
-                if any(e["label"] in _ENT_LABELS | {"QUANTITY"} for e in es[i + 1:j]):
+                if any(e["label"] in _ENT_LABELS or (e["label"] == "QUANTITY" and e.get("kind") in ("power", "energy"))
+                       for e in es[i + 1:j]):   # T10: only power/energy values block (as before the shared parser); a count
+                                                # such as the "2 projects" of "Ocean Wind 1 and 2 projects" does not
                     break  # something else sits between them: not adjacent
                 sent, la, lb = (lo, hi), a["label"], b["label"]
                 if la == "PROJECT" and lb == "GPE" and _LOC.search(gap):
