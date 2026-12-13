@@ -154,7 +154,7 @@ _NUMTOK = re.compile(r"\d[\d.,]*")
 
 def claims(corpus, rows, cfg: dict) -> list[dict]:
     """One record per (sentence, named entity in it): the value nearest to that entity's mention is its focus."""
-    mc = cfg["contradictions"]["pairs"]["mine"]
+    mc = cfg["contradictions"]["claims"]
     stop = {w.lower() for w in cfg["retrieval"]["bm25"]["stopword_list"]}
     out = []
     for i in rows:
@@ -275,7 +275,7 @@ def pick_side(corpus, spec: str, cfg: dict) -> dict:
         raise SystemExit(f"{spec}: no T04 quantity written '{value}' (occurrence {n}) in {cid}")
     q = qs[n - 1]
     s, e = next((s, e) for s, e in sentences(text) if s <= q["start"] < e)
-    a, b = _window(text, s, e, q["start"], q["end"], int(cfg["contradictions"]["pairs"]["mine"]["max_sentence_chars"]))
+    a, b = _window(text, s, e, q["start"], q["end"], int(cfg["contradictions"]["claims"]["max_sentence_chars"]))
     return {"chunk_id": cid, "sentence": re.sub(r"\s+", " ", text[a:b]).strip(), "focus": q["text"], "span": [a, b],
             "focus_span": [q["start"], q["end"]]}
 
