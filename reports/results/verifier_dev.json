@@ -1,0 +1,2301 @@
+{
+ "split": "dev",
+ "n": 61,
+ "label_counts": {
+  "supported": 20,
+  "unsupported": 22,
+  "contradicted": 19
+ },
+ "systems": {
+  "nli_raw_argmax": {
+   "metrics": {
+    "supported": {
+     "precision": 0.8,
+     "recall": 0.4,
+     "f1": 0.5333333333333333
+    },
+    "unsupported": {
+     "precision": 0.6129032258064516,
+     "recall": 0.8636363636363636,
+     "f1": 0.7169811320754716
+    },
+    "contradicted": {
+     "precision": 0.7,
+     "recall": 0.7368421052631579,
+     "f1": 0.717948717948718
+    },
+    "macro_f1": 0.6560877277858409,
+    "accuracy": 0.6721311475409836,
+    "supported_vs_not": {
+     "precision": 0.8,
+     "recall": 0.4,
+     "f1": 0.5333333333333333
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 8,
+     "unsupported": 8,
+     "contradicted": 4
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 19,
+     "contradicted": 2
+    },
+    "contradicted": {
+     "supported": 1,
+     "unsupported": 4,
+     "contradicted": 14
+    }
+   }
+  },
+  "nli_norm_argmax": {
+   "metrics": {
+    "supported": {
+     "precision": 0.7857142857142857,
+     "recall": 0.55,
+     "f1": 0.6470588235294117
+    },
+    "unsupported": {
+     "precision": 0.5882352941176471,
+     "recall": 0.9090909090909091,
+     "f1": 0.7142857142857143
+    },
+    "contradicted": {
+     "precision": 0.8461538461538461,
+     "recall": 0.5789473684210527,
+     "f1": 0.6875
+    },
+    "macro_f1": 0.6829481792717087,
+    "accuracy": 0.6885245901639344,
+    "supported_vs_not": {
+     "precision": 0.7857142857142857,
+     "recall": 0.55,
+     "f1": 0.6470588235294117
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 11,
+     "unsupported": 8,
+     "contradicted": 1
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 20,
+     "contradicted": 1
+    },
+    "contradicted": {
+     "supported": 2,
+     "unsupported": 6,
+     "contradicted": 11
+    }
+   }
+  },
+  "nli_norm_tuned": {
+   "metrics": {
+    "supported": {
+     "precision": 0.8571428571428571,
+     "recall": 0.6,
+     "f1": 0.7058823529411764
+    },
+    "unsupported": {
+     "precision": 0.625,
+     "recall": 0.9090909090909091,
+     "f1": 0.7407407407407406
+    },
+    "contradicted": {
+     "precision": 0.8666666666666667,
+     "recall": 0.6842105263157895,
+     "f1": 0.7647058823529413
+    },
+    "macro_f1": 0.737109658678286,
+    "accuracy": 0.7377049180327869,
+    "supported_vs_not": {
+     "precision": 0.8571428571428571,
+     "recall": 0.6,
+     "f1": 0.7058823529411764
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 12,
+     "unsupported": 7,
+     "contradicted": 1
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 20,
+     "contradicted": 1
+    },
+    "contradicted": {
+     "supported": 1,
+     "unsupported": 5,
+     "contradicted": 13
+    }
+   }
+  },
+  "full": {
+   "metrics": {
+    "supported": {
+     "precision": 0.9230769230769231,
+     "recall": 0.6,
+     "f1": 0.7272727272727274
+    },
+    "unsupported": {
+     "precision": 0.6206896551724138,
+     "recall": 0.8181818181818182,
+     "f1": 0.7058823529411765
+    },
+    "contradicted": {
+     "precision": 0.8421052631578947,
+     "recall": 0.8421052631578947,
+     "f1": 0.8421052631578947
+    },
+    "macro_f1": 0.7584201144572663,
+    "accuracy": 0.7540983606557377,
+    "supported_vs_not": {
+     "precision": 0.9230769230769231,
+     "recall": 0.6,
+     "f1": 0.7272727272727274
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 12,
+     "unsupported": 8,
+     "contradicted": 0
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 18,
+     "contradicted": 3
+    },
+    "contradicted": {
+     "supported": 0,
+     "unsupported": 3,
+     "contradicted": 16
+    }
+   }
+  },
+  "full_minus_numeric": {
+   "metrics": {
+    "supported": {
+     "precision": 0.9166666666666666,
+     "recall": 0.55,
+     "f1": 0.6874999999999999
+    },
+    "unsupported": {
+     "precision": 0.5882352941176471,
+     "recall": 0.9090909090909091,
+     "f1": 0.7142857142857143
+    },
+    "contradicted": {
+     "precision": 0.8666666666666667,
+     "recall": 0.6842105263157895,
+     "f1": 0.7647058823529413
+    },
+    "macro_f1": 0.7221638655462185,
+    "accuracy": 0.7213114754098361,
+    "supported_vs_not": {
+     "precision": 0.9166666666666666,
+     "recall": 0.55,
+     "f1": 0.6874999999999999
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 11,
+     "unsupported": 8,
+     "contradicted": 1
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 20,
+     "contradicted": 1
+    },
+    "contradicted": {
+     "supported": 0,
+     "unsupported": 6,
+     "contradicted": 13
+    }
+   }
+  },
+  "full_minus_grounding": {
+   "metrics": {
+    "supported": {
+     "precision": 0.9285714285714286,
+     "recall": 0.65,
+     "f1": 0.7647058823529412
+    },
+    "unsupported": {
+     "precision": 0.6428571428571429,
+     "recall": 0.8181818181818182,
+     "f1": 0.7200000000000001
+    },
+    "contradicted": {
+     "precision": 0.8421052631578947,
+     "recall": 0.8421052631578947,
+     "f1": 0.8421052631578947
+    },
+    "macro_f1": 0.7756037151702787,
+    "accuracy": 0.7704918032786885,
+    "supported_vs_not": {
+     "precision": 0.9285714285714286,
+     "recall": 0.65,
+     "f1": 0.7647058823529412
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 13,
+     "unsupported": 7,
+     "contradicted": 0
+    },
+    "unsupported": {
+     "supported": 1,
+     "unsupported": 18,
+     "contradicted": 3
+    },
+    "contradicted": {
+     "supported": 0,
+     "unsupported": 3,
+     "contradicted": 16
+    }
+   }
+  },
+  "llm_selfcheck_1.5B": {
+   "metrics": {
+    "supported": {
+     "precision": 0.47619047619047616,
+     "recall": 1.0,
+     "f1": 0.6451612903225806
+    },
+    "unsupported": {
+     "precision": 0.5384615384615384,
+     "recall": 0.3181818181818182,
+     "f1": 0.39999999999999997
+    },
+    "contradicted": {
+     "precision": 1.0,
+     "recall": 0.3157894736842105,
+     "f1": 0.4799999999999999
+    },
+    "macro_f1": 0.5083870967741936,
+    "accuracy": 0.5409836065573771,
+    "supported_vs_not": {
+     "precision": 0.47619047619047616,
+     "recall": 1.0,
+     "f1": 0.6451612903225806
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 20,
+     "unsupported": 0,
+     "contradicted": 0
+    },
+    "unsupported": {
+     "supported": 15,
+     "unsupported": 7,
+     "contradicted": 0
+    },
+    "contradicted": {
+     "supported": 7,
+     "unsupported": 6,
+     "contradicted": 6
+    }
+   }
+  },
+  "llm_selfcheck_0.5B": {
+   "metrics": {
+    "supported": {
+     "precision": 0.35714285714285715,
+     "recall": 1.0,
+     "f1": 0.5263157894736842
+    },
+    "unsupported": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "contradicted": {
+     "precision": 0.8,
+     "recall": 0.21052631578947367,
+     "f1": 0.3333333333333333
+    },
+    "macro_f1": 0.28654970760233917,
+    "accuracy": 0.39344262295081966,
+    "supported_vs_not": {
+     "precision": 0.35714285714285715,
+     "recall": 1.0,
+     "f1": 0.5263157894736842
+    }
+   },
+   "confusion": {
+    "supported": {
+     "supported": 20,
+     "unsupported": 0,
+     "contradicted": 0
+    },
+    "unsupported": {
+     "supported": 21,
+     "unsupported": 0,
+     "contradicted": 1
+    },
+    "contradicted": {
+     "supported": 15,
+     "unsupported": 0,
+     "contradicted": 4
+    }
+   }
+  }
+ },
+ "per_claim": [
+  {
+   "id": "c001",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0015,
+   "contra_norm": 0.001,
+   "entail_raw": 0.0015,
+   "contra_raw": 0.001,
+   "numbers": [
+    {
+     "text": "12 turbines",
+     "kind": "count",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "South Fork Wind"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c002",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.995,
+   "contra_norm": 0.0006,
+   "entail_raw": 0.9954,
+   "contra_raw": 0.0005,
+   "numbers": [
+    {
+     "text": "2 projects",
+     "kind": "count",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c003",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0004,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.0005,
+   "contra_raw": 0.0001,
+   "numbers": [
+    {
+     "text": "3.8 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c004",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.0003,
+   "numbers": [
+    {
+     "text": "59,009 MW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c009",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9986,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.9985,
+   "contra_raw": 0.0002,
+   "numbers": [
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c014",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "contradicted",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0062,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0037,
+   "numbers": [
+    {
+     "text": "12",
+     "kind": "number",
+     "status": "mismatched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c015",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0016,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.004,
+   "numbers": [
+    {
+     "text": "£39.65/MWh",
+     "kind": "price",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c016",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0015,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0018,
+   "numbers": [],
+   "grounding_missing": [
+    "Massachusetts"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c018",
+   "gold": "unsupported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "contradicted",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0231,
+   "contra_norm": 0.0057,
+   "entail_raw": 0.0005,
+   "contra_raw": 0.9953,
+   "numbers": [
+    {
+     "text": "10 GW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2030",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c019",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "contradicted",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0033,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0041,
+   "numbers": [],
+   "grounding_missing": [
+    "Long",
+    "Island"
+   ],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "contradicted"
+   }
+  },
+  {
+   "id": "c021",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.001,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.001,
+   "numbers": [
+    {
+     "text": "114 turbines",
+     "kind": "count",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c022",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.9954,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.9954,
+   "numbers": [
+    {
+     "text": "20 turbines",
+     "kind": "count",
+     "status": "mismatched"
+    }
+   ],
+   "grounding_missing": [
+    "South Fork Wind"
+   ],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c023",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.967,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.9636,
+   "numbers": [
+    {
+     "text": "2 projects",
+     "kind": "count",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "Maryland"
+   ],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c024",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.9969,
+   "entail_raw": 0.0,
+   "contra_raw": 0.9991,
+   "numbers": [
+    {
+     "text": "2.1 GW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c025",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "contradicted",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0009,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.9598,
+   "numbers": [
+    {
+     "text": "79,009 MW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c031",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "contradicted",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.9988,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.9986,
+   "numbers": [],
+   "grounding_missing": [
+    "Norfolk",
+    "Boreas"
+   ],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "contradicted"
+   }
+  },
+  {
+   "id": "c033",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0019,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0021,
+   "numbers": [
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "North",
+    "Sea"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c034",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "contradicted",
+   "entail_norm": 0.0006,
+   "contra_norm": 0.2903,
+   "entail_raw": 0.0003,
+   "contra_raw": 0.887,
+   "numbers": [
+    {
+     "text": "27",
+     "kind": "number",
+     "status": "matched"
+    },
+    {
+     "text": "255 GW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "contradicted"
+   }
+  },
+  {
+   "id": "c035",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0004,
+   "contra_norm": 0.0004,
+   "entail_raw": 0.0004,
+   "contra_raw": 0.0006,
+   "numbers": [
+    {
+     "text": "12%",
+     "kind": "percent",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c036",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0011,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0029,
+   "numbers": [
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "UK"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c037",
+   "gold": "supported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "supported",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.1403,
+   "contra_norm": 0.5585,
+   "entail_raw": 0.141,
+   "contra_raw": 0.7843,
+   "numbers": [
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c038",
+   "gold": "contradicted",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0007,
+   "contra_norm": 0.0018,
+   "entail_raw": 0.0021,
+   "contra_raw": 0.0081,
+   "numbers": [
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c039",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.001,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0014,
+   "numbers": [
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "IRENA"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c040",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.001,
+   "contra_norm": 0.0031,
+   "entail_raw": 0.0014,
+   "contra_raw": 0.0066,
+   "numbers": [
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "unchecked"
+    },
+    {
+     "text": "1.8%",
+     "kind": "percent",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "unchecked"
+    },
+    {
+     "text": "1.9%",
+     "kind": "percent",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "IRENA"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c041",
+   "gold": "contradicted",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0072,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0055,
+   "numbers": [
+    {
+     "text": "1.9%",
+     "kind": "percent",
+     "status": "matched"
+    },
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "IRENA"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c042",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0003,
+   "contra_norm": 0.0003,
+   "entail_raw": 0.0004,
+   "contra_raw": 0.0001,
+   "numbers": [
+    {
+     "text": "182 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2030",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "ENTSO-E",
+    "German"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c043",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0099,
+   "contra_norm": 0.0001,
+   "entail_raw": 0.0077,
+   "contra_raw": 0.0001,
+   "numbers": [
+    {
+     "text": "2030",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "ENTSO-E"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c044",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0005,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.0006,
+   "contra_raw": 0.0006,
+   "numbers": [],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c045",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.013,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0062,
+   "numbers": [
+    {
+     "text": "£9 billion",
+     "kind": "currency",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [
+    "Dogger",
+    "Bank"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c046",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "contradicted",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9237,
+   "contra_norm": 0.0482,
+   "entail_raw": 0.0224,
+   "contra_raw": 0.885,
+   "numbers": [
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "6,326 MW",
+     "kind": "power",
+     "status": "mismatched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c061",
+   "gold": "supported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9978,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.9986,
+   "numbers": [
+    {
+     "text": "1,100 MW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c062",
+   "gold": "supported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9961,
+   "contra_norm": 0.0003,
+   "entail_raw": 0.0041,
+   "contra_raw": 0.9919,
+   "numbers": [
+    {
+     "text": "2,700 MW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c063",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9988,
+   "contra_norm": 0.0003,
+   "entail_raw": 0.9986,
+   "contra_raw": 0.0005,
+   "numbers": [
+    {
+     "text": "£1 billion",
+     "kind": "currency",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c064",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9983,
+   "contra_norm": 0.0002,
+   "entail_raw": 0.9983,
+   "contra_raw": 0.0003,
+   "numbers": [
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "4,448 GW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c065",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9544,
+   "contra_norm": 0.0061,
+   "entail_raw": 0.991,
+   "contra_raw": 0.001,
+   "numbers": [
+    {
+     "text": "113.2 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "79.9 GW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c066",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9936,
+   "contra_norm": 0.0007,
+   "entail_raw": 0.9935,
+   "contra_raw": 0.0008,
+   "numbers": [
+    {
+     "text": "704-MW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c067",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9855,
+   "contra_norm": 0.0065,
+   "entail_raw": 0.9855,
+   "contra_raw": 0.0065,
+   "numbers": [
+    {
+     "text": "56%",
+     "kind": "percent",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c068",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "supported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.3031,
+   "contra_norm": 0.0005,
+   "entail_raw": 0.3031,
+   "contra_raw": 0.0005,
+   "numbers": [
+    {
+     "text": "40 member",
+     "kind": "count",
+     "status": "matched"
+    },
+    {
+     "text": "36 countries",
+     "kind": "count",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "ENTSO-E"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c069",
+   "gold": "supported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9974,
+   "contra_norm": 0.0009,
+   "entail_raw": 0.9974,
+   "contra_raw": 0.0009,
+   "numbers": [
+    {
+     "text": "32,257",
+     "kind": "number",
+     "status": "matched"
+    },
+    {
+     "text": "17,394",
+     "kind": "number",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c070",
+   "gold": "supported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.001,
+   "contra_norm": 0.0047,
+   "entail_raw": 0.0028,
+   "contra_raw": 0.0089,
+   "numbers": [
+    {
+     "text": "2.5 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "3.8 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c071",
+   "gold": "supported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9637,
+   "contra_norm": 0.0152,
+   "entail_raw": 0.01,
+   "contra_raw": 0.9849,
+   "numbers": [
+    {
+     "text": "1.3 GW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c072",
+   "gold": "unsupported",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "supported",
+   "full": "supported",
+   "full_minus_numeric": "supported",
+   "full_minus_grounding": "supported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.9951,
+   "contra_norm": 0.0012,
+   "entail_raw": 0.9951,
+   "contra_raw": 0.0012,
+   "numbers": [
+    {
+     "text": "10.1 MW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c073",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.002,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0035,
+   "numbers": [
+    {
+     "text": "2027",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "RWE",
+    "Norfolk",
+    "Offshore",
+    "Wind",
+    "Zone"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c074",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0008,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0008,
+   "numbers": [],
+   "grounding_missing": [
+    "South Fork Wind",
+    "Siemens",
+    "Gamesa"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c075",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.0012,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.002,
+   "numbers": [
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c076",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.0006,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0007,
+   "numbers": [
+    {
+     "text": "EUR 400 billion",
+     "kind": "currency",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [
+    "ENTSO-E"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c077",
+   "gold": "unsupported",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0003,
+   "contra_norm": 0.9946,
+   "entail_raw": 0.0003,
+   "contra_raw": 0.9931,
+   "numbers": [
+    {
+     "text": "13 MW",
+     "kind": "power",
+     "status": "mismatched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c078",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.0006,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.0003,
+   "numbers": [
+    {
+     "text": "1.9 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c079",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.0029,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.0035,
+   "numbers": [],
+   "grounding_missing": [
+    "Pentland",
+    "Floating",
+    "Offshore",
+    "Wind",
+    "Farm"
+   ],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c080",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0004,
+   "contra_norm": 0.0054,
+   "entail_raw": 0.0004,
+   "contra_raw": 0.0005,
+   "numbers": [
+    {
+     "text": "2,322 MW",
+     "kind": "power",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "Rhode",
+    "Island"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c081",
+   "gold": "unsupported",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0001,
+   "contra_norm": 0.001,
+   "entail_raw": 0.0001,
+   "contra_raw": 0.0014,
+   "numbers": [
+    {
+     "text": "10 new ports",
+     "kind": "count",
+     "status": "absent"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c082",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "contradicted",
+   "entail_norm": 0.001,
+   "contra_norm": 0.9932,
+   "entail_raw": 0.001,
+   "contra_raw": 0.9932,
+   "numbers": [
+    {
+     "text": "October 2022",
+     "kind": "date",
+     "status": "mismatched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "contradicted"
+   }
+  },
+  {
+   "id": "c083",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0366,
+   "contra_norm": 0.9544,
+   "entail_raw": 0.0005,
+   "contra_raw": 0.9976,
+   "numbers": [
+    {
+     "text": "3.7 GW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c084",
+   "gold": "contradicted",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "contradicted",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0002,
+   "contra_norm": 0.003,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.003,
+   "numbers": [
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "mismatched"
+    },
+    {
+     "text": "39.7%",
+     "kind": "percent",
+     "status": "mismatched",
+     "note": "figure dated differently in the evidence"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c085",
+   "gold": "contradicted",
+   "nli_raw_argmax": "supported",
+   "nli_norm_argmax": "supported",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.6322,
+   "contra_norm": 0.3601,
+   "entail_raw": 0.9988,
+   "contra_raw": 0.0003,
+   "numbers": [
+    {
+     "text": "4,448 MW",
+     "kind": "power",
+     "status": "mismatched"
+    },
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c086",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "contradicted",
+   "entail_norm": 0.0048,
+   "contra_norm": 0.9896,
+   "entail_raw": 0.0059,
+   "contra_raw": 0.988,
+   "numbers": [
+    {
+     "text": "924-MW",
+     "kind": "power",
+     "status": "mismatched",
+     "note": "figure dated differently in the evidence"
+    },
+    {
+     "text": "2025",
+     "kind": "date",
+     "status": "mismatched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "contradicted"
+   }
+  },
+  {
+   "id": "c087",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0042,
+   "contra_norm": 0.9769,
+   "entail_raw": 0.0042,
+   "contra_raw": 0.9769,
+   "numbers": [
+    {
+     "text": "40 member",
+     "kind": "count",
+     "status": "matched"
+    },
+    {
+     "text": "40 countries",
+     "kind": "count",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "ENTSO-E"
+   ],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c088",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0003,
+   "contra_norm": 0.9949,
+   "entail_raw": 0.0003,
+   "contra_raw": 0.9949,
+   "numbers": [],
+   "grounding_missing": [
+    "European"
+   ],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c089",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "contradicted",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0007,
+   "contra_norm": 0.9395,
+   "entail_raw": 0.0007,
+   "contra_raw": 0.98,
+   "numbers": [
+    {
+     "text": "4%",
+     "kind": "percent",
+     "status": "matched"
+    },
+    {
+     "text": "2022",
+     "kind": "date",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [
+    "UK"
+   ],
+   "self_check_raw": {
+    "1.5B": "Contradicted",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c090",
+   "gold": "contradicted",
+   "nli_raw_argmax": "contradicted",
+   "nli_norm_argmax": "contradicted",
+   "nli_norm_tuned": "contradicted",
+   "full": "contradicted",
+   "full_minus_numeric": "contradicted",
+   "full_minus_grounding": "contradicted",
+   "llm_selfcheck_1.5B": "supported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0075,
+   "contra_norm": 0.9847,
+   "entail_raw": 0.0462,
+   "contra_raw": 0.9434,
+   "numbers": [
+    {
+     "text": "18.3 GW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2023",
+     "kind": "date",
+     "status": "matched"
+    },
+    {
+     "text": "79%",
+     "kind": "percent",
+     "status": "matched"
+    }
+   ],
+   "grounding_missing": [],
+   "self_check_raw": {
+    "1.5B": "supported",
+    "0.5B": "supported"
+   }
+  },
+  {
+   "id": "c091",
+   "gold": "contradicted",
+   "nli_raw_argmax": "unsupported",
+   "nli_norm_argmax": "unsupported",
+   "nli_norm_tuned": "unsupported",
+   "full": "unsupported",
+   "full_minus_numeric": "unsupported",
+   "full_minus_grounding": "unsupported",
+   "llm_selfcheck_1.5B": "unsupported",
+   "llm_selfcheck_0.5B": "supported",
+   "entail_norm": 0.0003,
+   "contra_norm": 0.017,
+   "entail_raw": 0.0002,
+   "contra_raw": 0.0007,
+   "numbers": [
+    {
+     "text": "2,322 MW",
+     "kind": "power",
+     "status": "matched"
+    },
+    {
+     "text": "2024",
+     "kind": "date",
+     "status": "unchecked"
+    }
+   ],
+   "grounding_missing": [
+    "Rhode",
+    "Island",
+    "US"
+   ],
+   "self_check_raw": {
+    "1.5B": "Unsupported",
+    "0.5B": "supported"
+   }
+  }
+ ],
+ "self_check_seconds_per_claim": {
+  "1.5B": 0.266,
+  "0.5B": 0.136
+ },
+ "tuned_thresholds": {
+  "nli_norm_tuned": {
+   "support": 0.3,
+   "contradict": 0.25,
+   "contradict_numeric": 1.01,
+   "dev_macro_f1": 0.7371
+  },
+  "full": {
+   "support": 0.1,
+   "contradict": 0.6,
+   "contradict_numeric": 0.0,
+   "dev_macro_f1": 0.7584
+  },
+  "full_minus_numeric": {
+   "support": 0.95,
+   "contradict": 0.25,
+   "contradict_numeric": 1.01,
+   "dev_macro_f1": 0.7222
+  },
+  "full_minus_grounding": {
+   "support": 0.1,
+   "contradict": 0.6,
+   "contradict_numeric": 0.0,
+   "dev_macro_f1": 0.7756
+  }
+ }
+}

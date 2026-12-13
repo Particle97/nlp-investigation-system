@@ -414,7 +414,7 @@
     "P06#50",
     "P13#3"
    ],
-   "nli_contradiction_normalised": 0.6764,
+   "nli_contradiction_normalised": 0.8065,
    "nli_contradiction_raw": 0.9973,
    "baseline": "genuine"
   }

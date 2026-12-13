@@ -59,7 +59,10 @@ def fmt_number(v: float) -> str:
 
 
 def base_text(q: dict) -> str:
-    """'1.3 GW' -> '1300 MW', '17%' -> '17%'; the string NLI sees."""
+    """'1.3 GW' -> '1300 MW', '17%' -> '17%'; the string NLI sees. Counts stay as written ('95 contracts'): their base unit is
+    a singular noun, which would only make the sentence ungrammatical."""
+    if q.get("kind") == "count":
+        return q["text"]
     u = base_unit(q)
     return f"{fmt_number(base_number(q))}{u}" if u == "%" else f"{fmt_number(base_number(q))} {u}".strip()
 

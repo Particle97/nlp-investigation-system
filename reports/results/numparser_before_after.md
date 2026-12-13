@@ -41,7 +41,7 @@ compares two figures only if both kind **and** base unit agree (GBP vs USD, turb
 | T04 relations | relations_dev | no change in triples or precision (rel_version 5 → 6 only) | same 120 triples |
 | T05/T06 retrieval | router_vs_baselines_dev | no change (0 differing values) | retrievers do not read QUANTITY spans; graph nodes and triples unchanged |
 | T08 multi-hop | multihop_dev | retrieval, decomposition, fallback and coverage verdicts unchanged; only the read-only evidence tables list more values (691 leaves, all under `evidence_table[*].values`) | tables show the first `multihop.table.max_values` numbers per chunk, now including currency/price/count values |
-| T09 accuracy | contradictions_dev | 5-way accuracy 0.95 → 0.95, every predicted label identical; NLI contradiction (reported, never used to decide) cp18 0.022 → 0.019, cp20 0.807 → 0.676 | T09 feeds NLI sentences with every quantity rewritten in base units; "52 £/MWh" (cp18) and "95 contracts" (cp20) are now rewritten too |
+| T09 accuracy | contradictions_dev | 5-way accuracy 0.95 → 0.95, every predicted label identical; one reported NLI contradiction score (never used to decide) cp18 0.022 → 0.019 | T09 feeds NLI sentences with quantities rewritten in base units; "52 £/MWh" (cp18) is now rewritten too. Counts ("95 contracts") are left as written (T10 change to `normalize.py`; the first run had rewritten them and moved cp20 0.807 → 0.676, now back to 0.807) |
 | T09 ablations, demo | contradictions_ablations, contradictions_demo | no change | — |
 
 T07 (intent, NLI) does not read entities and was not rerun. Doc-type classification (T04) does not read entities either.

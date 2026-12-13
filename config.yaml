@@ -237,11 +237,66 @@ contradictions:               # T09 (exam §4E)
     max_findings: 12
   nli:
     threshold: 0.5            # contradiction probability, either direction. Fixed, never tuned
-verification:
-  support_threshold: 0.5  # tune on eval/dev.jsonl only
-  abstain_below: 0.3
+verification:                 # T10 (exam §4F). Thresholds are TUNED on dev data only or FIXED as stated; never on test.
+  thresholds:                 # claim verdict (reasoning.verify): TUNED on the dev split of eval/verifier_claims.jsonl (61 claims)
+    support: 0.1              # NLI entailment (number-normalised) needed for "supported". TUNED (grid floor 0.1, see grid)
+    contradict: 0.6           # NLI contradiction alone that makes "contradicted". TUNED
+    contradict_numeric: 0.0   # NLI contradiction needed when a number disagrees: 0 = a disagreeing number alone. TUNED
+                              # dev macro-F1 0.758 (reports/results/verifier_dev.json); a fit, not a held-out result
+  ablation_thresholds:        # the same three re-tuned on the dev split for each comparison system (verifier_eval --tune)
+    nli_norm_tuned:       {support: 0.3, contradict: 0.25}                          # dev macro-F1 0.737
+    full_minus_numeric:   {support: 0.95, contradict: 0.25}                         # dev macro-F1 0.722
+    full_minus_grounding: {support: 0.1, contradict: 0.6, contradict_numeric: 0.0}  # dev macro-F1 0.776
+  tuning:                     # grid searched by `python -m nlpinv.eval.verifier_eval --tune` (dev split only)
+    objective: macro_f1       # macro-F1 over supported / unsupported / contradicted; ties -> closest to the 0.5 prior
+    grid: {support: [0.1, 0.95, 0.05], contradict: [0.05, 0.95, 0.05], contradict_numeric: [0.0, 0.95, 0.05]}   # [from, to, step]
+                              # support starts at 0.1, not 0: at 0 entailment leaves the decision (any grounded claim with
+                              # matching numbers passes, no inference is ever flagged). On dev 0.0 beat 0.1 by one claim
+                              # (macro-F1 0.773 vs 0.758), because the short quotes leave out the subject and NLI says neutral
+  premise_sentences: 3        # FIXED: sentences of a cited chunk used as the NLI premise (most related to the claim)
+  premise_min_word_share: 0.25     # FIXED: a "sentence" with under 25% lowercase words is a table row, chart axis, reference
+                                   # or contents line (20% of PDF/HTML sentences in a 300-chunk sample), never an NLI premise:
+                                   # NLI reads "Empire Wind 2024 ... Edison Chouest Offshore, Equinor/BP" as "developed by
+                                   # Edison Chouest". A claim from a table chunk can at best be an inference (figures match).
+                                   # Reference-list entries (URL, or a sentence opening with a quote) are skipped too.
+  self_check:                 # baseline: the LLM asked whether the claim is supported (not used by the system)
+    max_new_tokens: 6
+  bootstrap: {n: 2000, seed: 13}   # 95% percentile intervals over claims (test report) / queries
+  policy:
+    inferences: true          # unsupported but fully grounded claims go to Answer.inferences (flagged), not dropped
+    repair_citations: true    # a claim failing against its cited chunk is re-checked against the other chunks shown to the
+                              # model; the citation is corrected if one supports it (the small LLMs often cite the wrong [n])
+  coverage:                   # does the answer cover the question? -> missing_information, retry, abstain
+    threshold: 0.85           # abstain below this aspect coverage after one retry. TUNED on eval/dev.jsonl (42 queries, 18
+                              # unanswerable) by balanced accuracy of abstention with the 1.5B LLM: 0.77, false-abstention
+                              # 0.46 (reports/results/generation_dev.md). The curve is flat (0.73-0.77 for 0.1-1.0)
+    grid: [0.0, 1.0, 0.05]
+    rare_term_max_df: 0.02    # FIXED prior: a question word in at most 2% of the text chunks is a key term the answer must contain
+    term_pos: [NOUN, ADJ]     # FIXED: only nouns/adjectives can be key terms (spaCy POS of the question); verbs never
+    answer_types:             # FIXED cue lists: the kind of value the question asks for -> number kinds that answer it
+      currency: {cues: [cost, costs, price, prices, paid, pay, budget, revenue, impairment, invested, investment, spent, sold for,
+                        strike price, worth], kinds: [currency, price]}
+      length:   {cues: [how long, length, how deep, depth, distance, how far, diameter, height], kinds: [length]}
+      share:    {cues: [what share, what percentage, what proportion, what percent], kinds: [percent, pp]}
+      date:     {cues: [when, what year, which year, what date], kinds: [date]}
+      name:     {cues: [who, which company, which developer, which port, which firm, which organisation, which organization,
+                        which country], kinds: [name]}
+      count:    {cues: [how many], kinds: [count, number]}
+      amount:   {cues: [how much, how large, how big, by how much, what capacity, what is the capacity, what was the capacity,
+                        capacity of], kinds: [power, energy, currency, price, percent, pp, count, number, length, area]}
+    ignore_names: [what, how, which, who, whom, when, where, why, did, does, do, is, was, were, are, according, has, have,
+                   in, by, from, the, a, an]
+    ignore_terms: [rise, rose, risen, fall, fell, fallen, increase, increased, decrease, decreased, grow, grew, grown, change,
+                   changed, compare, compared, comparison, differ, difference, much, many, more, less, larger, smaller, higher,
+                   lower, largest, biggest, smallest, mention, mentioned, say, says, said, state, stated, report, reports,
+                   reported, according, give, given, list, name, named, describe, described, between]
+                              # FIXED: question phrasing, never a key term of the answer (the rare-term check skips them)
+  retry:
+    k: 8                      # FIXED: new chunks fetched for the missing aspects in the one extra retrieval round
+    rounds: 1
 generation:
-  max_context_tokens: 2048
+  max_context_tokens: 2048    # evidence budget in LLM tokens (exam §G varies it in T11)
+  per_chunk_tokens: 300
   max_new_tokens: 256
 enrich:                       # T04. Rule/prompt changes here change the enrichment cache keys.
   enabled: true
