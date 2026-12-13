@@ -162,6 +162,81 @@ multihop:                     # T08. Hop 0 = the whole question (single-shot rou
   table:                      # evidence table, built after merging, read-only
     chunks_per_hop: 2         # top chunks of each sub-question shown (covering chunks first)
     max_values: 6             # numbers listed per chunk
+terminology:                  # T09 helper only: unknown terms still work through units, numbers and NLI
+  synonyms:                   # one group per concept, first entry = canonical form. Matched case-insensitively, longest first
+    - [Contracts for Difference Allocation Round 4, CfD Allocation Round 4, CfD AR 4, CfD AR4, Allocation Round 4, AR 4, AR4]
+    - [Contracts for Difference Allocation Round 5, CfD Allocation Round 5, CfD AR 5, CfD AR5, Allocation Round 5, AR 5, AR5]
+    - [Contracts for Difference Allocation Round 6, CfD Allocation Round 6, CfD AR 6, CfD AR6, Allocation Round 6, AR 6, AR6]
+    - [European Union, EU-27, EU27, EU 27, EU+27]
+    - [United Kingdom, U.K., UK, Great Britain]
+    - [offshore wind farm, OWF, offshore wind park, offshore wind plant]
+    - [wind farm, wind park, wind plant]
+    - [electricity generation, power generation, electricity production, power production]
+contradictions:               # T09 (exam §4E)
+  pairs:                      # labelled claim pairs for the T09 accuracy report (eval.conflict_pairs). Dev documents only
+    file: data/labels/conflict_pairs_dev.jsonl
+    verifier_claims: eval/verifier_claims.jsonl   # source docs = the docs cited by `source_split` (that file is split by document)
+    source_split: dev
+    test_queries: eval/test.jsonl   # read in-process by the leakage check only: output is counts and pair ids, never text
+    mine:                     # classifier-free candidate pool: same quantity kind + a shared named entity + shared words
+      min_shared_words: 3     # content words both sentences share (bm25 tokenizer, stopwords removed, numbers dropped)
+      per_entity: 4           # best pairs kept per shared entity
+      same_measure_jaccard: 0.45  # second route: cross-document sentences this similar in wording, whatever their entities
+      per_measure: 60         # best pairs kept from that route
+  claims:                     # atomic claims: one per T04 QUANTITY / PERCENT in a sentence (reasoning.normalize)
+    max_quantities: 8         # sentences with more values (chart / table residue) give no claims
+    max_number_ratio: 0.3     # ...nor do sentences whose tokens are more than 30% bare numbers
+    max_sentence_chars: 360   # a longer sentence (table run) is cut to a window of this size around the value
+    label_first_min_values: 3 # a long (windowed) sentence with this many values reads like "label value label value": a value's label is the words before it
+    label_chars: 80           # ...at most this many characters of them
+  numbers:                    # a written value stands for an interval: +-half a unit of its last written digit
+    rel_tol: 0.0              # extra relative slack on top of that (0 = none)
+    approx_rel: 0.05          # "around / about / roughly X": +-5% of X
+    bounds:                   # word before the value -> the value is a one-sided bound
+      lower: [over, more than, above, at least, exceeding, in excess of, upwards of]
+      upper: [almost, nearly, just under, just below, under, below, less than, up to, at most, no more than]
+      approx: [around, about, approximately, roughly, circa, close to]
+    genuine_max_ratio: 10     # figures further apart than this (and not a unit slip) are different quantities, not a conflict
+    slip_factors: [1000, 1000000]   # same written number, base values this far apart: note a probable unit slip
+  claim_period:               # how a claim's own sentence is dated (ingest.dates optional rules, ON here, OFF for chunk.period)
+    point_anchors: [mid, end, early, late, H1, H2]   # "mid-2023": a hyphenated year is a year
+    anchor_months: {mid: 6, "end of": 12, end: 12, "start of": 1, "beginning of": 1, early: 3, late: 10, H1: 6, H2: 12,
+                    Q1: 3, Q2: 6, Q3: 9, Q4: 12}   # a point inside the year; a plain year counts as the year's end (12)
+    status_cues: [by]         # "by mid-2023" in a document dated after that year is a status, not a target
+    start_cues: [since]       # "in operation since August 2022" is a start point, not the period of the figure
+    months: [january, february, march, april, may, june, july, august, september, october, november, december,
+             jan, feb, mar, apr, jun, jul, aug, sep, sept, oct, nov, dec]
+    ignore_after: [prices, price, "price base", "real terms", dollars, euros, USD, EUR, value, values, level, levels]
+                              # "(2012 prices)", "its 2023 value", "1990 levels": a price or comparison base, not the period
+    deictic: ['\btoday\b', '\bcurrently\b', '\bat present\b', '\b(?:is|are|was|were|has|have)\s+now\b', '\bnow\s+(?:has|have|is|are)\b', '\bas of now\b']
+                              # no year in the sentence but present tense: it speaks as of the document date
+    relative_years: {'\blast year\b': -1, '\bprevious year\b': -1, '\bthis year\b': 0, '\bcurrent year\b': 0}
+                              # "last year" = the document's year + offset (nothing else dates the clause)
+    use_chunk_period: false   # fallback to chunk.period when nothing else dates the claim (off: it is one year per ~256 tokens)
+  regions:                    # container -> members (T04 canonical names): "EU" inside "Europe" differs in scope, not entity
+    Europe: [European Union, United Kingdom, Germany, France, Spain, Italy, Netherlands, Sweden, Denmark, Poland, Norway, Turkey,
+             Belgium, Ireland, Portugal, Greece, Finland, Austria, Romania, Switzerland]
+    European Union: [Germany, France, Spain, Italy, Netherlands, Sweden, Denmark, Poland, Belgium, Ireland, Portugal, Greece,
+                     Finland, Austria, Romania]
+    World: [Europe, Asia, Africa, North America, South America, Oceania, Middle East, European Union, United Kingdom, United States,
+            China, India]
+  scope_groups:               # qualifier words that change what a figure measures ("word*" = prefix). A group in which one claim names
+                              # a word the other lacks, or the two name different words, is a scope difference
+    segment: [onshore, offshore, floating, bottom-fixed]
+    accounting: [gross, net]
+    stage: [install*, order*, award*, decommission*, repower*, auction*, permit*]
+    basis: [expect*, forecast*, project*, outlook, need*, require*, target*]
+    increment: [new, newly, added, additions, additional]   # new capacity vs the total
+  scope_one_sided: [segment, accounting, increment]   # for these groups naming a word the other claim lacks is a difference (a part vs the whole)
+  scope_window_chars: 100     # a qualifier counts for the value nearest to it, if within this many characters
+  pairing:                    # which claims are compared (question-guided)
+    min_relevance: 0.2        # idf-weighted share of the question's words (those found in any claim) that the claim's sentence holds
+    min_similarity: 0.3       # idf-weighted Jaccard of the two sentences' content words
+    joint_coverage: 0.6       # ...or, if both are relevant and not about different subjects, the two together hold this share of the question's words
+    per_chunk: 6              # most question-relevant claims kept per chunk
+    max_findings: 12
+  nli:
+    threshold: 0.5            # contradiction probability, either direction. Fixed, never tuned
 verification:
   support_threshold: 0.5  # tune on eval/dev.jsonl only
   abstain_below: 0.3

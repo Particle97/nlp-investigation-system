@@ -76,44 +76,114 @@ def _comparison_before(text: str, start: int, rules: dict) -> bool:
     return re.search(rf"(?<![A-Za-z])(?:{_phrase_re(words)})\s+$", text[max(0, start - 40):start], re.I) is not None
 
 
-def _has_cue(text: str, start: int, end: int, rules: dict) -> bool:
+def _cue(text: str, start: int, end: int, rules: dict) -> tuple | None:
     """Target/forecast cue before the year ('by 2030', 'expected in 2025', 'target for the end of 2030') with only
-    `cue_fillers` in between, or after it ('2030 targets', '2030 climate and energy targets') within `cue_after_window`
-    words. Neither direction crosses clause punctuation."""
+    `cue_fillers` in between -> ("before", cue words), or after it ('2030 targets', '2030 climate and energy targets')
+    within `cue_after_window` words -> ("after", ()). Neither direction crosses clause punctuation. None if no cue."""
     before = _CLAUSE_END.split(text[max(0, start - 120):start])[-1].lower()
     words = _WORD.findall(before)
     cues_b = [tuple(c.lower().split()) for c in rules["cue_before"]]
     fillers = {w.lower() for w in rules["cue_fillers"]}
     i = len(words)
     while True:
-        if any(n <= i and tuple(words[i - n:i]) == c for c in cues_b for n in [len(c)]):
-            return True
+        for c in cues_b:
+            if len(c) <= i and tuple(words[i - len(c):i]) == c:
+                return ("before", c)
         if i == 0 or words[i - 1] not in fillers:
             break
         i -= 1
     after = _CLAUSE_END.split(text[end:end + 120])[0].lower()
     window = _WORD.findall(after)[: int(rules["cue_after_window"]) + 1]
-    return bool(set(window) & {w.lower() for w in rules["cue_after"]})
+    return ("after", ()) if set(window) & {w.lower() for w in rules["cue_after"]} else None
 
 
-def _keep(text: str, start: int, end: int, ranges, rules: dict | None) -> bool:
+def _has_cue(text: str, start: int, end: int, rules: dict) -> bool:
+    return _cue(text, start, end, rules) is not None
+
+
+# Optional rules (config contradictions.claim_period; all off unless a caller passes `options`, so chunk periods and the
+# router read years exactly as before). They exist because a claim's own sentence is read, not a ~256-token chunk:
+#   point_anchors   "mid-2023", "H1-2023": a year glued to an anchor word by a hyphen is a year too
+#   status_cues     "by mid-2023" in a document dated after that year is a status ("as of"), not a target
+#   start_cues      "since August 2022" is a start point, not the period of the figure
+#   ignore_after    "(2012 prices)": a price base, not a period
+def _before_words(text: str, start: int) -> list[str]:
+    return _WORD.findall(_CLAUSE_END.split(text[max(0, start - 60):start])[-1].lower())
+
+
+def _start_point(text: str, start: int, rules: dict, options: dict) -> bool:
+    cues = {c.lower() for c in options.get("start_cues", [])}
+    if not cues:
+        return False
+    skip = {w.lower() for w in options.get("months", [])} | {w.lower() for w in rules["cue_fillers"]}
+    words = _before_words(text, start)
+    while words and words[-1] in skip:
+        words.pop()
+    return bool(words) and words[-1] in cues
+
+
+def _non_period_after(text: str, end: int, options: dict) -> bool:
+    words = options.get("ignore_after", [])
+    return bool(words) and re.match(rf"\s*(?:{_phrase_re(words)})\b", text[end:end + 30], re.I) is not None
+
+
+def _status(cue: tuple, year: int, options: dict, doc_year: int | None) -> bool:
+    """A "before" cue listed in `status_cues` and a year earlier than the document's own year: a past status."""
+    return (doc_year is not None and cue[0] == "before" and " ".join(cue[1]) in {c.lower() for c in options.get("status_cues", [])}
+            and year < doc_year)
+
+
+def _keep(text: str, start: int, end: int, ranges, rules: dict | None, options: dict | None = None,
+          doc_year: int | None = None) -> bool:
     if rules is None:
         return True
     if any(a <= start < b for a, b in ranges):
         return False
-    return not (_comparison_before(text, start, rules) or _has_cue(text, start, end, rules))
+    if options and (_start_point(text, start, rules, options) or _non_period_after(text, end, options)):
+        return False
+    if _comparison_before(text, start, rules):
+        return False
+    cue = _cue(text, start, end, rules)
+    return cue is None or bool(options and _status(cue, int(text[start:end]), options, doc_year))
 
 
 def _ignored_spans(text: str, rules: dict | None) -> list[tuple[int, int]]:
     return _range_spans(text, rules) + _citation_spans(text, rules) if rules else []
 
 
-def period_years(text: str, rules: dict | None, pattern: re.Pattern = _YEAR) -> list[str]:
-    """Years (group 1 of `pattern`) that count as a period under `rules`, in text order. Years in ranges, target/forecast
-    phrases, citations and after a comparison phrase are left out; with rules=None every year is kept. Shared by chunk
-    periods (extract_period) and the router's question years, so documents and questions read years the same way."""
+def _anchor_year(options: dict) -> re.Pattern:
+    lead = "".join(f"|(?<={re.escape(w)}-)" for w in options.get("point_anchors", []))
+    return re.compile(rf"(?:(?<![\d.,-]){lead})(19[9]\d|20[0-3]\d)(?![\d]|,\d|\.\d)", re.I)
+
+
+def period_year_spans(text: str, rules: dict | None, pattern: re.Pattern = _YEAR, options: dict | None = None,
+                      doc_date: str | None = None) -> list[tuple[int, int, str]]:
+    """(start, end, year) of the years that count as a period under `rules`, in text order. Years in ranges,
+    target/forecast phrases, citations and after a comparison phrase are left out; with rules=None every year is kept.
+    `options` / `doc_date` switch on the optional rules above (default: off). Shared by chunk periods (extract_period),
+    the router's question years and T09's claim periods."""
+    if options and options.get("point_anchors"):
+        pattern = _anchor_year(options)
     spans = _ignored_spans(text, rules)
-    return [m.group(1) for m in pattern.finditer(text) if _keep(text, m.start(1), m.end(1), spans, rules)]
+    dy = int(doc_date[:4]) if doc_date and re.match(r"\d{4}", doc_date) else None
+    return [(m.start(1), m.end(1), m.group(1)) for m in pattern.finditer(text)
+            if _keep(text, m.start(1), m.end(1), spans, rules, options, dy)]
+
+
+def period_years(text: str, rules: dict | None, pattern: re.Pattern = _YEAR, options: dict | None = None,
+                 doc_date: str | None = None) -> list[str]:
+    """The years of `period_year_spans`, in text order."""
+    return [y for _, _, y in period_year_spans(text, rules, pattern, options, doc_date)]
+
+
+def period_ranges(text: str, rules: dict | None) -> list[tuple[int, int, int, int]]:
+    """(start, end, first year, last year) of the year ranges in `text` ('2023-2027', '2023-27', 'between 2023 and 2027')."""
+    out = []
+    for a, b in sorted(_range_spans(text, rules)) if rules else []:
+        nums = re.findall(r"\d+", text[a:b])
+        y1, y2 = int(nums[0]), nums[-1]
+        out.append((a, b, y1, int(y2) if len(y2) == 4 else int(str(y1)[:2] + y2)))
+    return out
 
 
 def extract_period(text: str, rules: dict | None = None) -> str | None:

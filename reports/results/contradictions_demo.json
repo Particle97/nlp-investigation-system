@@ -1,0 +1,925 @@
+{
+ "queries": [
+  {
+   "id": "d012",
+   "type": "multihop",
+   "question": "Did Europe's new wind installations rise or fall from 2022 to 2023, and by how much?",
+   "dev_note": "Derived (19-18.3); figures are rounded in the sources.",
+   "gold": {
+    "chunks": [
+     "H06#1",
+     "H07#1",
+     "P06#5"
+    ],
+    "n_claims": 21,
+    "n_pairs": 24,
+    "note": null,
+    "uncertainty": [
+     "H06#1 vs H07#1: a period was read from a document date (present-tense sentence)",
+     "H06#1 vs H07#1: a period was read from a document date (present-tense sentence)",
+     "H06#1 vs H07#1: a period was read from a document date (present-tense sentence)"
+    ],
+    "findings": [
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 (relative to the document date 2023-02-28) vs 2023 (relative to the document date 2024-02-28)",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9956,
+       "entailment": 0.0021
+      },
+      "values": [
+       "87%",
+       "79%"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2022 (relative to the document date 2023-02-28)",
+       "2023 (relative to the document date 2024-02-28)"
+      ],
+      "sentences": [
+       "87% of the new wind installations in Europe last year were onshore wind.",
+       "79% of the new wind capacity built in Europe last year was onshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9602,
+       "entailment": 0.0007
+      },
+      "values": [
+       "19 GW",
+       "18.3 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022.",
+       "Europe installed 18.3 GW of new wind power capacity in 2023."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2023-2027 vs 2024-2030",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.8485,
+       "entailment": 0.0006
+      },
+      "values": [
+       "129 GW",
+       "260 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2023-2027",
+       "2024-2030"
+      ],
+      "sentences": [
+       "We expect Europe to install 129 GW of new wind farms over the period 2023-2027, and the EU-27 to install 98 GW of that.",
+       "We expect Europe to install 260 GW of new wind power capacity over 2024-2030."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: as of the document date (2023-02-28) vs 2024-2030",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0348,
+       "entailment": 0.0003
+      },
+      "values": [
+       "255 GW",
+       "260 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "as of the document date (2023-02-28)",
+       "2024-2030"
+      ],
+      "sentences": [
+       "Europe now has 255 GW of wind capacity.",
+       "We expect Europe to install 260 GW of new wind power capacity over 2024-2030."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023 (relative to the document date 2024-02-28)",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0037,
+       "entailment": 0.0006
+      },
+      "values": [
+       "16 GW",
+       "3.8 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2022",
+       "2023 (relative to the document date 2024-02-28)"
+      ],
+      "sentences": [
+       "Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022.",
+       "The volume of new offshore installations is growing – last year it was a record 3.8 GW in Europe."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - segment: offshore vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.012,
+       "entailment": 0.0006
+      },
+      "values": [
+       "3.8 GW",
+       "18.3 GW"
+      ],
+      "citations": [
+       "H07#1",
+       "P06#5"
+      ],
+      "periods": [
+       "2023 (relative to the document date 2024-02-28)",
+       "2023"
+      ],
+      "sentences": [
+       "The volume of new offshore installations is growing – last year it was a record 3.8 GW in Europe.",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary Europe installed 18.3 GW of new wind power capacity in 2023."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "one subject is nested in the other: europe / european union",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0015,
+       "entailment": 0.0002
+      },
+      "values": [
+       "98 GW",
+       "30 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2023-2027",
+       null
+      ],
+      "sentences": [
+       "We expect Europe to install 129 GW of new wind farms over the period 2023-2027, and the EU-27 to install 98 GW of that.",
+       "We therefore expect the EU to fall around 30 GW short of its 425 GW ambition needed to meet the 42.5% renewable energy target."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - increment: new vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0091,
+       "entailment": 0.0004
+      },
+      "values": [
+       "16 GW",
+       "30 GW"
+      ],
+      "citations": [
+       "H06#1",
+       "H07#1"
+      ],
+      "periods": [
+       "2022",
+       null
+      ],
+      "sentences": [
+       "Europe installed 19 GW (16 GW in the EU-27) of new wind capacity in 2022.",
+       "We therefore expect the EU to fall around 30 GW short of its 425 GW ambition needed to meet the 42.5% renewable energy target."
+      ]
+     }
+    ]
+   },
+   "end_to_end": {
+    "chunks": [
+     "H06#2",
+     "P06#75",
+     "P05#19",
+     "P06#9",
+     "P05#6",
+     "P05#16",
+     "P06#19",
+     "P05#0"
+    ],
+    "n_claims": 53,
+    "n_pairs": 308,
+    "note": null,
+    "uncertainty": [
+     "P06#9 vs P05#6: a period is not stated in both sentences and the documents are dated 2024-02-28 and 2023-02-28: a period difference is not excluded"
+    ],
+    "findings": [
+     {
+      "kind": "genuine",
+      "reason": "same subject, period and scope, but the values disagree beyond their written precision",
+      "note": null,
+      "caveats": [
+       "a period is not stated in both sentences and the documents are dated 2024-02-28 and 2023-02-28: a period difference is not excluded"
+      ],
+      "nli": {
+       "contradiction": 0.9952,
+       "entailment": 0.0009
+      },
+      "values": [
+       "79%",
+       "87%"
+      ],
+      "citations": [
+       "P06#9",
+       "P05#6"
+      ],
+      "periods": [
+       null,
+       null
+      ],
+      "sentences": [
+       "Onshore wind made up 79% of new installations for a total of 14.5 GW. • A record 16.2 GW of new capacity was installed in the EU-27.",
+       "16.1 GW of the new installations were in the EU-27. • Onshore wind made up 87% of the new installations with 16.7 GW."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.8853,
+       "entailment": 0.0157
+      },
+      "values": [
+       "19.1 GW",
+       "18.3 GW"
+      ],
+      "citations": [
+       "P05#16",
+       "P06#19"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Wind Power in 2022 1.1 Overview New wind installations in Europe totalled 19.1 GW in 2022, with 16.7 GW of wind capacity installed onshore and 2.5 GW offshore.",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Wind Power in 2023 1.1 Overview New wind installations in Europe totalled 18.3 GW in 2023, with 14.5 GW of wind capacity installed onshore and 3.8 GW offshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2023 vs 2022",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.974,
+       "entailment": 0.0022
+      },
+      "values": [
+       "18.3 GW",
+       "19.1 GW"
+      ],
+      "citations": [
+       "P06#9",
+       "P05#6"
+      ],
+      "periods": [
+       "2023",
+       "2022"
+      ],
+      "sentences": [
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+       "Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Executive Summary 2022 Annual figures • Europe installed 19.1 GW of new wind power capacity in 2022 (gross installations)."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.892,
+       "entailment": 0.0103
+      },
+      "values": [
+       "19.1 GW",
+       "18.3 GW"
+      ],
+      "citations": [
+       "P05#6",
+       "P06#19"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Executive Summary 2022 Annual figures • Europe installed 19.1 GW of new wind power capacity in 2022 (gross installations).",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Wind Power in 2023 1.1 Overview New wind installations in Europe totalled 18.3 GW in 2023, with 14.5 GW of wind capacity installed onshore and 3.8 GW offshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2023 vs 2022",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9775,
+       "entailment": 0.0035
+      },
+      "values": [
+       "18.3 GW",
+       "19.1 GW"
+      ],
+      "citations": [
+       "P06#9",
+       "P05#16"
+      ],
+      "periods": [
+       "2023",
+       "2022"
+      ],
+      "sentences": [
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+       "Wind energy in Europe - 2022 Statistics and the outlook for 2023-2027 I WindEurope Wind Power in 2022 1.1 Overview New wind installations in Europe totalled 19.1 GW in 2022, with 16.7 GW of wind capacity installed onshore and 2.5 GW offshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0738,
+       "entailment": 0.0026
+      },
+      "values": [
+       "2.5 GW",
+       "3.8 GW"
+      ],
+      "citations": [
+       "P05#6",
+       "P06#19"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "In the EU-27 onshore represented 92%. • New offshore wind installations in Europe were 2.5 GW. • Europe’s wind farms generated 487 TWh of electricity in 2022.",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Wind Power in 2023 1.1 Overview New wind installations in Europe totalled 18.3 GW in 2023, with 14.5 GW of wind capacity installed onshore and 3.8 GW offshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.2887,
+       "entailment": 0.0018
+      },
+      "values": [
+       "19.1 GW",
+       "18.3 GW"
+      ],
+      "citations": [
+       "H06#2",
+       "P06#19"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "In 2022 new wind installations in Europe amounted to 19.1 GW (16.7 GW onshore and 2.5 GW offshore).",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Wind Power in 2023 1.1 Overview New wind installations in Europe totalled 18.3 GW in 2023, with 14.5 GW of wind capacity installed onshore and 3.8 GW offshore."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2023 vs 2022",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0343,
+       "entailment": 0.0006
+      },
+      "values": [
+       "18.3 GW",
+       "2.5 GW"
+      ],
+      "citations": [
+       "P06#9",
+       "P05#6"
+      ],
+      "periods": [
+       "2023",
+       "2022"
+      ],
+      "sentences": [
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Executive Summary 2023 Annual figures • Europe installed 18.3 GW of new wind capacity in 2023 (gross installations).",
+       "In the EU-27 onshore represented 92%. • New offshore wind installations in Europe were 2.5 GW. • Europe’s wind farms generated 487 TWh of electricity in 2022."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2021",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.003,
+       "entailment": 0.0003
+      },
+      "values": [
+       "92%",
+       "12%"
+      ],
+      "citations": [
+       "P05#6",
+       "P05#16"
+      ],
+      "periods": [
+       "2022",
+       "2021"
+      ],
+      "sentences": [
+       "In the EU-27 onshore represented 92%. • New offshore wind installations in Europe were 2.5 GW. • Europe’s wind farms generated 487 TWh of electricity in 2022.",
+       "However, installations fell short of our realistic expectations scenario from 2021 by 12% and were well below the rates requited to meet Europe’s climate and energy goals."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2021 vs 2022",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.003,
+       "entailment": 0.0003
+      },
+      "values": [
+       "12%",
+       "92%"
+      ],
+      "citations": [
+       "H06#2",
+       "P05#6"
+      ],
+      "periods": [
+       "2021",
+       "2022"
+      ],
+      "sentences": [
+       "However, installations fell short of our realistic expectations scenario from 2021 by 12% and were well below the rates requited to meet Europe’s climate and environment goals.",
+       "In the EU-27 onshore represented 92%. • New offshore wind installations in Europe were 2.5 GW. • Europe’s wind farms generated 487 TWh of electricity in 2022."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2023 vs 2022",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0092,
+       "entailment": 0.0006
+      },
+      "values": [
+       "18.3 GW",
+       "2.5 GW"
+      ],
+      "citations": [
+       "P06#75",
+       "P05#6"
+      ],
+      "periods": [
+       "2023",
+       "2022"
+      ],
+      "sentences": [
+       "In Europe, we expect 21 GW of new capacity installations in 2024, up from 18.3 GW in 2023.",
+       "In the EU-27 onshore represented 92%. • New offshore wind installations in Europe were 2.5 GW. • Europe’s wind farms generated 487 TWh of electricity in 2022."
+      ]
+     },
+     {
+      "kind": "period",
+      "reason": "periods differ: 2022 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0215,
+       "entailment": 0.0005
+      },
+      "values": [
+       "2.7 GW",
+       "3.8 GW"
+      ],
+      "citations": [
+       "P05#19",
+       "P06#19"
+      ],
+      "periods": [
+       "2022",
+       "2023"
+      ],
+      "sentences": [
+       "1.2 Installations Germany installed the most new wind power capacity in 2022 with 2.7 GW.",
+       "Wind energy in Europe - 2023 Statistics and the outlook for 2024-2030 I WindEurope Wind Power in 2023 1.1 Overview New wind installations in Europe totalled 18.3 GW in 2023, with 14.5 GW of wind capacity installed onshore and 3.8 GW offshore."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "d014",
+   "type": "conflict",
+   "question": "How much offshore wind capacity was located in UK waters in 2023?",
+   "dev_note": "Date-difference case (end-2023 vs mid-2023); must not be flagged as a genuine contradiction.",
+   "gold": {
+    "chunks": [
+     "P11#38",
+     "P13#1"
+    ],
+    "n_claims": 16,
+    "n_pairs": 9,
+    "note": null,
+    "uncertainty": [],
+    "findings": [
+     {
+      "kind": "period",
+      "reason": "periods differ: mid-2023 vs 2023",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0143,
+       "entailment": 0.0004
+      },
+      "values": [
+       "14 GW",
+       "14.7 GW"
+      ],
+      "citations": [
+       "P11#38",
+       "P13#1"
+      ],
+      "periods": [
+       "mid-2023",
+       "2023"
+      ],
+      "sentences": [
+       "Since then, the installed capacity has ramped up to roughly 32 GW by mid-2023 in Europe, of which 14 GW are located in the UK waters.",
+       "Total (net) installed wind power capacity 30.1 GW Total offshore capacity 14.7 GW New wind power capacity installed 1.4GW Decommissioned capacity (in 2023) GW Total electrical energy output from wind 82 TWh Wind-generated electricity as percent of national electricity demand 28.7% Average national capacity factor 32.1% Target 50 GW of OSW by 2030 National"
+      ]
+     }
+    ]
+   },
+   "end_to_end": {
+    "chunks": [
+     "P05#78",
+     "P06#25",
+     "P02#141",
+     "P01#209",
+     "P05#80",
+     "P10#474",
+     "P05#79",
+     "P13#17"
+    ],
+    "n_claims": 22,
+    "n_pairs": 22,
+    "note": null,
+    "uncertainty": [],
+    "findings": [
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - increment: additions vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.041,
+       "entailment": 0.0002
+      },
+      "values": [
+       "78%",
+       "74%"
+      ],
+      "citations": [
+       "P05#78",
+       "P05#79"
+      ],
+      "periods": [
+       null,
+       null
+      ],
+      "sentences": [
+       "capacity additions are expected over the next five years, with onshore wind accounting for 78%.",
+       "Total capacity additions across Europe over the next five years are expected to come to 129 GW, 95 GW (74%) from onshore wind and 34 GW of new capacity installed offshore."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - segment: - vs onshore",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0031,
+       "entailment": 0.0002
+      },
+      "values": [
+       "80%",
+       "74%"
+      ],
+      "citations": [
+       "P02#141",
+       "P05#79"
+      ],
+      "periods": [
+       null,
+       null
+      ],
+      "sentences": [
+       "More than 65% of the total offshore wind resource in the United States occurs over deeper waters; in Europe, that number is 80% (Lopez et al.",
+       "Total capacity additions across Europe over the next five years are expected to come to 129 GW, 95 GW (74%) from onshore wind and 34 GW of new capacity installed offshore."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - increment: additions vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9829,
+       "entailment": 0.0025
+      },
+      "values": [
+       "21 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P05#78",
+       "P13#17"
+      ],
+      "periods": [
+       null,
+       "2023"
+      ],
+      "sentences": [
+       "Offshore wind capacity additions should total 21 GW.",
+       "Download from: RWE acquires 4.2-gigawatt UK offshore wind development portfolio from Vattenfall [8] UK Government (2023) Contracts for Difference (CfD) Allocation Round 6: core parameters."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - increment: additions vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9948,
+       "entailment": 0.0001
+      },
+      "values": [
+       "21 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P05#78",
+       "P13#17"
+      ],
+      "periods": [
+       null,
+       "2023"
+      ],
+      "sentences": [
+       "Offshore wind capacity additions should total 21 GW.",
+       "Download from: Norfolk Boreas: Work on offshore wind farm stops over soaring costs - BBC News [7] RWE (2023) RWE acquires 4.2-gigawatt UK offshore wind development potential portfolio from Vattenfall."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "one subject is nested in the other: europe / united kingdom",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9541,
+       "entailment": 0.0005
+      },
+      "values": [
+       "15 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P10#474",
+       "P13#17"
+      ],
+      "periods": [
+       "end of 2023",
+       "2023"
+      ],
+      "sentences": [
+       "The latter is Europe’s largest offshore wind proponent, with 15 GW of installed capacity at the end of 2023.",
+       "Download from: RWE acquires 4.2-gigawatt UK offshore wind development portfolio from Vattenfall [8] UK Government (2023) Contracts for Difference (CfD) Allocation Round 6: core parameters."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "one subject is nested in the other: europe / united kingdom",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9744,
+       "entailment": 0.0008
+      },
+      "values": [
+       "15 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P10#474",
+       "P13#17"
+      ],
+      "periods": [
+       "end of 2023",
+       "2023"
+      ],
+      "sentences": [
+       "The latter is Europe’s largest offshore wind proponent, with 15 GW of installed capacity at the end of 2023.",
+       "Download from: Norfolk Boreas: Work on offshore wind farm stops over soaring costs - BBC News [7] RWE (2023) RWE acquires 4.2-gigawatt UK offshore wind development potential portfolio from Vattenfall."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "one subject is nested in the other: europe / united kingdom",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.5341,
+       "entailment": 0.0007
+      },
+      "values": [
+       "34 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P05#79",
+       "P13#17"
+      ],
+      "periods": [
+       null,
+       "2023"
+      ],
+      "sentences": [
+       "Total capacity additions across Europe over the next five years are expected to come to 129 GW, 95 GW (74%) from onshore wind and 34 GW of new capacity installed offshore.",
+       "Download from: RWE acquires 4.2-gigawatt UK offshore wind development portfolio from Vattenfall [8] UK Government (2023) Contracts for Difference (CfD) Allocation Round 6: core parameters."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "one subject is nested in the other: europe / united kingdom",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.9303,
+       "entailment": 0.0004
+      },
+      "values": [
+       "34 GW",
+       "4.2-gigawatt"
+      ],
+      "citations": [
+       "P05#79",
+       "P13#17"
+      ],
+      "periods": [
+       null,
+       "2023"
+      ],
+      "sentences": [
+       "Total capacity additions across Europe over the next five years are expected to come to 129 GW, 95 GW (74%) from onshore wind and 34 GW of new capacity installed offshore.",
+       "Download from: Norfolk Boreas: Work on offshore wind farm stops over soaring costs - BBC News [7] RWE (2023) RWE acquires 4.2-gigawatt UK offshore wind development potential portfolio from Vattenfall."
+      ]
+     },
+     {
+      "kind": "scope",
+      "reason": "qualifiers differ - segment: onshore vs -; increment: additions vs -",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0018,
+       "entailment": 0.0001
+      },
+      "values": [
+       "78%",
+       "80%"
+      ],
+      "citations": [
+       "P05#78",
+       "P02#141"
+      ],
+      "periods": [
+       null,
+       null
+      ],
+      "sentences": [
+       "capacity additions are expected over the next five years, with onshore wind accounting for 78%.",
+       "More than 65% of the total offshore wind resource in the United States occurs over deeper waters; in Europe, that number is 80% (Lopez et al."
+      ]
+     },
+     {
+      "kind": "terminology",
+      "reason": "234 MW and 500 MW are the same value at the precision written",
+      "note": null,
+      "caveats": null,
+      "nli": {
+       "contradiction": 0.0098,
+       "entailment": 0.0002
+      },
+      "values": [
+       "234 MW",
+       "500 MW"
+      ],
+      "citations": [
+       "P02#141",
+       "P05#80"
+      ],
+      "periods": [
+       "2023",
+       null
+      ],
+      "sentences": [
+       "Floating Offshore Wind Technology Deployment Summary Operating floating offshore wind capacity reached 234 MW (91% increase in 2023) due to the successful commissioning of pilot projects.",
+       "Up to 500 MW of this will be floating offshore wind, including Hywind Tampen and the first projects in France and the UK."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    "P05#24|1,386 MW",
+    "P11#40|1,386 GW"
+   ],
+   "finding": {
+    "kind": "genuine",
+    "reason": "same subject, period and scope, but the values disagree beyond their written precision",
+    "note": "same figure written with units a factor 1000 apart (1,386 MW vs 1,386 GW): probably a unit slip in one source",
+    "caveats": null,
+    "nli": {
+     "contradiction": 0.9757,
+     "entailment": 0.0103
+    },
+    "values": [
+     "1,386 MW",
+     "1,386 GW"
+    ],
+    "citations": [
+     "P05#24",
+     "P11#40"
+    ],
+    "periods": [
+     null,
+     null
+    ],
+    "sentences": [
+     "The UK commissioned the world’s largest wind farm Hornsea Two (1,386 MW).",
+     "In the beginning, AC technology 18 Information provided by WindEurope 19 A 1,500 MW OWF in the Netherlands (in operation since Sept 2023) is now the largest OWF; until recently, Hornsea 2 in Great Britain with 1,386 GW, in operation since August 2022 was the biggest OWF."
+    ]
+   }
+  }
+ ]
+}
