@@ -28,8 +28,8 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] Train data has no overlap with eval/test.jsonl (run the overlap check) — 2026-12-13, `python -m nlpinv.nlu.overlap` (also in pytest): training queries vs dev/test pass (max Jaccard 0.45, trigram 0.57, cosine 0.89; reports/results/intent_overlap.json)
 
 ## D. Multi-hop (T08)
-- [ ] One multi-hop query: trace shows sub-queries and evidence from ≥2 docs
-- [ ] Ablation: single-shot retrieval answers it worse
+- [x] One multi-hop query: trace shows sub-queries and evidence from ≥2 docs (d012, rules: sub-queries "Europe's new wind installations in 2022?" / "... in 2023?", merged evidence from H06, H07, P05, P06 with per-hop provenance, gold P06#5 via hop 2; bridge demo "What other projects does the company that develops Hornsea 2 develop?": hop 1 -> Orsted via the stored develops relation in H12#1, hop 2 -> H03 Orsted projects, evidence from H12, P14, H03. Dev has only 3 queries needing 2 docs (d012-d014) and no strategy retrieves 2 gold docs on any of them; bridge demonstrated, not evaluated. reports/results/multihop_dev.md)
+- [x] Ablation: single-shot retrieval answers it worse (d012: rules multi-hop Recall@8 0.5 vs single-shot routed 0.0 and hybrid 0.0; per-hop ablation: without hop 2 Recall@8 drops to 0.0, so hop 2 is needed. Dev has only 3 queries needing 2 docs; d013/d014 show no gain (vocabulary mismatch, conflict question), see docs/tickets/T08.md. reports/results/multihop_dev.md)
 
 ## E. Contradictions (T09)
 - [ ] One true contradiction is flagged as `genuine`

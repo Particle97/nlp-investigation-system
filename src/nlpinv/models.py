@@ -52,3 +52,44 @@ def get_spacy(name: str, parser: bool = True):
     log.info("loading spaCy %s", name)
     disable = ["ner"] if parser else []
     return spacy.load(name, disable=disable)
+
+
+@lru_cache(maxsize=1)
+def get_llm(name: str):
+    """(tokenizer, causal LM) for a small instruct model (models.llm / models.llm_small). fp16 on GPU, fp32 on CPU.
+    maxsize=1: loading another LLM drops the previous one (6 GB GPU); call release_llm() to free it explicitly."""
+    import os
+    os.environ.setdefault("USE_HUB_KERNELS", "NO")   # same reason as nlu.intent: no hub kernel lookups, offline runs
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    log.info("loading LLM %s on %s", name, device())
+    tok = AutoTokenizer.from_pretrained(name)
+    dtype = torch.float16 if device() == "cuda" else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device()).eval()
+    return tok, model
+
+
+def release_llm() -> None:
+    """Drop the cached LLM and free its GPU memory."""
+    get_llm.cache_clear()
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
+
+
+def chat(name: str, system: str, user: str, max_new_tokens: int = 128) -> str:
+    """One greedy chat turn with the cached LLM `name` (deterministic: do_sample=False). Returns the new text only."""
+    import torch
+    tok, model = get_llm(name)
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    enc = tok(prompt, return_tensors="pt").to(model.device)
+    with torch.no_grad():
+        out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, temperature=None, top_p=None,
+                             top_k=None, pad_token_id=tok.eos_token_id)
+    return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()

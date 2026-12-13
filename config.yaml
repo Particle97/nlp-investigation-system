@@ -14,6 +14,7 @@ models:
   spacy: en_core_web_sm             # dependency parse for relations + NER baseline comparison
   intent_base: microsoft/MiniLM-L12-H384-uncased
   llm: Qwen/Qwen2.5-1.5B-Instruct
+  llm_small: Qwen/Qwen2.5-0.5B-Instruct   # model-size comparison (T08 decomposition, T10/T11)
 retrieval:
   top_k: 8
   index_type: flat        # flat (exact) | hnsw (approximate)
@@ -123,8 +124,31 @@ nlu:                          # T07. Model selection uses the train/validation s
   nli:
     batch_size: 16
     max_length: 512
-multihop:
-  max_hops: 3
+multihop:                     # T08. Hop 0 = the whole question (single-shot routed); hops 1..max_hops = sub-questions.
+  max_hops: 3                 # max sub-questions (hop 0 not counted)
+  decomposer: llm             # llm | rules. llm falls back to rules when its output does not parse or gives < 2 sub-questions
+  llm:
+    model: null               # null -> models.llm; the experiment also runs models.llm_small
+    max_new_tokens: 128       # greedy decoding (deterministic)
+  detect:
+    use_intent_model: true    # T07 raw label `multihop` counts as a cue (needs models/intent; rules only if missing)
+    comparison_phrases: [vs, versus, compare, compared, comparison, difference between, rise or fall, increase or decrease,
+                         which is bigger, which is larger, which is higher, which is smaller, which is lower, by how much]
+    clause_lead_words: [what, when, where, who, which, how, by how much, is, was, are, were, did, does, do, has, have]   # ", and <word(s)>" starts a new question
+    bridge_nouns: {company: ORG, developer: ORG, operator: ORG, owner: ORG, firm: ORG, organisation: ORG, organization: ORG,
+                   project: PROJECT, wind farm: PROJECT, country: GPE}   # "the <noun> that/which/who ..." -> bridge; label of the entity to resolve
+  min_subquery_words: 3       # a sub-question with fewer content words (after stopwords) is dropped ("and when?")
+  fallback_new_docs: true     # sub-questions must bring a doc absent from hop 0's top-k, else return hop 0 (retrieved results only, never gold)
+  merge: interleave           # interleave (round-robin by rank across hops, hop 0 first) | rrf (ablation)
+  rrf_hop_weights: {original: 1.0, sub: 1.0}   # rrf merge only
+  bridge:
+    top_chunks: 3             # hop-1 chunks read for the bridge entity
+                              # a candidate linked to a hop-1 query entity by a stored relation (of the asked type, if any) ranks first
+  coverage:                   # single-passage heuristic (no LLM): key entity + year (if any) + a number
+    scope: sentence           # sentence | chunk. sentence: all three in one sentence of the chunk
+  table:                      # evidence table, built after merging, read-only
+    chunks_per_hop: 2         # top chunks of each sub-question shown (covering chunks first)
+    max_values: 6             # numbers listed per chunk
 verification:
   support_threshold: 0.5  # tune on eval/dev.jsonl only
   abstain_below: 0.3
