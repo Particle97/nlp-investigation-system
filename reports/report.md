@@ -419,7 +419,11 @@ Summary of the causes found (each with cases and numbers in the file):
    a question with two asks ("what capacity … and who develops it?") was answered on the first ask only, and coverage
    did not list the second as missing; (d) for "what capacity do different sources give for Hornsea 2?" both sources of
    the known 1,386 MW vs 1,386 GW unit slip are retrieved, but question-guided pairing does not compare those two
-   values, so the genuine conflict is found only when the two claims are compared directly (Contradiction check tab).
+   values, so the genuine conflict is found only when the two claims are compared directly (Contradiction check tab);
+   (e) "How much offshore wind capacity did Europe install in 2023?" (author's app check, details in `failures.md` §C1):
+   the supported facts give 18.3 GW, which is all wind (onshore + offshore), and 21 GW, which is an outlook figure, while
+   the correct 3.8 GW offshore figure appears only under conflicting evidence, labelled `scope`. T09 sees the
+   offshore-vs-total qualifier, but the verifier does not: the same stock-vs-flow / scope blind spot as B4 (t044).
 
 ## 11. Recommendations
 
@@ -431,6 +435,8 @@ Summary of the causes found (each with cases and numbers in the file):
   noun ("revenue" -> currency).
 - Treat "new / added / installed in <year>" vs "total / cumulative" as different quantities in the numeric check; only
   call a number mismatched when the evidence states the same quantity.
+- Let the verifier use T09's claim slots: reject a supported fact when its scope qualifiers (offshore vs total, outlook vs
+  installed) differ from the question's, instead of only reporting the difference under conflicting evidence (§10 item 9e).
 - Keep the T03 dehyphenation for soft hyphens only (keep the hyphen when the joined word is not in a vocabulary).
 - Larger test sets for both the verifier (30 claims) and unanswerable queries (5) before comparing variants.
 

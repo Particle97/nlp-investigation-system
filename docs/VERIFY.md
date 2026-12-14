@@ -5,7 +5,7 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 ## 0. Fresh-clone reproducibility (§6)
 - [ ] New venv → install steps in README work without edits
 - [ ] `pytest` passes
-- [ ] `python -m nlpinv.ingest.build` builds the index from `data/raw/` with no errors
+- [x] `python -m nlpinv.ingest.build` builds the index from `data/raw/` with no errors — 2026-12-14, Claude's fresh-clone run (clone of t12-app, new venv, README install steps; the 10 restrictive-licence files copied from the local data/raw instead of fetch_sources.py): exit 0 in 478 s, 35 new docs, 109,735 stored chunks, no ERROR lines (5 pypdf "form XObject" warnings); store.jsonl byte-identical to data/index, bm25.pkl identical in content (reports/results/bm25_fresh_vs_main.json). Recorded in docs/AI_USAGE.md (T12)
 
 ## A. Document processing (T03, T04)
 - [x] ≥3 formats ingested (check counts per `fmt` in the store)
@@ -24,7 +24,7 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 
 ## C. Transformers (T07)
 - [x] Fine-tuned model beats baseline on held-out data (table in reports/) — 2026-12-13, `python -m nlpinv.nlu.experiments`, reports/results/intent.md: the selected full-FT all-MiniLM-L12-v2 beats both TF-IDF+LR and the T06 rules on validation (acc/macro-F1 0.973/0.970 vs 0.743/0.737 and 0.460/0.406), dev (0.744/0.802 vs 0.538/0.503 and 0.538/0.537) and the paraphrase eval set (0.860/0.864 vs 0.760/0.759 and 0.460/0.379); fine-tuned = mean of 3 seeds. Caveat: all intent data AI-drafted
-- [ ] 3 tasks visibly used: intent, NER, NLI/contradiction
+- [x] 3 tasks visibly used: intent, NER, NLI/contradiction — 2026-12-14, author in the app (sandbox, `python -m nlpinv.app_sandbox`), "How much offshore wind capacity did Europe install in 2023?": Trace tab shows the intent (router and fine-tuned classifier both temporal), NER entities in the evidence and per-claim NLI verifier scores; NLI contradiction scores on every Conflicting-evidence finding
 - [x] Train data has no overlap with eval/test.jsonl (run the overlap check) — 2026-12-13, `python -m nlpinv.nlu.overlap` (also in pytest): training queries vs dev/test pass (max Jaccard 0.45, trigram 0.57, cosine 0.89; reports/results/intent_overlap.json)
 
 ## D. Multi-hop (T08)
@@ -32,9 +32,9 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] Ablation: single-shot retrieval answers it worse (d012: rules multi-hop Recall@8 0.5 vs single-shot routed 0.0 and hybrid 0.0; per-hop ablation: without hop 2 Recall@8 drops to 0.0, so hop 2 is needed. Dev has only 3 queries needing 2 docs; d013/d014 show no gain (vocabulary mismatch, conflict question), see docs/tickets/T08.md. reports/results/multihop_dev.md)
 
 ## E. Contradictions (T09)
-- [ ] One true contradiction is flagged as `genuine`
-- [ ] One period difference (2023 vs 2024) is NOT flagged as genuine
-- [ ] Output shows the 5 sections separately; each fact has doc_id#chunk citations that open to the right text
+- [x] One true contradiction is flagged as `genuine` — 2026-12-14, author, app Contradiction check: `P05#24|1,386 MW ; P11#40|1,386 GW` → GENUINE, NLI contradiction 0.98, unit-slip note (two named claims, as `contradiction_demo --pair`; no end-to-end query tried produced a correct genuine label, docs/APP_CHECKLIST.md)
+- [x] One period difference (2023 vs 2024) is NOT flagged as genuine — 2026-12-14, author, app Contradiction check: `P19#0|3 870 GW ; P09#0|4 448 GW` → period (end of 2023 vs end of 2024); also in an uploaded IRENA 2026 highlights PDF the 2024 vs 2025 figures were labelled period. Known failure: other year-on-year pairs whose sentences name no year can be labelled genuine (report §10 item 9)
+- [x] Output shows the 5 sections separately; each fact has doc_id#chunk citations that open to the right text — 2026-12-14, author, app Answer tab, "How much offshore wind capacity did Europe install in 2023?": 5 separate sections, citations open the right chunks (the answer content itself is a failure case: report §10 item 9e)
 
 ## F. Verification (T10)
 - [x] Question with no answer in corpus → system abstains (dev, 1.5B, tau 0.7: 17/18 unanswerable queries abstained, abstain recall 0.94, balanced accuracy 0.81; the miss d037 is answered via the "how much" vs "revenue" cue precedence, recorded in T10.md; reports/results/generation_dev.md. Dev fit, test in T11)
@@ -52,9 +52,9 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] Failure analysis lists ≥5 real failures with causes — 2026-12-14, reports/failures.md: verifier test (c012, c057, c058 numeric; c059/c060 dehyphenation, cause verified on P10#123; c051, c056 high entailment; small test set; d037 cue precedence; empty inferences) and end-to-end test (t005 retrieval depth, t003 attribution grounding, t022 fact-sheet NLI, t026 coverage term, t044 stock vs flow, t034/t035 multi-hop), each with numbers from the results files
 
 ## UI & deliverables (T12)
-- [ ] Upload a new PDF in the app → it becomes searchable
-- [ ] Ask an unseen query; inspect evidence; switch/compare retrieval strategies side by side
-- [ ] README: install, build, run app, run eval
+- [x] Upload a new PDF in the app → it becomes searchable — 2026-12-14, author, sandbox (`python -m nlpinv.app_sandbox`): uploaded a new real PDF (IRENA Renewable energy highlights 2026), docs 35 → 36; "What was total renewable power capacity in 2025?" answered from IRENA#11 (5.2 TW, 49.5%), checked correct against the PDF; 2024 vs 2025 figures labelled period. Main data unchanged (launcher hash check)
+- [x] Ask an unseen query; inspect evidence; switch/compare retrieval strategies side by side — 2026-12-14, author, "How much offshore wind capacity did Europe install in 2023?" (not in dev/test): evidence and citations inspected; Compare strategies shows BM25 / dense / graph / hybrid / adaptive side by side
+- [x] README: install, build, run app, run eval — 2026-12-14, Claude's fresh-clone run followed the README: install, `check_sources --strict`, build, full pytest (308 passed at the time) and app server start OK; the app page was opened by the author via `python -m nlpinv.app_sandbox` on the main checkout. `python -m nlpinv.eval.run_eval` was **not** run in the fresh clone (it is documented; it was run in the main checkout for T11)
 - [x] `docs/DATASET.md`: provenance, scope, limitations, licences
 - [ ] Report: architecture, rationale, baselines, ablation, failures, recommendations
 - [ ] `docs/AI_USAGE.md` complete; every number in report traceable to a results file
