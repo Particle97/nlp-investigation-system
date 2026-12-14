@@ -151,3 +151,41 @@ chunk as a diagnostic (same labels as in the run; no score or file changed).
   on none), so the answer-level difference is within noise: on test, multi-hop gives no measurable answer benefit.
 - Qwen2.5-0.5B (same pipeline): abstention BA 0.735 vs 0.867, false abstention 0.531 vs 0.265, gold-figure recall 0.134 vs
   0.268.
+
+## C. Seen in the T12 app (qualitative; unseen queries, not part of any metric)
+
+Queries asked in the app on a sandbox copy of the data (`python -m nlpinv.app_sandbox`) on 2026-12-14. None of these
+queries is in dev or test, and no result file or score was changed. Report §10 item 9.
+
+### C1. Offshore question answered with all-wind and outlook figures (author's check)
+- "How much offshore wind capacity did Europe install in 2023?" The *supported facts* section gave 18.3 GW [H07#2] and 21 GW
+  [P05#78]. The 18.3 GW figure is Europe's new **wind** installations in 2023 (onshore + offshore), and 21 GW is an
+  **outlook** figure. The correct answer, 3.8 GW of offshore capacity [P06#26], appeared only under *conflicting evidence*,
+  labelled `scope`
+  (offshore vs total). Cause: T09 compares the claims' qualifiers and sees that the segment differs, but the verifier
+  checks the fact only against its cited chunk (number, unit, NLI, names/years). "18.3 GW of new wind capacity in 2023"
+  is entailed by its chunk, and nothing checks it against the question's "offshore". This is the scope / stock-vs-flow
+  blind spot of B4 (t044) and c051, seen on an unseen query.
+
+### C2. Year-on-year figures labelled genuine (Claude's smoke test)
+- "What was the world's total renewable power capacity at the end of 2023 and at the end of 2024?": the totals (P19#0
+  vs P09#0) are correctly labelled `period`. Two other pairs from the same two IRENA editions (hydro/wind and solar
+  totals) are labelled `genuine`, because their sentences do not name the year, and an unknown period never creates a
+  difference (same cause as d012 in `results/contradictions_demo.md`). The uncertainty section says that a period
+  difference is not excluded.
+
+### C3. Transmission-link owner given as the wind farm operator (Claude's smoke test)
+- "Who operates Hornsea 2 and what is its capacity?": "Hornsea 2 is operated by Diamond Transmission Partners …" [H12#1]
+  passed with high entailment. The press release says the consortium will own and operate the *transmission link*. NLI
+  accepts the shortened statement because the sentence connects Hornsea 2 and the operator.
+
+### C4. Second ask of a two-part question dropped silently (Claude's smoke test)
+- "What capacity did the Kestrel Bank Offshore Wind Farm reach, and who develops it?" (synthetic upload): the capacity
+  was answered and cited. "Who develops it" was neither answered nor listed under missing information: coverage did not
+  create an aspect for it.
+
+### C5. A known genuine conflict not paired end-to-end (Claude's smoke test)
+- "What capacity in MW do different sources give for Hornsea 2?" retrieves both P05#24 (1,386 MW) and P11#40 (1,386 GW),
+  but question-guided pairing does not compare these two values. Compared directly in the Contradiction check tab, the
+  pair is labelled genuine (unit-slip note).
+

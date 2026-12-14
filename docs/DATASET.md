@@ -28,7 +28,7 @@ python -m pytest tests/test_sources.py     # passes on a fresh clone: the 10 git
 python scripts/fetch_sources.py            # downloads only missing files (the 10 local-only ones); exit 1 if any failed
 python scripts/check_sources.py --strict   # all 35 files must now be present and logged
 ```
-`python scripts/fetch_sources.py P05 H06` re-downloads specific doc_ids. Fetching the full set from an empty `data/raw/` was tested on 2026-12-11: all 35 URLs returned 200 with no errors.
+`python scripts/fetch_sources.py P05 H06` re-downloads specific doc_ids. Fetching the full set from an empty `data/raw/` was tested on 2026-12-11: all 35 URLs returned 200 with no errors. Re-tested on 2026-12-14 in a fresh clone (README steps, the 10 gitignored files absent): `fetch_sources.py` exit 0, all 10 downloaded. The 8 PDFs and H10 match the manifest sha256. H06 and H07 print `ok-CHANGED`, but their parsed paragraphs and metadata are identical to the files the reported index was built from (`nlpinv.ingest.parsers.parse`).
 
 **Known quirks**
 - Pages that redirect: H01 (energy.gov/eere to energy.gov/cmei), H06 and H07 (windeurope.org/stats/... to the product page), P05/P06 (WindEurope signed blob URLs), P02/P16 (OSTI).

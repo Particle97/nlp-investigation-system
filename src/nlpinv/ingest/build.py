@@ -32,8 +32,19 @@ def register_index_updater(fn: IndexUpdater) -> None:
 
 
 def load_config(path: str | Path = "config.yaml") -> dict:
+    """Read a config. A file with `extends: <base>` (path relative to the working directory) is deep-merged over the base,
+    e.g. the T12 app sandbox config, which only overrides `paths`."""
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        cfg = yaml.safe_load(f) or {}
+    base = cfg.pop("extends", None)
+    return _merge(load_config(base), cfg) if base else cfg
+
+
+def _merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
 
 
 def _load_sources(path: Path) -> dict[str, dict]:

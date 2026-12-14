@@ -1,0 +1,97 @@
+{
+ "compared": [
+  "data/index/bm25.pkl (main, built incrementally)",
+  "fresh clone of t12-app: data/index/bm25.pkl (one full build)"
+ ],
+ "script": "python scripts/compare_bm25.py",
+ "date": "2026-12-14",
+ "slots": [
+  109380,
+  109380
+ ],
+ "live": [
+  109380,
+  109380
+ ],
+ "same_live_ids": true,
+ "same_doc_lengths": true,
+ "n_live": [
+  109380,
+  109380
+ ],
+ "avgdl": [
+  77.5691076979338,
+  77.5691076979338
+ ],
+ "k1_b": [
+  [
+   1.5,
+   0.75
+  ],
+  [
+   1.5,
+   0.75
+  ]
+ ],
+ "same_stopwords": true,
+ "vocab_terms_with_df": [
+  139416,
+  139416
+ ],
+ "same_df": true,
+ "max_idf_diff": 0.0,
+ "queries": [
+  {
+   "q": "Coastal Virginia Offshore Wind 2,587 MW",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "Who operates Hornsea 2?",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "How much offshore wind capacity did Europe install in 2023?",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "global renewable power capacity end of 2024",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "Kestrel Bank Offshore Wind Farm capacity",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "grid constraint costs NESO 2022",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "floating offshore wind Hywind Tampen",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "levelised cost of electricity offshore wind 2023",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "Vineyard Wind 1 turbines",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  },
+  {
+   "q": "transmission link preferred bidder Ofgem",
+   "max_abs_score_diff": 0.0,
+   "same_top10": true
+  }
+ ],
+ "identical_content": true,
+ "byte_difference_cause": "slot order of chunk ids and term-id assignment differ (incremental vs one-pass build); extra['keys'] equal"
+}

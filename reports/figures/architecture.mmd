@@ -1,0 +1,22 @@
+flowchart TD
+  subgraph Offline["Offline / incremental (python -m nlpinv.ingest.build, or Upload in the app)"]
+    RAW["data/raw<br/>PDF · HTML · CSV · JSON · TXT"] --> PARSE["T03 parse + clean<br/>(pypdf, bs4, pandas)"]
+    PARSE --> CHUNK["T03 chunk 256/32 tokens<br/>CSV rows packed · period per chunk"]
+    CHUNK --> STORE[("store.jsonl<br/>sha256 per file:<br/>only new/changed files")]
+    STORE --> ENR["T04 enrich: doc type · dedup ·<br/>NER (BERT) + quantities/dates · relations (spaCy)"]
+    ENR --> STORE
+    STORE --> IDX["T05 indexes: BM25 (from scratch) ·<br/>dense MiniLM + FAISS flat · entity/relation graph"]
+  end
+  subgraph Online["Per question (app.py / python -m nlpinv.reasoning.answer)"]
+    Q["question"] --> ROUTE["T06 router: rule intent + cues →<br/>retriever weights, year filter"]
+    Q --> INT["T07 fine-tuned intent classifier<br/>(MiniLM-L12)"]
+    INT --> MH
+    ROUTE --> MH["T08 multi-hop: detect → decompose (LLM, rules fallback)<br/>→ retrieve per hop → merge"]
+    IDX --> MH
+    MH --> GEN["T10 generate cited statements<br/>(Qwen2.5-1.5B, top-k 3, 4k context)"]
+    GEN --> VER["T10 verify each statement vs its cited chunks:<br/>numbers · NLI (DeBERTa-v3) · name/year grounding"]
+    VER --> COV{"coverage ≥ τ 0.7?"}
+    COV -- no --> RETRY["one extra retrieval round"] --> GEN
+    COV -- yes / after retry --> CON["T09 contradictions on the evidence:<br/>atomic claims → pair → kind + NLI"]
+    CON --> ANS["Answer: 5 sections<br/>+ doc_id#chunk citations + trace"]
+  end
