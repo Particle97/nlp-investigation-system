@@ -10,7 +10,7 @@ Investigates a corpus of renewable-energy and grid-transition documents. It answ
 | Technical report | `reports/report.md` (architecture with `reports/figures/architecture.png`, design rationale, results, failures, recommendations) |
 | Evaluation results and failure analysis | `reports/results/` (every reported number; test run once: `eval_test.md`/`.json`), `reports/failures.md`, `eval/` (dev/test queries, verifier claims) |
 | AI usage declaration | `docs/AI_USAGE.md` |
-| Fine-tuned intent model | not in git (133.5 MB); GitHub release `v1.0-submission`, asset `intent_model.zip`. See "Fine-tuned intent model" below |
+| Fine-tuned intent model | not in git (133.5 MB); GitHub release [`v1.0-submission`](https://github.com/Particle97/nlp-investigation-system/releases/tag/v1.0-submission), asset [`intent_model.zip`](https://github.com/Particle97/nlp-investigation-system/releases/download/v1.0-submission/intent_model.zip). See "Fine-tuned intent model" below |
 | Manual verification | `docs/VERIFY.md`, `docs/APP_CHECKLIST.md` |
 
 ## Setup (Windows, Python 3.11+)
@@ -42,7 +42,13 @@ pytest
 ### Fine-tuned intent model (`models/intent`)
 `run_eval` and the app use the T07 fine-tuned intent classifier in `models/intent`. Without it, multi-hop detection falls back to rule cues, and dev/test numbers will not match the report.
 
-The exact fine-tuned model used for the reported results is included in the submission as `models/intent`. It is not in git: `model.safetensors` is 133.5 MB (133,470,996 bytes), over GitHub's 100 MB file limit, and `models/` is gitignored. Copy the folder into the repository root. The files are `config.json`, `intent_meta.json`, `model.safetensors`, `tokenizer.json` and `tokenizer_config.json`, 134.2 MB in total. The SHA-256 of `model.safetensors` is `2fb0f996d3892cac7f9796af80e019eac6da73e2a98d6249ccaca9b2596a914a`. `intent_meta.json` records what it is: full fine-tuning of `sentence-transformers/all-MiniLM-L12-v2`, lr 5e-5, seed 0.
+The exact fine-tuned model used for the reported results is included in the submission as `models/intent`. It can also be downloaded from the GitHub release `v1.0-submission`: [intent_model.zip](https://github.com/Particle97/nlp-investigation-system/releases/download/v1.0-submission/intent_model.zip) (123,299,179 bytes, SHA-256 `c9446872062d48e31602d967b64356cf774c5d5debcf67e9fe673d0361555c10`). Unzip it in the repository root; it extracts to `models/intent/`:
+```powershell
+Invoke-WebRequest https://github.com/Particle97/nlp-investigation-system/releases/download/v1.0-submission/intent_model.zip -OutFile intent_model.zip
+(Get-FileHash intent_model.zip -Algorithm SHA256).Hash   # C9446872…555C10
+Expand-Archive intent_model.zip -DestinationPath .
+```
+ It is not in git: `model.safetensors` is 133.5 MB (133,470,996 bytes), over GitHub's 100 MB file limit, and `models/` is gitignored. Copy the folder into the repository root. The files are `config.json`, `intent_meta.json`, `model.safetensors`, `tokenizer.json` and `tokenizer_config.json`, 134.2 MB in total. The SHA-256 of `model.safetensors` is `2fb0f996d3892cac7f9796af80e019eac6da73e2a98d6249ccaca9b2596a914a`. `intent_meta.json` records what it is: full fine-tuning of `sentence-transformers/all-MiniLM-L12-v2`, lr 5e-5, seed 0.
 
 Retraining with `python -m nlpinv.nlu.experiments` reproduces it up to seed variation. The command runs the whole T07 selection: TF-IDF+LR, full fine-tuning of both candidate bases × 2 learning rates × 3 seeds, then LoRA × 2 learning rates × 3 seeds. That is 18 fine-tuning runs, about 6 min of GPU training on an RTX 4050 (sum of `train_seconds` in `reports/results/intent.json`), plus base-model downloads and scoring. It saves to `models/intent` the best-validation seed of the config with the best mean validation macro-F1. Validation is on the train/validation split of `data/train/intent.jsonl` only. GPU training is not bit-exact, so the weights, and possibly the chosen seed, can differ slightly. **It also overwrites `reports/results/intent.{csv,json,md}`**, so run it on a copy, or restore those files with `git checkout -- reports/results/intent.*`, if you only want the model.
 
