@@ -11,7 +11,7 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
 - Evidence `H03 :: Equinor has yet to report to EIA the second active project, the 810-MW Empire Wind 1`
   - found in `H03#3`: "construction process is further along. Revolution Wind is expected on line in the fall of 2025, while Dominion Energy plans to start CVOW in early 2027. The 924-MW Sunrise Wind project is one of two active projects that New York State awarded in February, and developers Orsted and Eversource expect to bring it on line in 2026. Equinor has yet to report to EIA the second active project, the 810-MW Empire Wind 1 , as a planned project. Planned and scaled down or on hold Other projects in Maryland and Ohio, which developers still report as active, have faced some setbacks. In January, Orsted with..."
 
-- [ ] reference answer agrees with the source (author)
+- [x] reference answer agrees with the source (author)
 
 ## t031 (relational)
 
@@ -22,7 +22,7 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
 - Evidence `P13 :: In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4`
   - found in `P13#6`: "in addition to some turbines installed at Neart na Gaoithe (8 MW turbines) and Dogger Bank A (13 MW turbines). Matters Affecting Growth and Work to Remove Barriers In 2023, Vattenfall halted the development of the Norfolk Boreas offshore wind farm which was awarded a CfD in Allocation Round 4 at a record low strike price of 37.35 £/ MWh. The developer cited spiralling supply chain costs and increasing interest rates leading to the project being financially unviable. However, in December, RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguar..."
 
-- [ ] reference answer agrees with the source (author)
+- [x] reference answer agrees with the source (author)
 
 ## t034 (multihop)
 
@@ -35,7 +35,7 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
 - Evidence `P12 :: Offshore wind capacity grew by 8.1 per cent (1.2 GW).`
   - found in `P12#4`: "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity. Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technol..."
 
-- [ ] reference answer agrees with the source (author)
+- [x] reference answer agrees with the source (author)
 
 ## t037 (multihop)
 
@@ -48,7 +48,7 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
 - Evidence `P09 :: Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity`
   - found in `P09#8`: "than two-thirds of the total capacity added (+79.9 GW), while the United States saw an increase of 5.1 GW. Other countries with significant capacity growth included Brazil, India, Canada, Türkiye and several European countries. Offshore wind accounted for about 1.8% of total renewable power capacity and 7.0% of total wind capacity. Bioenergy: Bioenergy capacity expansion picked up again in 2024, with 4.6 GW added compared to +3.0 GW in 2023. This growth was primarily driven by a significant increase in France, which expanded its bioenergy capacity by 1.3 GW, in stark contrast to the 31.0 MW in..."
 
-- [ ] reference answer agrees with the source (author)
+- [x] reference answer agrees with the source (author)
 
 ## t039 (multihop)
 
@@ -61,7 +61,7 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
 - Evidence `P12 :: Offshore wind capacity grew by 8.1 per cent (1.2 GW).`
   - found in `P12#4`: "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity. Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technol..."
 
-- [ ] reference answer agrees with the source (author)
+- [x] reference answer agrees with the source (author)
 
 ## Result (author's check, 2026-12-14)
 
