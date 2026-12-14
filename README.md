@@ -24,13 +24,24 @@ python -m pytest tests/test_sources.py      # also passes on a fresh clone befor
 python -m nlpinv.ingest.build        # build / update index from data/raw (also syncs the BM25 / dense / graph indexes)
 python -m nlpinv.retrieval.index     # sync only the retrieval indexes from the store
 python -m nlpinv.retrieval.compare   # flat vs hnsw on dev queries -> reports/results
-streamlit run app.py                 # UI
+streamlit run app.py                 # UI on the main data (config.yaml)
 python -m nlpinv.eval.run_eval       # metrics -> reports/results
 pytest
 ```
+
+## App with uploads (keep the reported data untouched)
+Uploading in the app adds files to the configured `paths.raw` and updates the index in place. To try uploads, run the app on a copy of the data:
+```powershell
+python -m nlpinv.app_support sandbox data/app_sandbox                 # copies data/raw, data/index, data/sources.csv
+streamlit run app.py -- --config data/app_sandbox/config.yaml         # sidebar shows the data folders in use
+python -m nlpinv.app_support hash before.json                         # optional: hash the main data before / after
+python -m nlpinv.app_support compare before.json after.json           #   "unchanged": true
+```
+Tabs: **Answer** (5 sections, citations open the chunk text with NER highlights), **Trace** (intent, multi-hop, verifier NLI scores, contradiction stats, entities, timings), **Compare strategies** (BM25 / dense / graph / hybrid / adaptive side by side), **Contradiction check** (T09 on chosen chunks or two named claims), **Documents**. A guided run of the open VERIFY items is in `docs/APP_CHECKLIST.md`.
 
 ## Docs
 - `docs/DATASET.md`: dataset provenance, scope, limitations
 - `reports/report.md`: technical report
 - `docs/AI_USAGE.md`: AI usage declaration
 - `docs/VERIFY.md`: manual verification checklist
+- `docs/APP_CHECKLIST.md`: app runs for the open VERIFY items (§0, §UI, §C, §E)
