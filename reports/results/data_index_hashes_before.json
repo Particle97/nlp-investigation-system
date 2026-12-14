@@ -1,0 +1,133 @@
+{
+ "taken": "2026-12-14 01:22:24",
+ "files": {
+  "data/index/bm25.pkl": {
+   "sha256": "55d09ce5b3bdcbcde6bded3bcc098dc16e429c9522e4c21868ea68658942cd20",
+   "bytes": 76731502
+  },
+  "data/index/dense/emb.npy": {
+   "sha256": "b7f7079bc4eac011a01dc4ffd5bb92e75dba35f7ae5d9193db754fb1a85f8990",
+   "bytes": 168007808
+  },
+  "data/index/dense/flat.digest": {
+   "sha256": "0d61ceaf03e4d5049cc92703a47e31abac7bd6630c753d0002a5e763d8b4b8cc",
+   "bytes": 63
+  },
+  "data/index/dense/flat.faiss": {
+   "sha256": "6242541773c729877d8e91f60dbf9e4b9619011ba010928425d4a6521a04065e",
+   "bytes": 168007725
+  },
+  "data/index/dense/meta.json": {
+   "sha256": "fc3bd52065480e347bc862d00e1d391ea9192166dc5eb657166d4df846263c7f",
+   "bytes": 3588153
+  },
+  "data/index/enrich/dedup_H01.npz": {
+   "sha256": "848c95a860c8c2ffd6d7317464b8cb12034c2951b33d15b547768417358f2fce",
+   "bytes": 6242
+  },
+  "data/index/enrich/dedup_H03.npz": {
+   "sha256": "3d636a22d014d5ffb8b6b9cd66ff4a2d674aa3107d0d6bdd08a74b622f0b1668",
+   "bytes": 6842
+  },
+  "data/index/enrich/dedup_H04.npz": {
+   "sha256": "ed3f3d8f0e9c7e6a1bf73775771dd6d2bc4e1d54aa0fa721f21eeabadf63930a",
+   "bytes": 5178
+  },
+  "data/index/enrich/dedup_H05.npz": {
+   "sha256": "085ca604b2cb301c4700e674f9523f82255b296728121f5520fcc5866680fdb8",
+   "bytes": 3426
+  },
+  "data/index/enrich/dedup_H06.npz": {
+   "sha256": "8c05f1e8b1268c4b59494935a904182e86a292329de1973aec13cbe8ea61a83e",
+   "bytes": 4906
+  },
+  "data/index/enrich/dedup_H07.npz": {
+   "sha256": "5294f88cc7cb5aa462b52cfcc28c9558373e9c8966960248514508c04b48102d",
+   "bytes": 4810
+  },
+  "data/index/enrich/dedup_H10.npz": {
+   "sha256": "e54a9e1dc46139f737bd6b98432e07eb94741b07ef9d3454f98b234064bdc7c7",
+   "bytes": 6906
+  },
+  "data/index/enrich/dedup_H11.npz": {
+   "sha256": "c4470df999390b1d43faa964ab1f9189c67358442ed479c20de3411084aa8ddd",
+   "bytes": 12138
+  },
+  "data/index/enrich/dedup_H12.npz": {
+   "sha256": "70dc070cbfb87d67a637179880b7f3c86cc5f57a3e64b4146cfe3841ea49c76b",
+   "bytes": 6338
+  },
+  "data/index/enrich/dedup_P01.npz": {
+   "sha256": "7bc88a64baa1a0b629d5a6729051cd9d39252a32e7f8072cb04733398b4e673a",
+   "bytes": 302682
+  },
+  "data/index/enrich/dedup_P02.npz": {
+   "sha256": "bd5d1dc200e38a01409961883be77bbae696d34fdc03c5b554b2ab7daba1fd65",
+   "bytes": 222018
+  },
+  "data/index/enrich/dedup_P05.npz": {
+   "sha256": "d107107951806745cef2a3ad18c4d4c55bc661ec868dcc8ecdb7dd899239b532",
+   "bytes": 126282
+  },
+  "data/index/enrich/dedup_P06.npz": {
+   "sha256": "e5027354b085125320ff4070ef5ac95f4abc9b9de1b057cecdbdfaf19fef0d21",
+   "bytes": 131826
+  },
+  "data/index/enrich/dedup_P07.npz": {
+   "sha256": "125f21ff030d029b6714e9ad81bcfebef839acf9df676b15a11717b3120c1f8b",
+   "bytes": 356378
+  },
+  "data/index/enrich/dedup_P08.npz": {
+   "sha256": "e3eeaa6625c439e73a4feac80f5d4e09218ae23cc1f48729b76d89d3265f9181",
+   "bytes": 367330
+  },
+  "data/index/enrich/dedup_P09.npz": {
+   "sha256": "36ea9d285df7141d8a646372608c4916f1710b650b0735c9a870214723c7f081",
+   "bytes": 16954
+  },
+  "data/index/enrich/dedup_P10.npz": {
+   "sha256": "fff7b049915e7411401b32f01d98d486de5dc2474d70dc88411ece4869171095",
+   "bytes": 504770
+  },
+  "data/index/enrich/dedup_P11.npz": {
+   "sha256": "4c4743f1bd1dfd69d02ec6b9971bd5d878187b8b91ca1d15ed4ff33aaeb25ac1",
+   "bytes": 106658
+  },
+  "data/index/enrich/dedup_P12.npz": {
+   "sha256": "8d995c54f8b69e9a8221b3671be0983e2e53958869b4650a6eb21738761f931c",
+   "bytes": 22746
+  },
+  "data/index/enrich/dedup_P13.npz": {
+   "sha256": "9093a62372eee303e17c44c477ed31e7b35693aafd68df2f7a2f0e591b9877ec",
+   "bytes": 25498
+  },
+  "data/index/enrich/dedup_P14.npz": {
+   "sha256": "ffdac13f4d9356ae36a10fdab2e2678d3b639cf98b3ff2dbc9b122f1072aca40",
+   "bytes": 76586
+  },
+  "data/index/enrich/dedup_P15.npz": {
+   "sha256": "b7aed14ad8b03cf111c585c67aa11ff3dee3d5b78a5500b888b7a2e6dac4f1c8",
+   "bytes": 29354
+  },
+  "data/index/enrich/dedup_P17.npz": {
+   "sha256": "878805da4559dd0da8f07d291c94ba7b38074c94ecf1b450e4544e783a8e12f3",
+   "bytes": 28738
+  },
+  "data/index/enrich/dedup_P18.npz": {
+   "sha256": "2c93ccfce001ed5320ab16ad61bcc378f875aa665abe89f869909de93d6e11b4",
+   "bytes": 82018
+  },
+  "data/index/enrich/dedup_P19.npz": {
+   "sha256": "44414a84a7b13075377f7271f919590b6e95c1c0553fcac2bf63448c56a00801",
+   "bytes": 13306
+  },
+  "data/index/store.jsonl": {
+   "sha256": "983d5a897914a1137f5c75797118e353fd66efa304279688611f1d0c02972b76",
+   "bytes": 94126130
+  },
+  "data/index/t03fix_snapshot_before.json": {
+   "sha256": "984d940575aa176100b10f060978b739f1d1219d37d79c4ff4a8bafb37c9b2c7",
+   "bytes": 49714
+  }
+ }
+}
