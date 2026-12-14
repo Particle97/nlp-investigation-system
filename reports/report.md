@@ -421,8 +421,8 @@ Summary of the causes found (each with cases and numbers in the file):
    the known 1,386 MW vs 1,386 GW unit slip are retrieved, but question-guided pairing does not compare those two
    values, so the genuine conflict is found only when the two claims are compared directly (Contradiction check tab);
    (e) "How much offshore wind capacity did Europe install in 2023?" (author's app check, details in `failures.md` §C1):
-   the supported facts give 18.3 GW, which is all wind (onshore + offshore), and 21 GW, which is an outlook figure, while
-   the correct 3.8 GW offshore figure appears only under conflicting evidence, labelled `scope`. T09 sees the
+   the supported facts give 18.3 GW [H07#2], which is all wind (onshore + offshore), and 21 GW [P05#78], which is an
+   outlook figure, while the correct 3.8 GW offshore figure [P06#26] appears only under conflicting evidence, labelled `scope`. T09 sees the
    offshore-vs-total qualifier, but the verifier does not: the same stock-vs-flow / scope blind spot as B4 (t044).
 
 ## 11. Recommendations

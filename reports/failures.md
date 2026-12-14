@@ -158,9 +158,10 @@ Queries asked in the app on a sandbox copy of the data (`python -m nlpinv.app_sa
 queries is in dev or test, and no result file or score was changed. Report §10 item 9.
 
 ### C1. Offshore question answered with all-wind and outlook figures (author's check)
-- "How much offshore wind capacity did Europe install in 2023?" The *supported facts* section gave 18.3 GW and 21 GW. The
-  18.3 GW figure is Europe's new **wind** installations in 2023 (onshore + offshore), and 21 GW is an **outlook** figure.
-  The correct answer, 3.8 GW of offshore capacity, appeared only under *conflicting evidence*, labelled `scope`
+- "How much offshore wind capacity did Europe install in 2023?" The *supported facts* section gave 18.3 GW [H07#2] and 21 GW
+  [P05#78]. The 18.3 GW figure is Europe's new **wind** installations in 2023 (onshore + offshore), and 21 GW is an
+  **outlook** figure. The correct answer, 3.8 GW of offshore capacity [P06#26], appeared only under *conflicting evidence*,
+  labelled `scope`
   (offshore vs total). Cause: T09 compares the claims' qualifiers and sees that the segment differs, but the verifier
   checks the fact only against its cited chunk (number, unit, NLI, names/years). "18.3 GW of new wind capacity in 2023"
   is entailed by its chunk, and nothing checks it against the question's "offshore". This is the scope / stock-vs-flow

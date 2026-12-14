@@ -28,6 +28,7 @@ python -m nlpinv.app_sandbox         # UI on a disposable copy of the data (see 
 python -m nlpinv.eval.run_eval       # metrics -> reports/results
 pytest
 ```
+`run_eval` and the app use the fine-tuned intent classifier in `models/intent` (gitignored, not in the repo): train it once with `python -m nlpinv.nlu.experiments`. Without it, multi-hop detection falls back to rule cues and dev/test numbers will not match the report.
 
 ## Run the app (demo)
 Use this for demos and examiners. The app runs on a **disposable copy** of the data, so uploads never modify `data/raw` or `data/index`:
