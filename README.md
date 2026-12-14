@@ -2,6 +2,17 @@
 
 Investigates a corpus of renewable-energy and grid-transition documents. It answers questions with cited evidence and separates supported facts, conflicts, inferences, missing information and uncertainty.
 
+## Submission contents
+| What | Where |
+|---|---|
+| Source code and app | `src/nlpinv/` (pipeline modules), `app.py` (Streamlit UI; run it with `python -m nlpinv.app_sandbox`, see "Run the app (demo)"), `tests/` (pytest), `config.yaml` (all tunables) |
+| Dataset and access instructions | `data/raw/` (25 committed files), `data/sources.csv` (provenance and licence of all 35), `docs/DATASET.md` (scope, licences, how to fetch the 10 restrictive-licence files with `scripts/fetch_sources.py`) |
+| Technical report | `reports/report.md` (architecture with `reports/figures/architecture.png`, design rationale, results, failures, recommendations) |
+| Evaluation results and failure analysis | `reports/results/` (every reported number; test run once: `eval_test.md`/`.json`), `reports/failures.md`, `eval/` (dev/test queries, verifier claims) |
+| AI usage declaration | `docs/AI_USAGE.md` |
+| Fine-tuned intent model | not in git (133.5 MB); GitHub release `v1.0-submission`, asset `intent_model.zip`. See "Fine-tuned intent model" below |
+| Manual verification | `docs/VERIFY.md`, `docs/APP_CHECKLIST.md` |
+
 ## Setup (Windows, Python 3.11+)
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
