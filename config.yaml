@@ -29,7 +29,7 @@ models:
   llm: Qwen/Qwen2.5-1.5B-Instruct
   llm_small: Qwen/Qwen2.5-0.5B-Instruct   # model-size comparison (T08 decomposition, T10/T11)
 retrieval:
-  top_k: 8
+  top_k: 3               # T11: joint top-k x context choice on dev (reports/results/exp_summary_dev.md): k3+4k ties k8+4k on abstention BA 0.847, lower GPU peak and latency
   index_type: flat        # flat (exact) | hnsw (approximate)
   bm25:
     k1: 1.5
@@ -307,7 +307,7 @@ verification:                 # T10 (exam §4F). Thresholds are TUNED on dev dat
     k: 8                      # FIXED: new chunks fetched for the missing aspects in the one extra retrieval round
     rounds: 1
 generation:
-  max_context_tokens: 2048    # evidence budget in LLM tokens (exam §G varies it in T11)
+  max_context_tokens: 4096    # evidence budget in LLM tokens. T11 §G: 1k/2k/4k swept on dev, 4k chosen jointly with top_k 3 (exp_summary_dev.md)
   per_chunk_tokens: 300
   max_new_tokens: 256
 enrich:                       # T04. Rule/prompt changes here change the enrichment cache keys.

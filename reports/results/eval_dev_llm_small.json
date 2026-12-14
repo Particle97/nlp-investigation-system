@@ -1,0 +1,110 @@
+{
+ "title": "DEV (tuning data: a fit, not a held-out result) — end-to-end evaluation",
+ "split": "dev",
+ "n_queries": 42,
+ "n_answerable": 24,
+ "state_hash": "c538933065367efe",
+ "overrides": [],
+ "git": "399ee85",
+ "top_k": 8,
+ "max_context_tokens": 2048,
+ "coverage_threshold": 0.7,
+ "models": {
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "nli": "cross-encoder/nli-deberta-v3-small",
+  "ner": "dslim/bert-base-NER",
+  "spacy": "en_core_web_sm",
+  "intent_base": "microsoft/MiniLM-L12-H384-uncased",
+  "llm": "Qwen/Qwen2.5-1.5B-Instruct",
+  "llm_small": "Qwen/Qwen2.5-0.5B-Instruct"
+ },
+ "index_type": "flat",
+ "chunking": {
+  "size_tokens": 256,
+  "overlap_tokens": 32,
+  "require_exact_tokenizer": true
+ },
+ "answers": {
+  "full|llm_small": {
+   "answers": {
+    "n": 42,
+    "answerable": 24,
+    "answered_answerable": 10,
+    "unanswerable_answered": 3,
+    "abstain_balanced_accuracy": 0.625,
+    "abstain_recall": 0.8333,
+    "false_abstention_rate": 0.5833,
+    "token_f1": 0.2076,
+    "token_recall": 0.3433,
+    "token_precision_answered": 0.4053,
+    "token_f1_answered": 0.4981,
+    "exact_match": 0.0,
+    "gold_figure_recall": 0.3171,
+    "gold_figure_recall_answered": 0.9286,
+    "citation_precision_chunk": 0.6,
+    "citation_precision_doc": 1.0,
+    "citations": 10,
+    "ci95": {
+     "abstain_balanced_accuracy": [
+      0.4864,
+      0.7545
+     ],
+     "token_f1": [
+      0.1029,
+      0.3277
+     ],
+     "gold_figure_recall": [
+      0.093,
+      0.5714
+     ],
+     "citation_precision_chunk": [
+      0.25,
+      0.8889
+     ],
+     "citation_precision_doc": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "runtime": {
+    "retrieve_ms": {
+     "p50": 88.8,
+     "p90": 2654.8,
+     "p95": 2835.6,
+     "max": 8088.6
+    },
+    "r1_generate_ms": {
+     "p50": 1530.5,
+     "p90": 13746.0,
+     "p95": 14421.6,
+     "max": 14621.1
+    },
+    "r1_verify_ms": {
+     "p50": 390.1,
+     "p90": 676.3,
+     "p95": 962.0,
+     "max": 2750.7
+    },
+    "contradictions_ms": {
+     "p50": 53.0,
+     "p90": 117.9,
+     "p95": 129.1,
+     "max": 163.0
+    },
+    "total_ms": {
+     "p50": 4180.8,
+     "p90": 17889.9,
+     "p95": 23293.8,
+     "max": 31921.2
+    },
+    "retry_rounds": 30,
+    "tokens_per_s_median": 16.7,
+    "prompt_tokens_median": 2199.0,
+    "evidence_chunks_shown_median": 7.0,
+    "gpu_peak_mb_max": 2979.0
+   }
+  }
+ },
+ "wall_s": 339.3
+}

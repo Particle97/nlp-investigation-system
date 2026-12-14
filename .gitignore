@@ -238,3 +238,6 @@ data/raw/H07_windeurope_stats_2023.html
 data/raw/H10_entsoe_news_ondp_2024.html
 data/raw/P09_irena_re_capacity_highlights_2025.pdf
 data/raw/P19_irena_re_capacity_highlights_2024.pdf
+
+# T11 experiment indexes (built from data/raw; never inside data/index)
+data/sweep_index/

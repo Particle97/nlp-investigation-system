@@ -1,0 +1,43 @@
+system,llm,id,type,answerable,abstained,coverage,n_shown,conflicts,token_p,token_r,token_f1,em,fig_got,fig_tot,n_cites,cites_gold_chunk,cites_gold_doc,total_ms,gpu_peak_mb,facts
+full,llm_small,d001,exact,True,False,1.0,7,0,0.3125,0.8333,0.4545,0.0,2,2,1,1,1,23511.9,2063.2,The firstcommercial floating offshore wind lease areas off California were sold in December 2022for over $750 million. [P01#11]
+full,llm_small,d002,exact,True,True,0.6,8,0,0.0,0.0,0.0,0.0,0,1,0,0,0,15542.3,2491.5,"Nineteen projects (20,978 MW) that have submitted a COP with BOEM and/or secured a power offtake contract. - Eighteen projects in lease areas where the developers have site control with rights to pursue development (a technical potential of at least 24,596 MW). - Three active, unleased WEAs in the Gulf of Mexico (4,885 MW), one active, unawarded research lease area in the Gulf of Maine (approximately 144 MW), the proposed floating demonstration in Massachusetts (10 MW), and the proposed floating demonstration in California [60 MW] are in ""planning,"" representing a total of 5,039 MW of capacity. [P01#106]"
+full,llm_small,d003,exact,True,True,0.0,6,2,0.0,0.0,0.0,0.0,0,3,0,0,0,7743.5,2175.2,
+full,llm_small,d004,exact,True,True,0.0,7,0,0.0,0.0,0.0,0.0,0,1,0,0,0,5034.3,2216.6,
+full,llm_small,d005,semantic,True,False,1.0,8,0,0.7241,0.913,0.8077,0.0,0,0,1,1,1,2812.4,2241.8,ENTSO-E's Offshore Network Development Plans outline the financial and technical needs for grids to be developed and upgraded to accommodate additional new generation capacity from European offshore territories. [H10#0]
+full,llm_small,d006,semantic,True,True,0.0,7,0,0.0,0.0,0.0,0.0,0,0,0,0,0,31921.2,2979.0,
+full,llm_small,d007,temporal,True,True,0.6667,8,0,0.0,0.0,0.0,0.0,0,1,0,0,0,2176.0,2312.9,2024-01. [P11#33]
+full,llm_small,d008,temporal,True,False,0.75,7,6,0.6667,0.6667,0.6667,0.0,0,1,1,0,1,4676.0,2499.9,+4.1 per cent. [P12#0]
+full,llm_small,d009,temporal,True,False,1.0,6,12,0.2,1.0,0.3333,0.0,1,1,1,0,1,3129.8,2450.3,The global weighted average LCOE of utility-scale onshore wind in 2023 was USD 0.033/kWh. [P10#231]
+full,llm_small,d010,relational,True,False,0.75,8,0,0.6667,0.6667,0.6667,0.0,0,0,1,0,1,989.2,2065.0,Diamond Transmission Partners. [H12#1]
+full,llm_small,d011,exact,True,True,0.0,6,2,0.0,0.0,0.0,0.0,0,2,0,0,0,5712.3,2162.9,
+full,llm_small,d012,multihop,True,True,0.0,6,12,0.0,0.0,0.0,0.0,0,5,0,0,0,3501.7,2209.2,
+full,llm_small,d013,multihop,True,True,0.0,6,12,0.0,0.0,0.0,0.0,0,3,0,0,0,9280.5,2292.3,
+full,llm_small,d014,conflict,True,True,0.5,7,2,0.0,0.0,0.0,0.0,0,3,0,0,0,3821.0,2567.6,The UK will launch its fifth CfD Allocation Round in 2023. [P05#78]
+full,llm_small,d015,missing,False,True,0.0,7,0,,,,,,,,,,4097.7,2257.2,
+full,llm_small,d016,missing,False,True,0.0,7,7,,,,,,,,,,3926.5,2391.5,
+full,llm_small,d017,exact,True,False,1.0,6,7,0.4286,1.0,0.6,0.0,2,2,1,1,1,2282.6,2288.7,The Dogger Bank wind farm will be fitted with 277 Haliade-X 13 MW turbines. [P13#2]
+full,llm_small,d018,exact,True,False,1.0,7,0,0.1667,1.0,0.2857,0.0,1,1,1,1,1,4496.4,2187.9,"RWE acquired the rights for the Norfolk Offshore Wind Zone, encompassing Norfolk Boreas and Norfolk Vanguard East and West, from Vattenfall for nearly GBP 1 billion. [P13#6]"
+full,llm_small,d019,temporal,True,True,0.0,7,12,0.0,0.0,0.0,0.0,0,1,0,0,0,1730.1,2082.6,
+full,llm_small,d020,semantic,True,False,1.0,7,0,0.3913,1.0,0.5625,0.0,0,0,1,1,1,5304.4,2426.4,"Orsted canceled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays. [H03#0]"
+full,llm_small,d021,exact,True,True,0.0,8,0,0.0,0.0,0.0,0.0,0,1,0,0,0,4263.8,2025.4,
+full,llm_small,d022,temporal,True,True,0.6667,8,12,0.0,0.0,0.0,0.0,0,3,0,0,0,5919.4,1984.4,Global renewable power capacity grew by 585 GW in 2024. [P09#0]
+full,llm_small,d023,semantic,True,True,0.5,7,0,0.0,0.0,0.0,0.0,0,0,0,0,0,4316.2,2211.6,Connecting offshore wind generation to the grid requires significant investments in transmission infrastructure and grid management. [H10#0]
+full,llm_small,d024,temporal,True,False,1.0,8,7,0.2609,1.0,0.4138,0.0,3,3,1,1,1,4777.0,2402.9,"September 2023, cfd allocation round 5 results were announced which delivered 3.7 GW of capacity, awarding 95 contracts, up from 93 last year. [P13#3]"
+full,llm_small,d025,conflict,True,False,1.0,6,6,0.2353,0.16,0.1905,0.0,4,4,1,0,1,2260.7,2164.8,"The UK was the non-EU country with the highest share of wind at 29%, placing it fourth in Europe. [P06#36]"
+full,llm_small,d026,exact,True,True,0.3333,7,12,0.0,0.0,0.0,0.0,0,3,0,0,0,17906.8,2417.6,"The share of all new power capacity added worldwide in 2024 was renewable, with 585 GW of capacity added. [P09#11]"
+full,llm_small,d027,missing,False,True,0.6667,6,2,,,,,,,,,,2273.9,1928.8,The Dogger Bank wind farm will be fitted with 277 Haliade-X 13 MW turbines. [P13#2]
+full,llm_small,d028,missing,False,True,0.5,7,2,,,,,,,,,,1912.1,2610.4,131 km. [P10#475]
+full,llm_small,d029,missing,False,True,0.0,7,12,,,,,,,,,,2028.8,2106.5,
+full,llm_small,d030,missing,False,True,0.6667,7,8,,,,,,,,,,1476.0,2062.6,118 metres. [P10#248]
+full,llm_small,d031,missing,False,True,0.0,7,0,,,,,,,,,,3216.5,2369.7,
+full,llm_small,d032,missing,False,True,0.0,7,2,,,,,,,,,,30438.6,2979.0,
+full,llm_small,d033,missing,False,True,0.0,8,0,,,,,,,,,,3583.6,2166.7,
+full,llm_small,d034,missing,False,True,0.0,7,1,,,,,,,,,,17738.1,2712.6,
+full,llm_small,d035,missing,False,True,0.6667,7,1,,,,,,,,,,19149.9,2929.0,"Orsted cancelled the 2,400-MW Ocean Wind 1 and 2 projects in New Jersey, citing rising interest rates, high inflation, and supply chain delays. [H03#0]"
+full,llm_small,d036,missing,False,True,0.0,6,5,,,,,,,,,,3347.4,2673.8,
+full,llm_small,d037,missing,False,False,0.8,7,3,,,,,,,,,,4736.0,2377.9,The Crown Estate raised the leasing capacity of Offshore Wind Leasing Round 5 from 4 GW to 4.5 GW in October 2023. [P13#4]
+full,llm_small,d038,missing,False,True,0.6667,6,12,,,,,,,,,,4393.2,1984.7,"Denmark commissioned two offshore wind farms in 2023, Vesterhav Syd (168 MW) and Nord (176 MW). [P06#28]"
+full,llm_small,d039,missing,False,True,0.0,7,1,,,,,,,,,,3075.2,2628.1,
+full,llm_small,d040,missing,False,False,1.0,7,1,,,,,,,,,,1657.5,2181.9,Dogger Bank Wind Farm is being assembled at Dogger Bank. [P10#475]
+full,llm_small,d041,missing,False,True,0.0,8,5,,,,,,,,,,4622.7,2664.0,
+full,llm_small,d042,missing,False,False,0.75,8,0,,,,,,,,,,908.3,1899.2,ENTSO-E employs 40 members. [P11#0]
