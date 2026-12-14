@@ -62,3 +62,10 @@ Sample: 5 answerable test queries drawn with `random.Random(11).sample` from the
   - found in `P12#4`: "sites, generation per GVA, and load factors. Capacity • England had the most renewable capacity and generation, roughly two and a half times that of Scotland. This is largely because England has 88 per cent of the UK’s bioenergy capacity (including Drax and the Ferrybridge Multifuel Power Station, both in Yorkshire and the Humber, as well as Lynemouth in the North East), 86 per cent of the solar PV capacity, and 70 per cent of the offshore wind capacity. Chart 1 shows a breakdown of capacity at the end of 2024 by technology and country. Chart 1: Renewable capacity at the end of 2024 by technol..."
 
 - [ ] reference answer agrees with the source (author)
+
+## Result (author's check, 2026-12-14)
+
+**5/5 correct.** All 5 sampled reference answers (t030, t031, t034, t037, t039; seed 11) were checked by the author against
+their source chunks: figures, units, years and entities match, and each answer addresses its question. The P12 evidence
+sentence for t034 / t039 ("Offshore wind capacity grew by 8.1 per cent (1.2 GW)") is present in P12#4 of
+data/index/store.jsonl.
