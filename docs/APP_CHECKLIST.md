@@ -7,6 +7,7 @@ Run these yourself, then tick the matching rows in `docs/VERIFY.md`. Each item s
 the reported results were computed on) stay untouched. Run one heavy job at a time (app OR build OR fresh venv).
 
 ## Setup (once)
+The simplest option is `python -m nlpinv.app_sandbox`, which copies the data, runs the app, and on Ctrl+C prints the hash check and deletes the copy. You can then skip the Setup and Finish commands below, except for §0 (build), which needs the copy to exist: run it with `--keep` and delete `data/app_sandbox` afterwards. The manual steps:
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m nlpinv.app_support hash reports/results/app_check_hash_before.json        # main data, before

@@ -24,20 +24,24 @@ python -m pytest tests/test_sources.py      # also passes on a fresh clone befor
 python -m nlpinv.ingest.build        # build / update index from data/raw (also syncs the BM25 / dense / graph indexes)
 python -m nlpinv.retrieval.index     # sync only the retrieval indexes from the store
 python -m nlpinv.retrieval.compare   # flat vs hnsw on dev queries -> reports/results
-streamlit run app.py                 # UI on the main data (config.yaml)
+python -m nlpinv.app_sandbox         # UI on a disposable copy of the data (see below)
 python -m nlpinv.eval.run_eval       # metrics -> reports/results
 pytest
 ```
 
-## App with uploads (keep the reported data untouched)
-Uploading in the app adds files to the configured `paths.raw` and updates the index in place. To try uploads, run the app on a copy of the data:
+## Run the app (demo)
+Use this for demos and examiners. The app runs on a **disposable copy** of the data, so uploads never modify `data/raw` or `data/index`:
 ```powershell
-python -m nlpinv.app_support sandbox data/app_sandbox                 # copies data/raw, data/index, data/sources.csv
-streamlit run app.py -- --config data/app_sandbox/config.yaml         # sidebar shows the data folders in use
-python -m nlpinv.app_support hash before.json                         # optional: hash the main data before / after
-python -m nlpinv.app_support compare before.json after.json           #   "unchanged": true
+python -m nlpinv.app_sandbox          # copy data -> data/app_sandbox, start the app on it, open http://localhost:8501
 ```
-Tabs: **Answer** (5 sections, citations open the chunk text with NER highlights), **Trace** (intent, multi-hop, verifier NLI scores, contradiction stats, entities, timings), **Compare strategies** (BM25 / dense / graph / hybrid / adaptive side by side), **Contradiction check** (T09 on chosen chunks or two named claims), **Documents**. A guided run of the open VERIFY items is in `docs/APP_CHECKLIST.md`.
+Stop it with Ctrl+C. The launcher then re-hashes `data/raw`, `data/index` and `data/sources.csv`, prints `"unchanged": true` and deletes `data/app_sandbox` (`--keep` keeps it, `--port` changes the port). The sidebar shows which data folders the app is using. `streamlit run app.py` without it runs on the main data, and an upload there changes the index.
+
+Tabs: **Answer** (5 sections; citations open the chunk text with NER highlights), **Trace** (intent, multi-hop, verifier NLI scores, contradiction stats, entities, timings), **Compare strategies** (BM25 / dense / graph / hybrid / adaptive side by side), **Contradiction check** (T09 on chosen chunks or two named claims), **Documents**. A guided run of the open VERIFY items is in `docs/APP_CHECKLIST.md`.
+
+Manual equivalent: `python -m nlpinv.app_support sandbox data/app_sandbox`, then `streamlit run app.py -- --config data/app_sandbox/config.yaml`, with `python -m nlpinv.app_support hash` / `compare` before and after.
+
+## Reproducibility note
+A fresh clone (new venv, README steps, `python -m nlpinv.ingest.build`) rebuilt a `store.jsonl` byte-identical to `data/index/store.jsonl`. Its `bm25.pkl` differs in bytes only: the same 109,380 chunk ids, doc lengths, avgdl and df for all 139,416 terms, and the same scores and top-10 on 10 queries. Only the slot order and term ids differ, because the main index was built incrementally (`scripts/compare_bm25.py`, `reports/results/bm25_fresh_vs_main.json`). Chunk counts: 109,735 stored, 109,380 indexed (the duplicate P16 is excluded; `python -m nlpinv.ingest.counts`).
 
 ## Docs
 - `docs/DATASET.md`: dataset provenance, scope, limitations

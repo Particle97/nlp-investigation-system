@@ -118,3 +118,34 @@ def test_compare_strategies_runs_each_strategy():
     assert out["found_by"] == {"A#0": 4, "B#1": 1}
     assert out["plan"]["intent"] == "exact"
     json.dumps(out)
+
+
+def test_app_sandbox_launcher_isolates_and_cleans_up(data, monkeypatch):
+    from nlpinv import app_sandbox as S
+    root, cfg = data
+    monkeypatch.chdir(root)
+    (root / "config.yaml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    seen = {}
+
+    def fake_launch(cmd):                     # stands in for streamlit: an "examiner" uploads a doc into the sandbox
+        sb = A.load_app_config(cmd[cmd.index("--config") + 1])
+        seen["cmd"] = cmd
+        A.save_upload("Z_upload.txt", b"Upload\n\nA 3 GW link in 2025.\n", sb["paths"]["raw"])
+        seen["stats"] = A.ingest(sb, enrich=False, indexes=False)
+
+    res = S.run("config.yaml", "sb", launch=fake_launch)
+    assert res["unchanged"] and seen["stats"]["new"] == 1
+    assert "streamlit" in seen["cmd"] and seen["cmd"][-1] == "sb/config.yaml"
+    assert not (root / "sb").exists()                                  # disposable by default
+    S.run("config.yaml", "sb", keep=True, launch=lambda cmd: None)
+    assert (root / "sb" / S.MARKER).exists()
+    S.run("config.yaml", "sb", launch=lambda cmd: None)                # a kept sandbox is replaced, then removed
+    assert not (root / "sb").exists()
+
+
+def test_app_sandbox_never_deletes_unmarked_folder(tmp_path):
+    from nlpinv import app_sandbox as S
+    (tmp_path / "x").mkdir()
+    with pytest.raises(SystemExit):
+        S.remove_sandbox(tmp_path / "x")
+    assert (tmp_path / "x").exists()

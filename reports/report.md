@@ -36,9 +36,15 @@ shared years, so that multi-hop questions and conflicts occur naturally (`docs/D
 
 - **Documents:** 35 files (17 PDF, 9 HTML, 9 CSV). Each has a provenance row in `data/sources.csv` (URL, licence,
   publisher, date). 25 are committed and 10 with restrictive licences are fetched locally (`docs/DATASET.md`).
-- **Chunks:** 109,380 indexed chunks at 256 tokens ([`exp_chunk_size_dev.json`](results/exp_chunk_size_dev.json)), of
-  which 3,323 are PDF/HTML text chunks and the rest are packed CSV rows
-  ([`exp_summary_dev.md`](results/exp_summary_dev.md)). The exact duplicate P16 (a copy of P01) is not indexed.
+- **Chunks (256 tokens), two counts** ([`chunk_counts.json`](results/chunk_counts.json),
+  `python -m nlpinv.ingest.counts`):
+  - *stored*: 109,735 = 3,323 PDF/HTML text + 106,412 CSV row chunks. This is every chunk in `store.jsonl` and the
+    total that `python -m nlpinv.ingest.build` logs.
+  - *indexed*: 109,380 = 2,968 text + 106,412 rows. This is what BM25, dense and graph retrieval and the app see. The
+    difference is the 355 chunks of P16, an exact duplicate of P01 (`duplicate_of`), which are excluded so evidence is
+    not double-counted. The near-duplicate excerpts P15 and P17 are kept. The dense index holds 109,380 ids, and the
+    T11 experiments report the same indexed total ([`exp_chunk_size_dev.json`](results/exp_chunk_size_dev.json),
+    [`exp_embedding_dev.json`](results/exp_embedding_dev.json): `chunks_all` 109380, `chunks_text_in_dense` 2968).
 - **Evaluation data:** `eval/dev.jsonl` (42 queries, 24 answerable) for all tuning. `eval/test.jsonl` (54 queries, 49
   answerable over 6 types, 5 unanswerable) was used once. `eval/verifier_claims.jsonl` has 61 dev and 30 test claims
   for the verifier. All were AI-drafted and reviewed item by item by the author. The author also spot-checked 5 test
@@ -47,6 +53,10 @@ shared years, so that multi-hop questions and conflicts occur naturally (`docs/D
   ([`intent_overlap.json`](results/intent_overlap.json)).
 
 ## 2. Architecture
+
+![Architecture](figures/architecture.png)
+
+*The PNG is rendered from the Mermaid source below (also in `figures/architecture.mmd`) by `python scripts/render_mermaid.py`.*
 
 ```mermaid
 flowchart TD
@@ -174,13 +184,13 @@ entailment/contradiction scores, coverage, T09 counts, the entities in the evide
 strategies** runs BM25, dense, graph, hybrid and adaptive side by side. **Contradiction check** runs T09 on chosen
 chunks or two named claims. **Documents** lists the documents. Uploads go through the same incremental build as the
 CLI. To keep the reported data untouched, the app can run on a sandbox copy
-(`python -m nlpinv.app_support sandbox`), and a hash check shows that the main `data/raw`, `data/index` and
+(`python -m nlpinv.app_sandbox` copies the data, runs the app on the copy and deletes it afterwards), and a hash check shows that the main `data/raw`, `data/index` and
 `data/sources.csv` are byte-identical before and after an app session
 ([`app_smoke_hash_compare.json`](results/app_smoke_hash_compare.json)).
 
 ## 4. Evaluation setup
 
-- Corpus: 109,380 chunks (3,323 of them PDF/HTML text; `exp_chunk_size_dev.json`, `exp_summary_dev.md`), 256-token chunks, MiniLM-L6 embeddings,
+- Corpus: 109,380 indexed chunks (2,968 PDF/HTML text + 106,412 CSV rows; 109,735 stored, incl. the 355 chunks of the duplicate P16; `chunk_counts.json`), 256-token chunks, MiniLM-L6 embeddings,
   exact (flat) FAISS index, BM25 written from scratch, relation graph (T04-T06).
 - Final configuration (chosen on dev, `exp_summary_dev.md`): Qwen2.5-1.5B-Instruct, `retrieval.top_k` **3**,
   `generation.max_context_tokens` **4096**, flat index, 256-token chunks, all-MiniLM-L6-v2; verifier thresholds from T10,
@@ -282,7 +292,9 @@ Decision: **256** (kept: no candidate beats the current value under the rule). S
 
 ![chunk size](figures/chunk_size.png)
 
-### Embedding model (dense index over the 3,323 TEXT chunks, 256 tokens; BM25 + graph over all chunks)
+### Embedding model (dense index over the 2,968 indexed TEXT chunks, 256 tokens; BM25 + graph over all chunks)
+
+(`exp_embedding_dev.json`: `chunks_text_in_dense` 2968. The heading of `exp_summary_dev.md` says 3,323, the *stored* text count including the duplicate P16. That label is hardcoded in `eval/summary.py` and was left unchanged.)
 
 | model | dim | params M | max tokens | embed chunks/s | dense index MB | dense R@8 | dense MRR@10 | hybrid R@8 | routed R@8 | routed MRR@10 | dense ms p50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -1,0 +1,32 @@
+{
+ "store": "data\\index\\store.jsonl",
+ "docs": 35,
+ "stored": {
+  "rows": 106412,
+  "text": 3323,
+  "total": 109735
+ },
+ "indexed": {
+  "rows": 106412,
+  "text": 2968,
+  "total": 109380
+ },
+ "excluded_duplicate_docs": {
+  "P16": {
+   "duplicate_of": "P01",
+   "fmt": "pdf",
+   "chunks": 355
+  }
+ },
+ "near_duplicate_docs_kept": {
+  "P15": {
+   "near_duplicate_of": "P02",
+   "chunks": 31
+  },
+  "P17": {
+   "near_duplicate_of": "P01",
+   "chunks": 32
+  }
+ },
+ "dense_index_ids": 109380
+}
