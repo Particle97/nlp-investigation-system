@@ -13,7 +13,7 @@ Every number below is a DEV result (eval/dev.jsonl: 42 queries, 24 answerable). 
 
 Decision: **1.5B** (kept: no candidate beats the current value under the rule). Sources: `eval_dev.json`, `eval_dev_llm_small.json` (T10's own size comparison: `generation_dev.json`).
 
-## Chunk size (retrieval only: BM25 + dense, no graph; 24 answerable dev queries)
+## Chunk size (TEXT documents re-chunked, CSV/JSON rows unchanged; retrieval only: BM25 + dense, no graph; 24 answerable dev queries)
 
 Embedding model `sentence-transformers/all-MiniLM-L6-v2` reads at most 256 word pieces: 512-token chunks are truncated for the dense retriever (BM25 sees all of them).
 
@@ -25,7 +25,7 @@ Embedding model `sentence-transformers/all-MiniLM-L6-v2` reads at most 256 word 
 
 Decision: **256** (kept: no candidate beats the current value under the rule). Source: `exp_chunk_size_dev.json`.
 
-## Embedding model (same 256-token chunks; dense index rebuilt)
+## Embedding model (dense index over the 3,323 TEXT chunks, 256 tokens; BM25 + graph over all chunks)
 
 | model | dim | params M | max tokens | embed chunks/s | dense index MB | dense R@8 | dense MRR@10 | hybrid R@8 | routed R@8 | routed MRR@10 | dense ms p50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -42,14 +42,14 @@ Run before submission. Tick a box only after you ran the check yourself. Each ro
 - [x] Verifier uses NLI/coverage, not just an LLM self-check (numeric check + NLI on unit-normalised text + name/year grounding; coverage-based retry/abstain. Dev macro-F1, chunk setting: full verifier 0.758 vs LLM self-check 0.309 (1.5B) / 0.302 (0.5B); reports/results/verifier_dev.md)
 
 ## G. Optimisation (T11)
-- [ ] Tables/plots for: model size, chunk size, top-k, embedding model, flat vs HNSW, context length, latency
-- [ ] Final config.yaml values match the chosen config in the report
+- [x] Tables/plots for: model size, chunk size, top-k, embedding model, flat vs HNSW, context length, latency — 2026-12-14, DEV only, `python -m nlpinv.eval.experiments summary`: reports/results/exp_summary_dev.md + reports/figures/{model_size,chunk_size,top_k,embedding,hnsw_ef_search,context_length,latency_stages}.png. 1.5B vs 0.5B abstention BA 0.806 vs 0.625 (GPU peak 4,976 vs 2,979 MB); chunk 128/256/512 routed R@8 0.688 each (text docs only); MiniLM vs bge-small routed R@8 0.667 vs 0.708; flat vs HNSW routed R@8 0.667 vs 0.625 (49.0 vs 28.6 ms); joint top-k x context: k3+4k and k8+4k tie at BA 0.847, k3+4k chosen (lower memory/latency); no OOM (4k peak 4,976 MB). Test runtime p50/p95 per stage in reports/report.md §4. data/index unchanged (reports/results/data_index_check.json, 32/32)
+- [x] Final config.yaml values match the chosen config in the report — 2026-12-14: exp_summary_dev.json `config_matches_rule: true` (top_k 3, max_context_tokens 4096, 1.5B, 256 tokens, MiniLM-L6, flat); `tests/test_summary.py::test_config_matches_dev_summary` passes; frozen and tested on that config (final_freeze.json hash cb7a9935e1d477ed = eval_test.json state_hash)
 
 ## Evaluation (T11)
-- [ ] test.jsonl has ≥50 queries; spot-check 5 reference answers against the source docs yourself
-- [ ] Tuning used dev.jsonl only
-- [ ] Retrieval metrics (Recall@k, MRR/nDCG) + answer metrics + baseline + ≥1 ablation + runtime reported
-- [ ] Failure analysis lists ≥5 real failures with causes
+- [ ] test.jsonl has ≥50 queries; spot-check 5 reference answers against the source docs yourself — ≥50 part checked 2026-12-14: 54 queries, 49 answerable (reports/results/eval_test.json). Spot-check NOT done yet (author's check): 5 queries sampled after the test run (seed 11: t030, t031, t034, t037, t039) with their source chunks in reports/spotcheck_test.md
+- [x] Tuning used dev.jsonl only — 2026-12-14: every setting chosen from dev results (reports/results/eval_dev*.json, exp_*_dev.json, source eval/dev.jsonl); `run_eval.load_queries` reads test only from the `--final-test` path (tests/test_run_eval.py::test_test_split_refused_outside_final), which refuses unless the freeze hash matches and refuses a second run (test_final_test_guards); freeze written 01:46 (final_freeze.json) before the single test run (eval_test.json, same hash cb7a9935e1d477ed); verifier thresholds tuned on the dev split in T10
+- [x] Retrieval metrics (Recall@k, MRR/nDCG) + answer metrics + baseline + ≥1 ablation + runtime reported — 2026-12-14, one-time `run_eval --final-test`, reports/results/eval_test.md/.json: full system Recall@3 0.449, Recall@8 0.622, MRR@10 0.389, nDCG@10 0.440; abstention BA 0.867 [0.80, 0.93] vs BM25-only RAG 0.796 and dense-only RAG 0.745; ablations no_router 0.816, no_multihop 0.857, no_verifier 0.759 (answers 2 of 5 unanswerable); 0.5B 0.735; token F1, gold-figure recall, citation precision with 95% CIs; latency p50/p95 per stage and GPU peak (4,864 MB). Write-up: reports/report.md §2-4
+- [x] Failure analysis lists ≥5 real failures with causes — 2026-12-14, reports/failures.md: verifier test (c012, c057, c058 numeric; c059/c060 dehyphenation, cause verified on P10#123; c051, c056 high entailment; small test set; d037 cue precedence; empty inferences) and end-to-end test (t005 retrieval depth, t003 attribution grounding, t022 fact-sheet NLI, t026 coverage term, t044 stock vs flow, t034/t035 multi-hop), each with numbers from the results files
 
 ## UI & deliverables (T12)
 - [ ] Upload a new PDF in the app → it becomes searchable

@@ -155,7 +155,7 @@ def summarise(cfg: dict) -> dict:
                           "mrr@10": ov(ch["sizes"][s]["retrieval"], "routed", "mrr@10")} for s in sizes}
         d = decide(cands, int(cfg["chunking"]["size_tokens"]), "recall@8", "mrr@10", BIG_GAIN)
         out["axes"]["chunk_size"] = {"decision": d, "files": ["exp_chunk_size_dev.json"]}
-        L += [f"## Chunk size (retrieval only: BM25 + dense, no graph; {ch['sizes'][sizes[0]]['retrieval']['n_queries']} answerable dev queries)", "",
+        L += [f"## Chunk size (TEXT documents re-chunked, CSV/JSON rows unchanged; retrieval only: BM25 + dense, no graph; {ch['sizes'][sizes[0]]['retrieval']['n_queries']} answerable dev queries)", "",
               f"Embedding model `{ch['embedding']}` reads at most {ch['embedding_max_seq_length']} word pieces: 512-token chunks are "
               "truncated for the dense retriever (BM25 sees all of them).", "",
               "| size / overlap | chunks | index MB | " + " | ".join(f"{s} R@8" for s in strats) + " | routed MRR@10 | routed nDCG@10 | routed ms p50 |",
@@ -184,7 +184,7 @@ def summarise(cfg: dict) -> dict:
                      "mrr@10": ov(em["models"][n]["retrieval"], "routed", "mrr@10")} for n in names}
         d = decide(cands, cfg["models"]["embedding"], "recall@8", "mrr@10", BIG_GAIN)
         out["axes"]["embedding"] = {"decision": d, "files": ["exp_embedding_dev.json"]}
-        L += ["## Embedding model (same 256-token chunks; dense index rebuilt)", "",
+        L += ["## Embedding model (dense index over the 3,323 TEXT chunks, 256 tokens; BM25 + graph over all chunks)", "",
               "| model | dim | params M | max tokens | embed chunks/s | dense index MB | dense R@8 | dense MRR@10 | hybrid R@8 | routed R@8 | routed MRR@10 | dense ms p50 |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for n in names:
